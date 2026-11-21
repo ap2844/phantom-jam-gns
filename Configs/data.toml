@@ -1,0 +1,30 @@
+# Pair-table construction for openACC AstaZero. Rules follow Gorodnichev and Moseva's cf-stability.
+
+[paths]
+raw_dir = "Data/raw/astazero"
+pairs = "Data/processed/pairs.parquet"
+drop_report = "Results/stats/drop_report.json"
+
+[sampling]
+dt = 0.1                     # s
+
+[gap]
+min = 0.5                    # m, keep gap in [min, max]
+max = 120.0
+
+[savgol]
+window = 11                  # samples, used for a (from v) and for s-dot (from IVS)
+polyorder = 2
+
+[consistency]
+# Drop samples where s-dot and dv disagree. OPEN DECISION (see HANDOFF.md).
+threshold = 0.2
+mode = "relative"            # "relative": |sdot - dv| > threshold * max(|dv|, dv_floor)
+                             # "absolute": |sdot - dv| > threshold (m/s)
+dv_floor = 0.5               # m/s, only used by "relative"
+sdot = "savgol"              # "savgol" (same filter as a) or "diff" (raw central difference)
+
+[chunks]
+length_s = 60.0              # chunk length
+min_fragment_s = 60.0        # contiguous kept segments shorter than this are dropped
+tail = "merge"               # remainder < length_s: "merge" into previous chunk, or "drop"
