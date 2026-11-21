@@ -42,7 +42,8 @@ def write_file(path, n=3000, acc=1, setting="min", driver="ACC", spike_at=None, 
 
 CFG = {"sampling": {"dt": 0.1}, "gap": {"min": 0.5, "max": 120.0},
        "savgol": {"window": 11, "polyorder": 2},
-       "consistency": {"threshold": 0.2, "mode": "absolute", "dv_floor": 0.5, "sdot": "savgol"},
+       "consistency": {"threshold": 0.2, "mode": "absolute", "sdot": "savgol",
+                       "relative_reference": {"dv_floor": 0.5}},
        "chunks": {"length_s": 60.0, "min_fragment_s": 60.0, "tail": "merge"}}
 
 
@@ -105,7 +106,9 @@ def test_rules_drop_and_report(tmp_path):
 def test_consistency_readings():
     sdot = np.array([1.0, 1.0, 0.0, 0.3])
     dv = np.array([1.1, 2.0, 0.1, 0.0])
-    assert inconsistent(sdot, dv, "absolute", 0.2, 0.5).tolist() == [False, True, False, True]
+    assert inconsistent(sdot, dv, "absolute", 0.2).tolist() == [False, True, False, True]
+    with pytest.raises(ValueError, match="dv_floor"):
+        inconsistent(sdot, dv, "relative", 0.2)
     # relative: |err| > 0.2 * max(|dv|, 0.5)
     assert inconsistent(sdot, dv, "relative", 0.2, 0.5).tolist() == [False, True, False, True]
     assert inconsistent(np.array([1.0]), np.array([1.15]), "relative", 0.2, 0.5).tolist() == [False]

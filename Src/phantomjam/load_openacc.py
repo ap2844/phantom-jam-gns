@@ -5,7 +5,8 @@ One row per follower per 0.1 s. Rules (Gorodnichev and Moseva, cf-stability):
 - Keep gaps in [gap.min, gap.max].
 - Leader position comes from integrating leader speed; follower position = leader position - gap.
 - Acceleration from an 11-sample Savitzky-Golay derivative of follower speed.
-- Drop samples where the gap rate s-dot and dv = v_lead - v disagree (see [consistency] in the config).
+- Drop samples where the gap rate s-dot and dv = v_lead - v differ by more than 0.2 m/s
+  (absolute reading; the relative reading is kept in the config for reference).
 - Contiguous kept segments shorter than chunks.min_fragment_s are dropped; the rest are cut into
   chunks of chunks.length_s.
 
@@ -113,14 +114,23 @@ def gap_rate(gap: np.ndarray, dt: float, method: str, window: int, polyorder: in
 
 
 def inconsistent(sdot: np.ndarray, dv: np.ndarray, mode: str, threshold: float,
-                 dv_floor: float) -> np.ndarray:
-    """True where the gap rate and the speed difference disagree."""
+                 dv_floor: float | None = None) -> np.ndarray:
+    """True where the gap rate and the speed difference disagree.
+
+    absolute: |sdot - dv| > threshold (m/s). relative: |sdot - dv| > threshold * max(|dv|, dv_floor).
+    """
     err = np.abs(sdot - dv)
     if mode == "relative":
+        if dv_floor is None:
+            raise ValueError("relative reading needs dv_floor ([consistency.relative_reference])")
         return err > threshold * np.maximum(np.abs(dv), dv_floor)
     if mode == "absolute":
         return err > threshold
     raise ValueError(f"unknown consistency mode {mode!r}")
+
+
+def _dv_floor(cc: dict) -> float | None:
+    return cc.get("relative_reference", {}).get("dv_floor")
 
 
 def segments(mask: np.ndarray) -> list[tuple[int, int]]:
@@ -171,7 +181,7 @@ def build_file(path: str | Path, cfg: dict) -> tuple[pd.DataFrame, dict]:
 
         ok_gap = (gap >= cfg["gap"]["min"]) & (gap <= cfg["gap"]["max"])
         sdot = gap_rate(gap, dt, cc["sdot"], sg["window"], sg["polyorder"])
-        bad_cons = inconsistent(sdot, dv, cc["mode"], cc["threshold"], cc["dv_floor"])
+        bad_cons = inconsistent(sdot, dv, cc["mode"], cc["threshold"], _dv_floor(cc))
         keep = ok_gap & ~bad_cons
 
         chunk = np.full(len(t), -1, dtype=int)
@@ -262,7 +272,7 @@ def consistency_variants(cfg: dict) -> dict:
             for method in ("savgol", "diff"):
                 sdot = gap_rate(gap, dt, method, sg["window"], sg["polyorder"])
                 for mode in ("relative", "absolute"):
-                    bad = inconsistent(sdot, dv, mode, cc["threshold"], cc["dv_floor"])
+                    bad = inconsistent(sdot, dv, mode, cc["threshold"], _dv_floor(cc))
                     key = f"{method}_{mode}"
                     tallies[key] = tallies.get(key, 0) + int((ok & bad).sum())
         out[f.name] = {k: v / n_valid for k, v in tallies.items()}
