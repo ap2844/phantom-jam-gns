@@ -37,3 +37,9 @@ python -m phantomjam.splits                       # per-type row counts for ever
 python -m phantomjam.stats                        # -> Results/stats/stats.json
 pytest
 ```
+
+## Before pushing
+Check that no data, venv or file over 5 MB is tracked (works on any OS from the venv):
+```
+python -c "import subprocess,os; f=subprocess.check_output(['git','ls-files']).decode().split(chr(10)); f=[x for x in f if x]; bad=[x for x in f if x.startswith(('Data/','.venv/')) or x.endswith(('.csv','.parquet')) and not x.startswith('Tests/')]; big=[x for x in f if os.path.getsize(x)>5*2**20]; print(len(f),'tracked; data/venv:',bad or 'none','; over 5 MB:',big or 'none')"
+```

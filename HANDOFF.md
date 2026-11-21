@@ -1,6 +1,6 @@
 # HANDOFF: Person 1, first half (repo, audit, pair table, splits, statistics, score)
 
-Status, 21 Nov 2026: tasks 1–8 are done and the tests pass (18). No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The GitHub repo has not been created yet.
+Status, 21 Nov 2026: tasks 1–9 are done and the tests pass. No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The repo is on GitHub (private), as `phantom-jam-gns`.
 
 ## What was built and where
 
@@ -8,11 +8,11 @@ Status, 21 Nov 2026: tasks 1–8 are done and the tests pass (18). No events, de
 | --- | --- |
 | `Src/phantomjam/load_openacc.py` | Metadata parser, raw reader and pair-table builder, with drop report |
 | `Src/phantomjam/splits.py` | Four split options, assigned per chunk |
-| `Src/phantomjam/stats.py` | Speed SD, gap bands, near-equilibrium share, time per type |
+| `Src/phantomjam/stats.py` | Speed SD and η grid, gap bands, sparse bins, near-equilibrium share, time per type |
 | `Src/phantomjam/evaluate.py` | `score()`, AUROC, balanced accuracy, grouped bootstrap |
 | `Src/phantomjam/config.py` | TOML loading and repo-relative paths |
 | `Configs/data.toml`, `stats.toml`, `eval.toml`, `splits/*.toml` | Every threshold and choice |
-| `Tests/test_score.py`, `test_load_openacc.py`, `test_splits.py` | Synthetic-data tests |
+| `Tests/` | Synthetic-data tests for the parser, splits, stats and score |
 | `Checks/` | C1–C5 check scripts, copied verbatim |
 | `Docs/data_audit.md` | File audit, drop counts, splits, statistics |
 | `Docs/prereg_draft.md` | DRAFT pre-registration, not agreed |
@@ -35,12 +35,14 @@ pip install -r requirements.txt && pip install -e .
 python -m phantomjam.load_openacc     # pair table + drop report
 python -m phantomjam.splits           # per-type counts, all split configs
 python -m phantomjam.stats            # Results/stats/stats.json
-pytest                                # 18 tests
+pytest
 ```
+
+The pre-push size check is in `CLAUDE.md`.
 
 Python 3.11+ is required (`tomllib`). Pinned: numpy 2.5.5, scipy 1.18.1, pandas 3.1.1, pyarrow 26.0.1, matplotlib 3.11.2, pytest 9.2.0. Torch is not included yet.
 
-## Pair table schema (`Data/processed/pairs.parquet`, 526,981 rows)
+## Pair table schema (`Data/processed/pairs.parquet`, 539,147 rows, 867 chunks)
 
 | Column | Type | Meaning |
 | --- | --- | --- |
@@ -76,47 +78,49 @@ score(predictions, events, threshold=1.0, n_boot=1000, ci=0.95, seed=0,
 - It returns one row per group (`overall` and each type present), with these columns: n_events, n_pairs, n_grow, n_die, n_excluded, auroc and auroc_lo/hi, bacc and bacc_lo/hi, and the number of valid resamples.
 - The bootstrap resamples whole events within strata. An event's stratum is the combination of the distinct vehicle and setting values among its pairs. `Configs/eval.toml` holds the defaults.
 
-## Drop counts (default reading; full table in `Docs/data_audit.md` §5)
+## Drop counts (absolute 0.2 m/s reading; full tables in `Docs/data_audit.md` §5)
 
 | Rule | Rows dropped |
 | --- | --- |
 | Raw pair rows (134,916 file rows × 4 followers) | 539,664 |
 | Gap outside [0.5, 120] m (all in platoon3, IVS1 > 120 m) | 96 |
-| ṡ–Δv consistency (relative, SG) | 873 |
-| Segment shorter than 60 s (69 fragments) | 11,714 |
+| ṡ–Δv consistency, abs 0.2 m/s, SG ṡ | 132 |
+| Segment shorter than 60 s (2 fragments, both ACC-min, 28.9 s) | 289 |
 | Chunk tail | 0 |
-| **Kept** | **526,981 (97.65%)** |
+| **Kept** | **539,147 (99.90%)** |
 
-Platoon3 keeps only 89.7%. Every other file keeps at least 96.4%.
+Every file keeps at least 99.6%.
 
 ## Statistics (`Results/stats/stats.json`, `Docs/data_audit.md` §7–8)
 
-- **Speed SD** (follower v, pair table): overall **4.80 m/s**; human 4.44, ACC-min 4.97, ACC-max 4.18. Within-chunk SD: 3.59 overall (2.94 / 3.81 / 3.06). 3–7% of the overall SD is 0.14–0.34 m/s.
-- **Time** (follower-hours, raw → pair table): human 3.13 → 2.95, ACC-min 10.49 → 10.33, ACC-max 1.37 → 1.37. Table 4 lists human 3.12 h and ACC 15.59 h. The files match both if the ACC figure includes the leader in all 10 runs (11.86 + 3.75 = 15.60 h).
+- **Speed SD** (follower v), pooled / within-chunk: overall 4.86 / 3.56; human 4.51 / 3.01; ACC-min **5.04 / 3.77**; ACC-max 4.18 / 3.08 m/s.
+- **η grid**, ACC-min within-chunk SD (suggested reference), for 0, 2, 3.5, 5, 7, 10, 15%: 0, 0.075, 0.132, 0.188, 0.264, 0.377, 0.565 m/s. Under the ACC-min pooled SD: 0, 0.101, 0.176, 0.252, 0.353, 0.504, 0.755 m/s.
+- **Time** (follower-hours, raw → pair table): human 3.13 → 3.13, ACC-min 10.49 → 10.48, ACC-max 1.37 → 1.37. Table 4 lists human 3.12 h and ACC 15.59 h. The files match both if the ACC figure includes the leader in all 10 runs (11.86 + 3.75 = 15.60 h).
 - **Gap band** 5–95% per 2 m/s speed bin, overall and per type. ACC-max gaps are about twice ACC-min gaps at the same speed.
-- **Near-equilibrium share** (|Δv| < 0.5, |a| < 0.2, held for 5 s): 0.39 overall (human 0.27, ACC-min 0.40, ACC-max 0.57). The 0–2 m/s bin is mostly standstill.
+- **Sparse bins** (< 600 rows) are excluded from margin curves: human 2–12 m/s; ACC-min 34–36; ACC-max 0–14; pooled 34–36.
+- **Near-equilibrium share** (v ≥ 2 m/s, |Δv| < 0.5, |a| < 0.2, held for 5 s): 0.38 overall (human 0.27, ACC-min 0.39, ACC-max 0.57).
 
-## Split options (rows per type in `Docs/data_audit.md` §6; none chosen)
+## Split options (rows per type in `Docs/data_audit.md` §6)
 
 1. `by_run`: test platoon10 (human), platoon9 and 050719_platoon1 (ACC-min); val platoon8. Cannot test ACC-max.
 2. `by_day`: train 4 Jul, test 5 Jul. Tests ACC-min only.
-3. `lovo`: four follower-vehicle folds. Every type is tested, but neighbouring pairs see the same perturbations in train. BMW is always at position 3.
-4. `by_run_time_blocks`: option 1 plus the last 30% of platoon4 as test, with a 60 s buffer. ACC-max gets 13,325 test rows. This is a weaker test than a held-out run.
+3. `lovo`: four follower-vehicle folds. Every type is tested, but neighbouring pairs see the same perturbations in train. The BMW fold is also the position-3 fold.
+4. `by_run_time_blocks`: option 1 plus the last 30% of platoon4 as test, with a 60 s buffer. ACC-max gets 13,172 test rows. This is a weaker test than a held-out run.
 
-## Open decisions
+## Decided on 21 Nov 2026
 
-1. **The 0.2 consistency reading.** The default is relative: |ṡ − Δv| > 0.2·max(|Δv|, 0.5 m/s), with ṡ from the SG filter.
-   - Direct losses are 0.05–0.46% under relative and 0–0.06% under absolute.
-   - The real effect is fragmentation. The relative reading removes 6% of human time (37 short fragments, mostly platoon3 position 2). The absolute reading removes none.
-   - The |Δv| floor (0.5 m/s) is my addition and also needs agreeing.
-   - All four variants are in `Configs/data.toml` and `Docs/data_audit.md` §5.1.
-2. **Split choice**: one of the four options above.
-3. **Speed bin width**: 2 m/s is proposed; the reasons are in the audit, §8.2.
-4. **Near-equilibrium definition**, and whether to exclude standstill (proposal: v ≥ 2 m/s).
-5. **Controller-type mapping**: human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
-6. **Speed-SD reference** for the noise levels: pooled or within-chunk, overall or per type.
-7. **Chunk tails**: merged (default) or dropped. Minimum fragment length: 60 s (config).
-8. **SG polynomial order**: 2 (config). The page gives only the window length.
+- **0.2 rule:** absolute 0.2 m/s with SG ṡ is the default. The relative reading and its 0.5 m/s |Δv| floor are kept in config as a reference only.
+- **Speed bins:** 2 m/s. Margin curves exclude sparse bins and say so.
+
+## Open (☐ in `Docs/prereg_draft.md`; suggestions, not agreed)
+
+1. ☐ **Split.** Suggested: `by_run_time_blocks` as primary (the only option testing all three types), with `lovo` reported separately.
+2. ☐ **Noise reference.** Suggested: the ACC-min within-chunk speed SD (3.77 m/s). The audit runs on ACC-min only, and the pooled SD includes switches between speed levels.
+3. ☐ **Near-equilibrium.** Suggested: v ≥ 2 m/s, |Δv| < 0.5 m/s, |a| < 0.2 m/s², held for 5 s.
+4. ☐ **Magnitude reference.** (a) depth below the pre-event common platoon speed, or (b) the build guide: each car's drop from its own starting level, the mean over the 5 s before its fall.
+5. ☐ Event rule (A or B, with B's thresholds), baselines, the Makridis 39 vs 102 count, and the rule for small controller types. All are in the prereg draft.
+6. **Controller-type mapping:** human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
+7. **Smaller config choices:** chunk tails are merged (the alternative is to drop them); minimum fragment length is 60 s; SG polynomial order is 2 (the page gives only the window).
 
 ## Differences from the expected layout
 
@@ -134,4 +138,4 @@ The expected layout was confirmed in every respect: the 45 identical column name
 
 - No events, D, labels or event counts on real data, and neither event rule has been run.
 - No torch, no model, no baselines, no cluster use, no downloads.
-- GitHub repo not created; waiting for approval (task 9).
+- No collaborators or settings changed on GitHub.
