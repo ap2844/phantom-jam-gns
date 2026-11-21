@@ -1,4 +1,4 @@
-"""Build the viva deck (Docs/viva/viva_21nov.pptx) and its figure.
+"""Build the viva deck (Docs/viva/viva_21nov.pptx, dark mode) and its figure.
 
 Run from the repository root:  python Docs/viva/make_deck.py
 Reads Results/stats/stats.json. Redraws the raw-speed figure if the AstaZero files are present in
@@ -26,13 +26,16 @@ WINDOW = (330.0, 450.0)  # s, chosen by eye from the full run: a visible leader 
 
 FONT = "Calibri"
 MONO = "Courier New"
-INK = RGBColor(0x1F, 0x29, 0x33)
-MUTED = RGBColor(0x52, 0x51, 0x4E)
-ACCENT = RGBColor(0x2A, 0x78, 0xD6)
-TINT = RGBColor(0xEA, 0xF2, 0xFC)      # light tint of the accent, for cards
-GREY_TINT = RGBColor(0xF1, 0xF1, 0xEF)
-YES_TINT = RGBColor(0xE3, 0xF4, 0xEC)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+# Dark mode
+BG = RGBColor(0x16, 0x19, 0x1D)        # slide background
+INK = RGBColor(0xF0, 0xEF, 0xEC)       # primary text
+MUTED = RGBColor(0xC3, 0xC2, 0xB7)     # secondary text
+ACCENT = RGBColor(0x5B, 0x9E, 0xEB)    # accent: text on cards, and fills under dark text
+ON_ACCENT = RGBColor(0x10, 0x13, 0x17)  # text on accent fills
+TINT = RGBColor(0x1F, 0x2A, 0x38)      # dark blue tint, for cards
+GREY_TINT = RGBColor(0x26, 0x29, 0x2E)
+YES_TINT = RGBColor(0x1C, 0x3B, 0x2F)
+RULE = RGBColor(0x5A, 0x5E, 0x66)      # arrows, axis lines
 FOOTER = "Group 7 · AI3001 Deep Learning"
 
 W, H = Inches(13.333), Inches(7.5)
@@ -52,7 +55,7 @@ def raw_speed_figure(path: Path) -> None:
 
     df = pd.read_csv(RAW_FILE, skiprows=5)
     w = df[(df["Time"] >= WINDOW[0]) & (df["Time"] <= WINDOW[1])]
-    colors = ["#0b0b0b", "#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+    colors = ["#f0efec", "#3987e5", "#d95926", "#199e70", "#c98500"]  # dark-mode steps
     labels = ["Car 1 (leader)", "Car 2", "Car 3", "Car 4", "Car 5"]
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 16})
     fig, ax = plt.subplots(figsize=(11.6, 4.3), dpi=200)
@@ -60,20 +63,21 @@ def raw_speed_figure(path: Path) -> None:
         ax.plot(w["Time"], w[f"Speed{i + 1}"], color=colors[i], lw=3.0 if i == 0 else 2.0,
                 label=labels[i], zorder=5 - i)
     ax.set_xlim(*WINDOW)
-    ax.set_xlabel("Time in run (s)", color="#52514e")
-    ax.set_ylabel("Speed (m/s)", color="#52514e")
-    ax.set_title("ACC-min run, 4 Jul (platoon8), 330 to 450 s", loc="left", color="#1f2933",
+    ax.set_xlabel("Time in run (s)", color="#c3c2b7")
+    ax.set_ylabel("Speed (m/s)", color="#c3c2b7")
+    ax.set_title("ACC-min run, 4 Jul (platoon8), 330 to 450 s", loc="left", color="#f0efec",
                  fontsize=16)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
-        ax.spines[s].set_color("#b5b4ae")
-    ax.tick_params(colors="#52514e")
-    ax.grid(axis="y", color="#e4e3df", lw=0.8)
-    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False)
+        ax.spines[s].set_color("#5a5e66")
+    ax.tick_params(colors="#c3c2b7")
+    ax.grid(axis="y", color="#2e3238", lw=0.8)
+    ax.set_facecolor("#16191d")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, labelcolor="#f0efec")
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, facecolor="white")
+    fig.savefig(path, facecolor="#16191d")
     plt.close(fig)
 
 
@@ -120,6 +124,8 @@ def card(slide, x, y, w, h, fill=TINT, name=None):
 
 def new_slide(prs, title, notes, number):
     s = prs.slides.add_slide(prs.slide_layouts[6])  # blank
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = BG
     if title:
         text_box(s, MARGIN, TITLE_TOP, CONTENT_W, TITLE_H, [title], size=36, bold=True,
                  anchor=MSO_ANCHOR.MIDDLE, name="Title")
@@ -144,7 +150,7 @@ def numbered_circle(slide, x, y, d, label, fill=ACCENT):
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
     r.text = label
-    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = FONT, Pt(24), True, WHITE
+    r.font.name, r.font.size, r.font.bold, r.font.color.rgb = FONT, Pt(24), True, ON_ACCENT
     return c
 
 
@@ -191,11 +197,11 @@ def build(stats: dict, fig_path: Path) -> Presentation:
         r = p.add_run()
         r.text = "Leader" if i == 0 else f"Car {i + 1}"
         r.font.name, r.font.size, r.font.bold = FONT, Pt(24), True
-        r.font.color.rgb = WHITE if i == 0 else INK
+        r.font.color.rgb = ON_ACCENT if i == 0 else INK
     arrow = s.shapes.add_shape(MSO_SHAPE.LEFT_ARROW, x0 + Inches(0.4), y_car + car_h + Inches(0.2),
                                total - Inches(0.8), Inches(0.4))
     arrow.fill.solid()
-    arrow.fill.fore_color.rgb = RGBColor(0xB5, 0xB4, 0xAE)
+    arrow.fill.fore_color.rgb = RULE
     arrow.line.fill.background()
     arrow.shadow.inherit = False
     arrow.name = "Slowdown travels back"
@@ -248,7 +254,7 @@ def build(stats: dict, fig_path: Path) -> Presentation:
     ca = ch.category_axis
     ca.tick_labels.font.size, ca.tick_labels.font.name = Pt(24), FONT
     ca.tick_labels.font.color.rgb = INK
-    ca.format.line.color.rgb = RGBColor(0xB5, 0xB4, 0xAE)
+    ca.format.line.color.rgb = RULE
     va = ch.value_axis
     va.visible = False
     va.has_major_gridlines = False
