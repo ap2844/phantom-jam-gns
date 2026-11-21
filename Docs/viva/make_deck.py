@@ -388,7 +388,8 @@ def build(stats: dict, fig_path: Path) -> Presentation:
     pw = (CONTENT_W - Inches(0.5)) // 2
     for j, (head, big, body) in enumerate([
         ("Pass 1: prediction", "AUROC ≥ 0.75",
-         "or balanced accuracy ≥ 0.70, and beats all five baselines, overall and within type"),
+         "or balanced accuracy ≥ 0.70, and beats all five baselines, overall, and within each type "
+         "that meets the slide 8 count rule"),
         ("Pass 2: noise audit", "> 50% read stable",
          "of growing events, with GNS noise somewhere in 3 to 7% of speed SD; plain noise stays "
          "under 20% at 10%; in at least 3 seeds"),

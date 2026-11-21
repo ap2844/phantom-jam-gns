@@ -114,13 +114,16 @@ Every file keeps at least 99.6%.
 
 ## Open (☐ in `Docs/prereg_draft.md`; suggestions, not agreed)
 
-1. ☐ **Split.** Suggested: `by_run_time_blocks` as primary (the only option testing all three types), with `lovo` reported separately.
+1. ☐ **Split.** Suggested: `by_run_time_blocks` as primary, the only option that tests all three controller types without the test slowdowns appearing in training. `lovo` also tests all three, but neighbouring pairs share the held-out car's slowdowns, so it is reported separately.
 2. ☐ **Noise reference.** Suggested: the ACC-min within-chunk speed SD (3.77 m/s). The audit runs on ACC-min only, and the pooled SD includes switches between speed levels.
 3. ☐ **Near-equilibrium.** Suggested: v ≥ 2 m/s, |Δv| < 0.5 m/s, |a| < 0.2 m/s², held for 5 s.
-4. ☐ **Magnitude reference.** (a) depth below the pre-event common platoon speed, or (b) the build guide: each car's drop from its own starting level, the mean over the 5 s before its fall.
-5. ☐ Event rule (A or B, with B's thresholds), baselines, the Makridis 39 vs 102 count, and the rule for small controller types. All are in the prereg draft.
-6. **Controller-type mapping:** human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
-7. **Smaller config choices:** chunk tails are merged (the alternative is to drop them); minimum fragment length is 60 s; SG polynomial order is 2 (the page gives only the window).
+4. ☐ **Event rule.** Suggested: Option A (leader falls ≥ 2 m/s within 10 s and returns to within 1 m/s of its 5 s starting level inside 60 s).
+5. ☐ **Magnitude reference.** Suggested: (b), each car's drop from its own 5 s starting mean. The alternative is (a), depth below the pre-event common platoon speed.
+6. ☐ **Baselines.** Suggested five: controller type only; short-gap rule; calibrated IDM; IDM with AR(1) noise replaying the recorded leader (cf-uncertainty style); cf-stability MLP.
+7. ☐ **Makridis count.** Suggested: report our event count against both 39 and 102 rather than choosing one.
+8. ☐ **Small controller types.** Suggested: within-type Pass 1 applies only to a type with at least 10 growing and 10 dying events; other types are reported with counts and intervals and do not count toward pass or fail.
+9. **Controller-type mapping:** human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
+10. **Smaller config choices:** chunk tails are merged (the alternative is to drop them); minimum fragment length is 60 s; SG polynomial order is 2 (the page gives only the window).
 
 ## Differences from the expected layout
 

@@ -170,7 +170,7 @@ Splits are assigned per chunk, so no chunk crosses a split. Constraints:
 - ACC-max is one run (platoon4).
 - Manual driving is two runs, both on 4 Jul.
 
-**Suggested for the prereg (☐, not agreed):** option 4 (`by_run_time_blocks`) as the primary split, because it is the only option that tests all three controller types. Option 3 (`lovo`) would be reported separately.
+**Suggested for the prereg (☐, not agreed):** option 4 (`by_run_time_blocks`) as the primary split, because it is the only option that tests all three controller types without the test slowdowns appearing in training. Option 3 (`lovo` also tests all three, but neighbouring pairs share the held-out car's slowdowns, so it is reported separately).
 
 Pair rows per type (÷ 36,000 gives follower-hours):
 
