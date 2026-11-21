@@ -2,15 +2,26 @@
 
 > **DRAFT.** This file collects the current proposals so the team can agree or change them. It is not the pre-registration. The binding version will be committed as `Docs/prereg.md` once the team has agreed every item marked ☐. Until then, no event rule, depth ratio D or label is computed on the AstaZero data. Neither event rule below has been run on real data.
 
-Status: proposals as of 21 Nov 2026. Data facts referenced here are in `Docs/data_audit.md`.
+Status: proposals as of 21 Nov 2026; section 1 lists what is already decided. Data facts referenced here are in `Docs/data_audit.md`.
 
-## 1. Data and evaluation set-up (fixed by code, open where noted)
+## 1. Data and evaluation set-up
 
-- Pair table: `Data/processed/pairs.parquet`, built by `phantomjam.load_openacc` with `Configs/data.toml`.
-- ☐ Consistency-rule reading (relative vs absolute 0.2, |Δv| floor): open, see `HANDOFF.md`.
-- ☐ Split: one of the four options in `Docs/data_audit.md` section 6. Not chosen yet.
-- ☐ Speed-SD reference for the noise levels: pooled SD (4.80 m/s overall) or within-chunk SD (3.59 m/s); overall or per controller type.
+Decided (21 Nov 2026), fixed in code and config:
+- Pair table: `Data/processed/pairs.parquet`, built by `phantomjam.load_openacc` with `Configs/data.toml`. 539,147 rows.
+- Consistency rule: drop samples with |ṡ − Δv| > 0.2 m/s (absolute), with ṡ from the 11-sample Savitzky–Golay filter. The relative reading is kept in the config for reference only.
+- Speed bins are 2 m/s wide. Margin curves exclude bins with fewer than 600 rows (60 s) for that controller type, and say so wherever they are shown: human 2–12 m/s; ACC-min 34–36; ACC-max 0–14 (`Docs/data_audit.md` §8.2).
 - Scoring: `phantomjam.evaluate.score()`. AUROC and balanced accuracy, overall and within each controller type. 95% percentile intervals from 1000 resamples of whole events, resampled within vehicle × setting. The balanced-accuracy threshold is D̂ = 1.
+
+To agree:
+- ☐ **Split.** Suggested: `by_run_time_blocks` as the primary split, because it is the only option that tests human, ACC-min and ACC-max. It holds out platoon10, platoon9 and 050719_platoon1 for test and platoon8 for val, and uses the last 30% of platoon4 as test with a 60 s buffer. That last part is a weaker test than a held-out run. `lovo` (four follower-vehicle folds) would be reported separately; its BMW fold is also the position-3 fold. Row counts are in `Docs/data_audit.md` §6.
+- ☐ **Noise reference.** Suggested: the ACC-min within-chunk speed SD, 3.77 m/s. The noise audit runs on ACC-min only, and the pooled SD (5.04 m/s) includes the switches between speed levels. The η grid:
+
+  | η (% of SD) | 0 | 2 | 3.5 | 5 | 7 | 10 | 15 |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | m/s, ACC-min within-chunk SD (suggested) | 0 | 0.075 | 0.132 | 0.188 | 0.264 | 0.377 | 0.565 |
+  | m/s, ACC-min pooled SD | 0 | 0.101 | 0.176 | 0.252 | 0.353 | 0.504 | 0.755 |
+
+- ☐ **Near-equilibrium definition.** Suggested: v ≥ 2 m/s, |Δv| < 0.5 m/s and |a| < 0.2 m/s², held for at least 5 s within one chunk. That is 38% of pair rows (human 27%, ACC-min 39%, ACC-max 57%).
 
 ## 2. Event rule (choose one)
 
@@ -30,8 +41,10 @@ Status: proposals as of 21 Nov 2026. Data facts referenced here are in `Docs/dat
 
 ## 3. Magnitude and label
 
-- **Magnitude** is measured on the dip only: depth below the pre-event common speed, for each vehicle.
-- ☐ Depth ratio D for a pair: follower's dip depth ÷ its leader's dip depth. This wording was added here; confirm it against the design page.
+- ☐ **Magnitude**, measured on the dip only. Choose one reference level:
+  - (a) depth below the **pre-event common platoon speed**, the same reference for every car;
+  - (b) the design page's build guide: each car's drop from **its own starting level**, the mean of that car's speed over the 5 s before *its* fall.
+- Depth ratio D for a pair: the follower's dip depth ÷ its leader's dip depth.
 - Reported alongside, not used for labels: Makridis Eq. 6 and Ciuffo's L∞ measure.
 - **Label:** *grows* if D > 1.05, *dies* if D < 0.95. Pairs in the dead band 0.95 ≤ D ≤ 1.05 are excluded and their number is reported.
 - Every verdict is also reported at thresholds **1.00, 1.02 and 1.05**.
