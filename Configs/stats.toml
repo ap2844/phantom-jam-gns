@@ -5,17 +5,20 @@ out = "Results/stats/stats.json"
 [speed_bins]
 width = 2.0                  # m/s, proposal; see Docs/data_audit.md section 8
 max = 36.0
-min_rows_per_bin = 600       # bins with fewer rows (60 s of follower time) are flagged
+min_rows_per_bin = 600       # bins with fewer rows (60 s of follower time) are "sparse";
+                             # margin curves exclude sparse bins (per controller type)
 
 [gap_band]
 quantiles = [0.05, 0.95]
 
 [noise]
-fractions_of_speed_sd = [0.03, 0.05, 0.07, 0.10]
+# eta grid as fractions of speed SD. Suggested reference (prereg, not agreed): ACC-min within-chunk SD.
+fractions_of_speed_sd = [0.0, 0.02, 0.035, 0.05, 0.07, 0.10, 0.15]
 
 [near_equilibrium]
-# A sample is near-equilibrium if |dv| < dv_max and |a| < a_max for at least hold_s
-# consecutive samples inside one chunk. Proposal; see Docs/data_audit.md section 8.
+# A sample is near-equilibrium if v >= v_min, |dv| < dv_max and |a| < a_max for at least
+# hold_s consecutive samples inside one chunk. Proposal; see Docs/data_audit.md section 8.
+v_min = 2.0                  # m/s, excludes standstill
 dv_max = 0.5                 # m/s
 a_max = 0.2                  # m/s^2
 hold_s = 5.0
