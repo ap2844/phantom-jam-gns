@@ -1,0 +1,6 @@
+# Option 1: hold out whole runs. ACC-max is a single run (platoon4), so it can only be in train.
+name = "by_run"
+kind = "runs"
+test = ["2019-07-04_platoon10", "2019-07-04_platoon9", "2019-07-05_platoon1"]
+val = ["2019-07-04_platoon8"]
+# all other runs -> train

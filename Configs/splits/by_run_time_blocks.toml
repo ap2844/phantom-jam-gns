@@ -1,0 +1,12 @@
+# Option 4: option 1, plus contiguous time blocks inside runs that cannot be held out whole.
+# platoon4 (the only ACC-max run) gives its last test_fraction to test, with buffer_s between.
+# Weaker than a held-out run: same day, same vehicle order, same drivers, adjacent in time.
+name = "by_run_time_blocks"
+kind = "runs_time_blocks"
+test = ["2019-07-04_platoon10", "2019-07-04_platoon9", "2019-07-05_platoon1"]
+val = ["2019-07-04_platoon8"]
+
+[time_blocks]
+runs = ["2019-07-04_platoon4"]      # add "2019-07-04_platoon3" here to block-split a manual run too
+test_fraction = 0.3                 # last 30% of the run's time goes to test
+buffer_s = 60.0                     # no chunk may end within buffer_s before the cut; buffer chunks are excluded
