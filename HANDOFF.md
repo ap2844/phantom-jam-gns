@@ -2,6 +2,8 @@
 
 Status, 24 Nov 2026: tasks 1–9 are done and the tests pass. All pre-registration choices and implementation details are decided by Anirudh (pending team agreement); see `Docs/prereg_draft.md`. No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The repo is on GitHub (private), as `phantom-jam-gns`.
 
+**Pre-registration time stamp: commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300), which adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it.**
+
 ## What was built and where
 
 | Path | What |
