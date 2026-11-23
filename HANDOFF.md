@@ -4,6 +4,8 @@ Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all sev
 
 **Pre-registration time stamp:** commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300). It adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it. `Docs/prereg.md` is never edited. Any change is a deviation recorded in `Results/events/deviations.md` (or a later deviations file) with its reason.
 
+**Amendment 1 time stamp:** commit `f9df7858421cf7c75d29898be72c0e96b5826abd` ("prereg amendment 1", 24 Nov 2026 00:25 +0300). It adds `Docs/prereg_amendment_1.md` alone, after the v1 labels were seen and before any v2 event, D or label, and before any model or baseline prediction.
+
 **Read this first, before anything else:** `Results/events/deviations.md`, item D1. **The primary test set has 44 growing and 0 dying pairs, so Pass 1 cannot be evaluated as written.** The team must decide how to report this, and any substitute analysis, before any model's D̂ is looked at.
 
 ## What to read first
