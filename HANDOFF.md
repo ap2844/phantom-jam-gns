@@ -1,74 +1,152 @@
-# HANDOFF: Person 1, first half (repo, audit, pair table, splits, statistics, score)
+# HANDOFF to Person 2
 
-Status, 24 Nov 2026: tasks 1–9 are done and the tests pass. All pre-registration choices and implementation details are decided by Anirudh (pending team agreement); see `Docs/prereg_draft.md`. No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The repo is on GitHub (private), as `phantom-jam-gns`.
+Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all seven openACC campaigns, pair tables, splits, statistics, `score()`, the pre-registration and event extraction. Nothing has been trained. You build the model and the five baselines and run Pass 1.
 
-**Pre-registration time stamp: commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300), which adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it.**
+**Pre-registration time stamp:** commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300). It adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it. `Docs/prereg.md` is never edited. Any change is a deviation recorded in `Results/events/deviations.md` (or a later deviations file) with its reason.
 
-## What was built and where
+**Read this first, before anything else:** `Results/events/deviations.md`, item D1. **The primary test set has 44 growing and 0 dying pairs, so Pass 1 cannot be evaluated as written.** The team must decide how to report this, and any substitute analysis, before any model's D̂ is looked at.
+
+## What to read first
+
+1. `CLAUDE.md`: conventions (Δv = v_leader − v, Δt = 0.1 s, semi-implicit Euler, the margin and its sign limits, folder naming), cluster limits, the pre-push check.
+2. `Docs/prereg.md`: the binding rules. Sections 3 to 9 define events, D, labels, splits, scoring, both pass rules, the baselines and the D̂ protocol you must implement.
+3. `Docs/prereg_rationale.md`: why each choice was made, and the Decisions log (24 Nov entries 1 to 15).
+4. The data audits: `Docs/data_audit.md` (AstaZero) and `Docs/data_audit_<campaign>.md` for casale, cherasco, jrc_low_speed, vicolungo, zalazone and one_vehicle_multiple_drivers.
+5. `Results/events/astazero/summary.md` and `Results/events/deviations.md`.
+
+## What is done
 
 | Path | What |
 | --- | --- |
-| `Src/phantomjam/load_openacc.py` | Metadata parser, raw reader and pair-table builder, with drop report |
+| `Src/phantomjam/download.py` | Lists a campaign's JRC folder and downloads it file by file (standard library) |
+| `Src/phantomjam/load_openacc.py` | AstaZero parser and pair-table builder (fixed 45-column layout) |
+| `Src/phantomjam/load_campaign.py` | Pair tables for the other campaigns (variable layout), same rules plus a missing-value rule |
+| `Src/phantomjam/audit_campaign.py` | Raw-file audit and the data-quality exclusion rules |
 | `Src/phantomjam/splits.py` | Four split options, assigned per chunk |
-| `Src/phantomjam/stats.py` | Speed SD and η grid, gap bands, sparse bins, near-equilibrium share, time per type |
-| `Src/phantomjam/evaluate.py` | `score()`, AUROC, balanced accuracy, grouped bootstrap |
-| `Src/phantomjam/config.py` | TOML loading and repo-relative paths |
-| `Configs/data.toml`, `stats.toml`, `eval.toml`, `splits/*.toml` | Every threshold and choice |
-| `Tests/` | Synthetic-data tests for the parser, splits, stats and score |
-| `Checks/` | C1–C7 check scripts (C7, the dip-window margin, is synthetic) |
-| `Docs/prereg_rationale.md` | Reasons and numbers behind each prereg choice, with a Decisions log |
-| `Configs/baselines.toml` | Baselines 1–5: methods, IDM bounds, Kalman AR(1) fit, cf-stability settings and forced changes |
-| `Docs/data_audit.md` | File audit, drop counts, splits, statistics |
-| `Docs/prereg_draft.md` | DRAFT pre-registration, not agreed |
-| `Results/stats/stats.json`, `drop_report.json` | Committed statistics |
-| `Data/processed/pairs.parquet` | Pair table (git-ignored) |
+| `Src/phantomjam/stats.py` | Speed SD, η grid, gap bands, sparse bins, near-equilibrium share |
+| `Src/phantomjam/events.py` | Events, dips, D, labels, exclusion counts, Makridis comparison |
+| `Src/phantomjam/event_figures.py` | Six random events per campaign (seed 0) |
+| `Src/phantomjam/evaluate.py` | `score()`: AUROC, balanced accuracy, grouped bootstrap |
+| `Configs/` | `data.toml`, `campaigns.toml`, `events.toml`, `stats.toml`, `eval.toml`, `baselines.toml`, `splits/*.toml` |
+| `Tests/` | 35 synthetic-data tests, including known-D dips, a non-recovering dip, overlapping dips and an event crossing the ACC-max cut |
+| `Checks/` | Numerical checks C1 to C7 (synthetic) |
+| `Results/stats/` | AstaZero statistics and drop report; `<campaign>/audit.json` and `drop_report.json` |
+| `Results/events/` | AstaZero event summaries, figures and deviations |
 
-## Folder layout and naming rule
+### Campaigns
 
-Top-level folders have an initial capital only (`Src`, `Tests`, `Checks`, `Configs`, `Docs`, `Data`, `Results`, `Jobs`). Everything below them is lowercase. File names are unchanged: Python files are lowercase and root files keep their usual names. The rule is written in `CLAUDE.md`.
+All seven openACC campaigns were downloaded (all under 500 MB) and audited. **Only AstaZero passes the data-quality rules** (prereg 1.2):
 
-The old `data/` folder was moved to `Data/`. All 13 raw files (100,488,029 bytes) were checked after the move.
+| Campaign | Verdict | Why |
+| --- | --- | --- |
+| AstaZero | passes | 4 followers; gap-rate vs Δv r = 0.9998 |
+| ZalaZONE | excluded | r = 0.940 (median pair 0.976; 26% of pairs ≥ 0.99) |
+| Vicolungo | excluded | r = 0.36; some pairs negative (cars out of the listed order or IVS between the wrong cars) |
+| JRC low speed | excluded | at most 2 followers; r = 0.988 |
+| Cherasco | excluded | at most 2 followers; r = 0.62 |
+| Casale | excluded | 1 follower |
+| One vehicle, multiple drivers | excluded | one car, no gap |
 
-Imports work through the lowercase package `Src/phantomjam/`, installed with `pip install -e .`. pytest finds it through `pythonpath = ["Src"]` in `pyproject.toml`, without an install.
+### AstaZero events (`Results/events/astazero/summary.md`)
 
-## Commands
+- 109 leader slowdowns: 58 recovering, 42 non-recovering, 9 truncated at the end of a file. The 4 Jul perturbations hold the low speed for 69 to 297 s, so all of them are non-recovering under the 60 s rule.
+- 36 events after merging (7 merged events absorb 22 slowdowns; the longest window is 646 s); 3 need a dropped sample; **33 analysed, 132 pairs, all ACC-min** (22 training events, 11 test, none validation).
+- Labels at 1.05: 123 grow, 2 die, 7 dead band. At 1.02: 127 / 2 / 3. At 1.00: 129 / 3 / 0. Test set: 44 grow, 0 die at every threshold.
+- No human or ACC-max event exists. No type meets the small-type rule.
+- Makridis comparison: 33 events against 39 or 102; growing pairs (D > 1) by position 33 / 31 / 33 / 32 against 39 / 22 / 31 / 23; 129 of 132 against 115 of 156.
+
+## Rebuild from a fresh clone
+
+Python ≥ 3.11, plain venv, any OS. About 870 MB of downloads in total; AstaZero alone is 100 MB and is all you need for the analysis.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+git clone <repo> && cd <repo>
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt && pip install -e .
-python -m phantomjam.load_openacc     # pair table + drop report
-python -m phantomjam.splits           # per-type counts, all split configs
-python -m phantomjam.stats            # Results/stats/stats.json
+
+# raw data (git-ignored), one campaign at a time; --list shows the files without downloading
+python -m phantomjam.download --campaign astazero          # 13 files, 100 MB -> Data/raw/astazero
+python -m phantomjam.download --campaign zalazone          # 77 files, 246 MB
+python -m phantomjam.download --campaign vicolungo         # 15 files, 76 MB
+python -m phantomjam.download --campaign cherasco          # 14 files, 70 MB
+python -m phantomjam.download --campaign jrc_low_speed     # 27 files, 22 MB
+python -m phantomjam.download --campaign casale            # 12 files, 12 MB
+python -m phantomjam.download --campaign one_vehicle_multiple_drivers   # 441 files, 345 MB (slow: small files)
+# or: python -m phantomjam.download --all
+
+# pair tables and audits
+python -m phantomjam.load_openacc                          # Data/processed/astazero/pairs.parquet, Results/stats/drop_report.json
+python -m phantomjam.load_campaign --all                   # Data/processed/<campaign>/pairs.parquet, Results/stats/<campaign>/drop_report.json
+python -m phantomjam.audit_campaign --all                  # Results/stats/<campaign>/audit.json, prints pass/fail
+python -m phantomjam.splits                                # per-type row counts for every split
+python -m phantomjam.stats                                 # Results/stats/stats.json
+
+# events (AstaZero is the only passing campaign)
+python -m phantomjam.events --campaign astazero            # Data/processed/astazero/{events,event_list,candidates}.parquet, Results/events/astazero/summary.*
+python -m phantomjam.event_figures --campaign astazero     # Results/events/astazero/figures/
 pytest
 ```
 
-The pre-push size check is in `CLAUDE.md`.
+## Pickup check
 
-Python 3.11+ is required (`tomllib`). Pinned: numpy 2.5.5, scipy 1.18.1, pandas 3.1.1, pyarrow 26.0.1, matplotlib 3.11.2, pytest 9.2.0. Torch is not included yet.
+1. Rebuild as above (AstaZero is enough).
+2. `pytest`: 35 tests pass.
+3. `git status --porcelain Results/`: empty. The rebuilt `summary.json`, `summary.md`, `stats.json` and drop reports must match the committed ones byte for byte. Check in particular: 33 analysed events, 132 pairs, labels at 1.05 of 123 grow, 2 die and 7 dead band, and a test set of 11 events and 44 pairs.
+4. Run the pre-push size check in `CLAUDE.md`.
 
-## Pair table schema (`Data/processed/pairs.parquet`, 539,147 rows, 867 chunks)
+If any count differs, stop and find out why before building on it.
+
+## Schemas
+
+### Pair table (`Data/processed/<campaign>/pairs.parquet`; AstaZero 539,147 rows, 867 chunks)
 
 | Column | Type | Meaning |
 | --- | --- | --- |
-| run_id | category | `YYYY-MM-DD_platoonN` |
+| campaign | category | other campaigns only (the AstaZero table has no such column) |
+| run_id | category | AstaZero `YYYY-MM-DD_platoonN`; others `YYYY-MM-DD_<file stem>` |
 | file | category | source CSV name |
 | date | category | `YYYY-MM-DD` |
-| position | int8 | follower position, 2–5 (1 = platoon leader) |
-| follower_vehicle | category | e.g. `Tesla(Model3)` (metadata spelling) |
-| leader_vehicle | category | vehicle directly ahead |
-| controller_type | category | `human`, `ACC-min` or `ACC-max`, from the follower's Driver column plus Distance_setting (checked against the ACC flag) |
+| position | int8 | follower position, 2 to 5 in AstaZero (1 = platoon leader) |
+| follower_vehicle, leader_vehicle | category | metadata spelling, e.g. `Tesla(Model3)` |
+| controller_type | category | `human`, `ACC-min`, `ACC-max` (others also `ACC-mid`, `unknown`); per sample in other campaigns |
 | t | float | s, file time rounded to 0.1 |
-| v_lead, v | float | m/s, raw Doppler speed of the leader and the follower |
-| gap | float | m, IVS_{position−1}, bumper to bumper |
+| v_lead, v | float | m/s, raw Doppler speed of the direct leader and the follower |
+| gap | float | m, IVS(p−1), bumper to bumper |
 | dv | float | m/s, v_lead − v |
-| a | float | m/s², 11-sample Savitzky–Golay (order 2) derivative of v, computed on the full raw series |
-| x_lead | float | m, trapezoidal integral of v_lead from the start of the file (pair-local frame) |
+| a | float | m/s², 11-sample Savitzky–Golay (order 2) derivative of v |
+| x_lead | float | m, trapezoidal integral of v_lead from the file start (AstaZero) or stretch start (others) |
 | x | float | m, x_lead − gap |
-| chunk_id | str | `{run_id}_p{position}_c{NNN}`, 60 s chunks (the tail is merged, so chunks are 60 to under 120 s) |
+| chunk_id | str | `{run_id}_p{position}_c{NNN}`; 60 s chunks (60 to under 120 s with the merged tail) |
 
 Rows are sorted by file, position and t. Chunks never cross a dropped sample.
 
-## `score()` signature
+### Event × pair table (`Data/processed/astazero/events.parquet`, 132 rows, one per (event_id, pair_id))
+
+| Column | Meaning |
+| --- | --- |
+| campaign, run_id, file, date | where the event is |
+| event_id | `{run_id}_e{NNN}`, numbered in time order within the run over all events (any status) |
+| pair_id, position | follower position (they are equal); `score()` keys on (event_id, pair_id) |
+| split | `train` / `val` / `test` under `by_run_time_blocks`, by whole window |
+| t_fall, t_rec, window_start, window_end | s; window = [t_fall − 5, t_rec + 20] |
+| n_merged | recovering slowdowns merged into the event |
+| leader_depth | platoon leader's depth (m/s) |
+| follower_vehicle, leader_vehicle, vehicle, setting, controller_type | `vehicle` = follower vehicle and `setting` = `min` / `max` / `none` are `score()`'s bootstrap strata |
+| lead_start, lead_min, lead_depth | direct leader: start level, lowest speed in the dip window, depth |
+| foll_start, foll_min, foll_depth, t_foll_min | the same for the follower, with the time of its minimum |
+| D | foll_depth ÷ lead_depth; NaN if `no_label_reason` is set |
+| no_label_reason | `leader_dip_below_floor` (direct leader dipped < 1 m/s) or `controller_change`; else null |
+| scored | False if the follower's pre-fall mean speed is below 2 m/s or there is no D |
+| foll_recovered, foll_min_in_last_5s | the non-recovering-follower flags of prereg 4.3 |
+| v_prefall, h_prefall | follower mean speed and mean gap ÷ speed over the 5 s pre-fall window (baseline 2's h) |
+| makridis_foll, makridis_lead, makridis_grows | Eq. 6 values per car and the pair verdict |
+| ciuffo_linf_foll, ciuffo_linf_lead, ciuffo_ratio | L∞ per car and follower ÷ leader |
+| label_105, label_102, label_100 | 1 grows, 0 dies, NaN dead band or no D |
+| **label** | the primary label (label_105) where `scored`, else NaN; this is what `score()` uses |
+
+`event_list.parquet` has one row per event of any status (`analysed`, `needs_dropped_sample`, `truncated`, `split_boundary`), with `k_fall`, `t_hit`, `leader_level`, `window_s` and `leader_min`. `candidates.parquet` has one row per leader slowdown before merging (`recovering`, `non_recovering`, `truncated`).
+
+## `score()`
 
 ```python
 from phantomjam.evaluate import score
@@ -77,81 +155,38 @@ score(predictions, events, threshold=1.0, n_boot=1000, ci=0.95, seed=0,
       pred_col="D_hat", label_col="label") -> pd.DataFrame
 ```
 
-- `predictions` has one row per (event_id, pair_id), with column `D_hat`.
-- `events` has the same keys, plus `label` (1 grows, 0 dies, NaN dead band), `controller_type`, `vehicle` and `setting`.
-- It returns one row per group (`overall` and each type present), with these columns: n_events, n_pairs, n_grow, n_die, n_excluded, auroc and auroc_lo/hi, bacc and bacc_lo/hi, and the number of valid resamples.
-- The bootstrap resamples whole events within strata. An event's stratum is the combination of the distinct vehicle and setting values among its pairs. `Configs/eval.toml` holds the defaults.
+- `predictions`: one row per (event_id, pair_id) with `D_hat`. Every labelled pair needs one.
+- `events`: `events.parquet` filtered to the split you score (for Pass 1, `split == "test"`).
+- It returns one row per group (`overall` and each type present), with n_events, n_pairs, n_grow, n_die, n_excluded, auroc and auroc_lo/hi, bacc and bacc_lo/hi, and the number of valid resamples. With one class only, AUROC is NaN; that is the case for the primary test set now.
+- Other campaigns: an event whose pairs differ in type must be split into one scoring unit per type (prereg 4.6). It does not arise in AstaZero.
 
-## Drop counts (absolute 0.2 m/s reading; full tables in `Docs/data_audit.md` §5)
+## `Configs/baselines.toml`
 
-| Rule | Rows dropped |
-| --- | --- |
-| Raw pair rows (134,916 file rows × 4 followers) | 539,664 |
-| Gap outside [0.5, 120] m (all in platoon3, IVS1 > 120 m) | 96 |
-| ṡ–Δv consistency, abs 0.2 m/s, SG ṡ | 132 |
-| Segment shorter than 60 s (2 fragments, both ACC-min, 28.9 s) | 289 |
-| Chunk tail | 0 |
-| **Kept** | **539,147 (99.90%)** |
+- `[common.dhat_model_based]`: **the D̂ protocol for baselines 3, 4, 5 and our model** (prereg 7.4). Pair mode: each follower is replayed alone against its recorded direct leader from the recorded state at window_start, with semi-implicit Euler at 0.1 s; speed is clipped at 0; non-positive gaps are counted. The simulated speed goes through the same start-level and dip rules (use `foll_start`'s window and the dip window [t_fall, window_end]). D̂ = simulated follower depth ÷ `lead_depth`. Deterministic for 3, 5 and our drift; mean over seeds 0 to 19 for baseline 4.
+- Baseline 1: D̂ = 0.5 + p, where p is the training share of growing pairs of the type; the pooled share for a type with no training pairs.
+- Baseline 2: score −h_prefall; cut h* on labelled training pairs; D̂ = h*/h.
+- Baseline 3: IDM per type, rollout fit on training chunks, `differential_evolution` seed 0, δ = 4, bounds in the file.
+- Baseline 4: baseline 3 plus AR(1) noise fitted by the Kalman likelihood (observation noise 0.02 m/s), 20 seeds.
+- Baseline 5: cf-stability v2.2.0 MLP, **one per controller type**, Adam with weight decay 0, published settings, six forced changes listed with reasons. Early stopping: ACC-min on platoon8; human and ACC-max on the last 15% in time of their own training data with a 60 s buffer, taken out of training.
+- Any further change goes into the config, with its reason, before training, never after a score is seen.
 
-Every file keeps at least 99.6%.
+## What Person 2 builds next
 
-## Statistics (`Results/stats/stats.json`, `Docs/data_audit.md` §7–8)
+1. **`Docs/model_spec.md`** before any code: the drift (memoryless, no past accelerations, sign limits f_s ≥ 0, f_v ≤ 0, f_Δv ≥ 0), the AR(1) noise head with observation noise 0.02 m/s, the likelihood, the integrator, the training data (training split chunks), what "noise-free" means for Pass 1, and how the margin m = ½ f_v² − f_Δv f_v − f_s is read (never in the loss).
+2. **The model** in `Src/phantomjam/`, trained on the training split only. Add torch to `requirements.txt` when training starts (pinned, as the rest).
+3. **The five baselines** exactly as `Configs/baselines.toml` says, with a shared pair-mode replay function for D̂ so that every model-based predictor goes through the same code.
+4. **Pass 1**: D̂ for every analysed event × pair, scored with `score()`. Because of deviation D1, first get the team's decision on what to report, write it down as a deviation, then score.
 
-- **Speed SD** (follower v), pooled / within-chunk: overall 4.86 / 3.56; human 4.51 / 3.01; ACC-min **5.04 / 3.77**; ACC-max 4.18 / 3.08 m/s.
-- **η grid**, ACC-min within-chunk SD (suggested reference), for 0, 2, 3.5, 5, 7, 10, 15%: 0, 0.075, 0.132, 0.188, 0.264, 0.377, 0.565 m/s. Under the ACC-min pooled SD: 0, 0.101, 0.176, 0.252, 0.353, 0.504, 0.755 m/s.
-- **Time** (follower-hours, raw → pair table): human 3.13 → 3.13, ACC-min 10.49 → 10.48, ACC-max 1.37 → 1.37. Table 4 lists human 3.12 h and ACC 15.59 h. The files match both if the ACC figure includes the leader in all 10 runs (11.86 + 3.75 = 15.60 h).
-- **Gap band** 5–95% per 2 m/s speed bin, overall and per type. ACC-max gaps are about twice ACC-min gaps at the same speed.
-- **Sparse bins** (< 600 rows) are excluded from margin curves: human 2–12 m/s; ACC-min 34–36; ACC-max 0–14; pooled 34–36.
-- **Near-equilibrium share** (v ≥ 2 m/s, |Δv| < 0.5, |a| < 0.2, held for 5 s): 0.38 overall (human 0.27, ACC-min 0.39, ACC-max 0.57).
+**The audit arms (Person 3) treat weight decay as a separate factor.** Any optimiser with weight decay (AdamW, or Adam with `weight_decay`) must be set to 0 in those arms unless the weight-decay factor is switched on. Keep weight decay as an explicit config setting in your model code, not a hidden default, so that Person 3 can switch it.
 
-## Split options (rows per type in `Docs/data_audit.md` §6)
+Person 3 runs the noise audit (Pass 2) on AstaZero ACC-min only: 44 growing test pairs, five training seeds per arm and level, "reads stable" = D̂ < 1.00 from the drift (prereg 7.2).
 
-1. `by_run`: test platoon10 (human), platoon9 and 050719_platoon1 (ACC-min); val platoon8. Cannot test ACC-max.
-2. `by_day`: train 4 Jul, test 5 Jul. Tests ACC-min only.
-3. `lovo`: four follower-vehicle folds. Every type is tested, but neighbouring pairs see the same perturbations in train. The BMW fold is also the position-3 fold.
-4. `by_run_time_blocks`: option 1 plus the last 30% of platoon4 as test, with a 60 s buffer. ACC-max gets 13,172 test rows. This is a weaker test than a held-out run.
+## Cluster
 
-## Decided on 21 Nov 2026
-
-- **0.2 rule:** absolute 0.2 m/s with SG ṡ is the default. The relative reading and its 0.5 m/s |Δv| floor are kept in config as a reference only.
-- **Speed bins:** 2 m/s. Margin curves exclude sparse bins and say so.
-
-## Decided on 24 Nov 2026 (chosen by Anirudh, pending team agreement; full text in `Docs/prereg_draft.md`)
-
-**Decisions:** label 1.05 primary (1.02 and 1.00 reported); event rule A; split `by_run_time_blocks` primary, `lovo` separate; small types judged within type only with at least 10 growing and 10 dying labelled pairs, each class from at least 5 events, overall AUROC always judged, "wide interval" flag below 20 pairs; dip magnitude (b); noise reference 3.77 m/s; near-equilibrium as in section 6 of the draft; five baselines; event count reported against 39 and 102.
-
-**Implementation details:**
-1. Dip window anchored on the leader's fall: start level over the 5 s before it, dip from it to leader recovery + 20 s (`Checks/c7_search_margin.py`).
-2. Non-recovering follower dips are kept; counts and a sensitivity run are reported.
-3. Overlapping events merge by the leader's windows, no cap.
-4. Short-gap baseline: score −h, cut fitted on training labels only.
-5. IDM: training split, per type, rollout fit, `differential_evolution` seed 0, bounds in `Configs/baselines.toml`, δ = 4.
-6. ACC-min on 4 and 5 Jul is one type; day breakdown is descriptive.
-7. Events found on whole contiguous runs, assigned by whole window; events crossing the cut, touching the buffer or needing a dropped sample are excluded.
-
-**Baselines 4 and 5:** AR(1) fitted by the Kalman likelihood (speed noise 0.02 m/s) on the IDM's unexplained acceleration, 20 seeds. cf-stability v2.2.0 with its published settings and six forced changes, all in `Configs/baselines.toml`: one MLP per controller type; early stopping on platoon8 for ACC-min and on the last 15% of their own training data (60 s buffer) for human and ACC-max; optimiser Adam (Gorodnichev and Moseva 2026, section 4.3).
-
-## Open
-
-1. ☐ Team agreement on every item in `Docs/prereg_draft.md`.
-2. ☐ Then commit `Docs/prereg.md` (the commit hash is the time stamp). No events, D or labels before that.
-3. ☑ D̂ for model-based predictors (baselines 3, 4, 5 and our model), decided 24 Nov 2026: pair mode, each follower replayed against its recorded direct leader, simulated dip measured with the label's window and depth rules, D̂ = simulated follower depth ÷ recorded leader depth; deterministic for 3, 5 and our drift, mean over 20 seeds for 4 (`Configs/baselines.toml`, `[common.dhat_model_based]`).
-4. Not a prereg item: the 10 smaller config choices from 21 Nov (chunk tails merged, minimum fragment 60 s, SG order 2) stay as built.
-
-## Differences from the expected layout
-
-The expected layout was confirmed in every respect: the 45 identical column names, metadata, run modes, 0.1 s step from 1.0 s, and the IVS definition (checked against the speed difference, correlation ≥ 0.999). Small findings:
-
-- The leader shows `ACC` in Driver1 in the manual files, consistent with the notes. The ACC = 0 flag describes the followers.
-- The Distance_setting rows of platoon3 and platoon10 have no trailing commas.
-- Time values carry floating-point drift (1e-12), so the parser rounds them.
-- Audi(A8) always leads and BMW(X5) is always third.
-- There are no NaNs and no negative IVS. The minimum IVS is 1.18 m. 96 samples are over 120 m (platoon3 IVS1).
-- Raw-difference ṡ is barely noisier than SG ṡ. IVS noise is much lower than the 2 cm assumed.
-- Table 4's ACC hours appear to include the leader (see above).
+Not used so far. If needed: account `courses`, QoS `course`, partition `rtx`, 1 GPU, 12 h, at most 2 running and 10 submitted, `gpu:1g.24gb` or `gpu:2g.48gb`, never h200. Raw data stays in /home; /scratch is purged. Job files go in `Jobs/slurm/`.
 
 ## Not done (by design)
 
-- No events, D, labels or event counts on real data, and neither event rule has been run.
-- No torch, no model, no baselines trained, no cluster use. The cf-stability v2.2.0 code (not data) was downloaded once to read its settings; nothing from it was run.
-- No collaborators or settings changed on GitHub.
+- Nothing trained; no torch in the requirements yet.
+- No GitHub settings or collaborators changed.
+- No campaign other than AstaZero has events (none passes).

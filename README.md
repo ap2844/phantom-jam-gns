@@ -34,10 +34,17 @@ Data/raw/astazero/
 ## Running
 
 ```bash
+python -m phantomjam.download --campaign astazero   # raw files from the JRC FTP (or --all for all seven campaigns)
 python -m phantomjam.load_openacc   # builds Data/processed/astazero/pairs.parquet and Results/stats/drop_report.json
+python -m phantomjam.load_campaign --all   # pair tables for the other campaigns
+python -m phantomjam.audit_campaign --all  # raw-file audits and the data-quality exclusion rules
 python -m phantomjam.splits         # prints per-controller-type row counts for every split in Configs/splits/
 python -m phantomjam.stats          # writes Results/stats/stats.json
+python -m phantomjam.events --campaign astazero         # events, D and labels (Docs/prereg.md)
+python -m phantomjam.event_figures --campaign astazero  # six random events plotted
 ```
+
+The full rebuild and the pickup check are in `HANDOFF.md`.
 
 All thresholds and choices are in `Configs/*.toml`.
 
@@ -55,11 +62,11 @@ The tests use synthetic data only and do not need the AstaZero files.
 
 | Folder | Contents |
 | --- | --- |
-| `Src/phantomjam/` | data loading, splits, statistics, evaluation |
+| `Src/phantomjam/` | download, data loading, audits, splits, statistics, events, evaluation |
 | `Tests/` | pytest suite |
-| `Checks/` | numerical checks C1–C5 on simulated linear car-following systems |
-| `Configs/` | TOML configs for data, splits, statistics, evaluation |
-| `Docs/` | data audit and pre-registration draft |
+| `Checks/` | numerical checks C1–C7 on simulated linear car-following systems |
+| `Configs/` | TOML configs for data, campaigns, events, splits, statistics, evaluation, baselines |
+| `Docs/` | data audits, pre-registration (`prereg.md`) and its rationale |
 | `Data/` | raw and processed data (not committed) |
-| `Results/` | `stats/` (committed) and `runs/` (not committed) |
+| `Results/` | `stats/` and `events/` (committed) and `runs/` (not committed) |
 | `Jobs/` | cluster job files |
