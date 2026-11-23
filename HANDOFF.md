@@ -127,13 +127,13 @@ Every file keeps at least 99.6%.
 6. ACC-min on 4 and 5 Jul is one type; day breakdown is descriptive.
 7. Events found on whole contiguous runs, assigned by whole window; events crossing the cut, touching the buffer or needing a dropped sample are excluded.
 
-**Baselines 4 and 5:** AR(1) fitted by the Kalman likelihood (speed noise 0.02 m/s) on the IDM's unexplained acceleration, 20 seeds. cf-stability v2.2.0 with its published settings and five forced changes, all in `Configs/baselines.toml`.
+**Baselines 4 and 5:** AR(1) fitted by the Kalman likelihood (speed noise 0.02 m/s) on the IDM's unexplained acceleration, 20 seeds. cf-stability v2.2.0 with its published settings and six forced changes, all in `Configs/baselines.toml`: one MLP per controller type; early stopping on platoon8 for ACC-min and on the last 15% of their own training data (60 s buffer) for human and ACC-max; optimiser Adam (Gorodnichev and Moseva 2026, section 4.3).
 
 ## Open
 
 1. ☐ Team agreement on every item in `Docs/prereg_draft.md`.
 2. ☐ Then commit `Docs/prereg.md` (the commit hash is the time stamp). No events, D or labels before that.
-3. Unspecified so far: how D̂ is produced for baselines 3 and 5 (suggested: D from one deterministic rollout with the recorded direct leader, as baseline 4 does per seed).
+3. ☑ D̂ for model-based predictors (baselines 3, 4, 5 and our model), decided 24 Nov 2026: pair mode, each follower replayed against its recorded direct leader, simulated dip measured with the label's window and depth rules, D̂ = simulated follower depth ÷ recorded leader depth; deterministic for 3, 5 and our drift, mean over 20 seeds for 4 (`Configs/baselines.toml`, `[common.dhat_model_based]`).
 4. Not a prereg item: the 10 smaller config choices from 21 Nov (chunk tails merged, minimum fragment 60 s, SG order 2) stay as built.
 
 ## Differences from the expected layout

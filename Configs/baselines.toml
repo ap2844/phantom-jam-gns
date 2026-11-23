@@ -6,8 +6,28 @@
 fit_split = "train"            # every fitted baseline uses the training split only
 pre_fall_window_s = 5.0        # mean over the 5 s before the leader's fall starts
 
+# How D_hat is produced for every model-based predictor: baselines 3, 4 and 5 and our model.
+# Decided 24 Nov 2026 (Docs/prereg_rationale.md, Decisions log, Step 0).
+[common.dhat_model_based]
+applies_to = ["baseline3_idm", "baseline4_idm_ar1", "baseline5_cf_stability_mlp", "our_model"]
+mode = "pair"                  # each follower is replayed alone against its recorded direct leader
+leader = "recorded direct leader: speed and position from the pair table, never simulated"
+start = "window start, 5 s before the leader's fall; initial gap and speed are the recorded values"
+warm_up = "any history a model needs comes from the recorded samples before the window start"
+dt_s = 0.1
+integrator = "semi-implicit Euler: v first, then x with the new v"
+speed_floor_mps = 0.0          # simulated speed is clipped at 0 (no reversing)
+non_positive_gap = "counted and reported per predictor; D_hat is still computed"
+dip = "the simulated follower speed goes through exactly the window and depth rules used for the labels (Configs/events.toml): start level = mean over the 5 s before the leader's fall; depth = start level - lowest speed from the fall to the leader's recovery + 20 s"
+dhat = "simulated follower depth / recorded direct-leader depth (the same denominator as the label)"
+deterministic = ["baseline3_idm", "baseline5_cf_stability_mlp", "our_model"]   # our model: drift only, noise off
+stochastic = { baseline4_idm_ar1 = "mean of D over noise seeds 0..19" }
+
 [baseline1_type_only]
 description = "Predicts the label from controller type alone."
+score = "p = share of labelled training pairs of that controller type that grow (primary label)"
+dhat = "0.5 + p"               # so D_hat > 1 exactly when p > 0.5; AUROC within one type is 0.5 by construction
+unseen_type = "p = pooled training share"   # e.g. a type in another campaign that AstaZero training lacks
 
 [baseline2_short_gap]
 description = "Short time headway amplifies. Score = -h, h = mean(gap / follower speed) over the pre-fall window."
@@ -70,6 +90,9 @@ inputs = "standardised last state: gap s, speed v, dv (release convention dv = v
 output = "acceleration"
 
 [baseline5_cf_stability_mlp.train]
+per_type = true                 # one MLP per controller type (forced change below)
+optimizer = "adam"              # train.yaml does not name it; Adam per Gorodnichev and Moseva (2026), section 4.3
+weight_decay = 0.0              # Adam default; no weight decay is named in the release
 lr = 1.0e-3
 batch_size = 4096
 max_epochs = 100
@@ -85,6 +108,15 @@ dtype = "float32"
 device = "auto"
 seed = 0                        # release default
 
+[baseline5_cf_stability_mlp.early_stopping]
+patience = 10
+"ACC-min" = "val split: 2019-07-04_platoon8"
+human = "time block: last 15% of the type's training data (2019-07-04_platoon3)"
+"ACC-max" = "time block: last 15% of the type's training data (training part of 2019-07-04_platoon4)"
+time_block_fraction = 0.15      # of the type's training time span, per run, assigned by chunk
+time_block_buffer_s = 60.0      # chunks ending within this before the block are dropped from training
+taken_out_of_training = true
+
 # Changes our data forces. Each is listed with its reason. Any further change must be added here and
 # justified before training, never after a score is seen.
 [[baseline5_cf_stability_mlp.changes_from_published]]
@@ -98,14 +130,19 @@ detail = "The release trains on its own extracted event sets. We train on the ch
 reason = "Our data pipeline; the release's extraction is not used."
 
 [[baseline5_cf_stability_mlp.changes_from_published]]
-what = "split and early stopping"
-detail = "The release's driver/site folds are replaced by our split (by_run_time_blocks). Early stopping (patience 10) uses our validation run, platoon8."
-reason = "Our split is fixed by the prereg. The only validation run is platoon8."
+what = "split"
+detail = "The release's driver/site folds are replaced by our split (by_run_time_blocks)."
+reason = "Our split is fixed by the prereg."
 
 [[baseline5_cf_stability_mlp.changes_from_published]]
-what = "one pooled model"
-detail = "One MLP is trained on all controller types in the training split, with no type input. The release has separate human and ACC views."
-reason = "The validation run (platoon8) is ACC-min only, so a per-type model for human or ACC-max would have no validation set for early stopping. The release's MLP has no type input."
+what = "one model per controller type"
+detail = "One MLP per controller type (human, ACC-min, ACC-max), each trained on that type's training split only, with no type input. This follows the release's separate human and ACC views. Replaces the earlier plan of one pooled model (changed 24 Nov 2026, before any training)."
+reason = "The release trains its views separately; a per-type fit also matches baselines 3 and 4."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "early stopping sets"
+detail = "Patience 10 on the validation loss. ACC-min: platoon8 (the validation run). Human and ACC-max: the last 15% in time of that type's own training data (platoon3 for human; the training part of platoon4 for ACC-max), with a 60 s buffer before it. Chunks starting at or after the 85% point are the early-stopping set; chunks ending within 60 s before it are dropped; both are taken out of training. The early-stopping sets are never scored."
+reason = "platoon8, the only validation run, holds only ACC-min, so human and ACC-max need their own early-stopping data, and it must come from their training data."
 
 [[baseline5_cf_stability_mlp.changes_from_published]]
 what = "package versions"
