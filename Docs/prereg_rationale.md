@@ -272,6 +272,31 @@ The eight decisions leave these unfixed. Each must be decided and written into `
 6. Whether ACC-min on 4 Jul and on 5 Jul count as one type (HANDOFF.md, open item).
 7. Whether chunk boundaries and the ACC-max time-block cut may split an event, or events are found on whole runs and assigned to one side.
 
+## Decisions log (24 Nov 2026)
+
+Chosen by Anirudh in a discussion on 24 Nov 2026, pending team agreement. Where a choice differs from the proposal above, the difference and the reason are given. The seven open details above are all resolved here.
+
+**Decisions**
+1. **Label.** Primary threshold 1.05, with 1.02 and 1.00 reported. As proposed. A ±5% band sits just above the ±3.8% that sensor noise alone can cause (c6, 5 cm/s, 2 m/s dip).
+2. **Event rule.** Option A. As proposed. Option B needs three thresholds no paper gives.
+3. **Split.** `by_run_time_blocks` as primary, `lovo` reported separately. As proposed.
+4. **Small controller types.** Differs from the proposal. The proposal counted events (10 growing and 10 dying events). The choice counts labelled pairs: at least 10 growing and 10 dying pairs in the test set, each class from at least 5 different events. Overall AUROC is always judged. A judged type with under 20 pairs of either class is flagged "wide interval". Reason: an event has up to four pairs, so an event-level label is ambiguous (one event can hold both classes), AUROC is scored on pairs, and the bootstrap resamples events. Caveat: the c6 intervals in section 7 assume independent samples. Pairs in one event are correlated, so the true intervals are wider, and the 5-event minimum only partly guards against this.
+5. **Magnitude.** (b), each car's own starting level, as proposed. The starting level is now measured over the 5 s before the **leader's** fall, not the car's own fall (see open detail 1).
+6. **Noise reference, near-equilibrium definition, baseline list, 39-and-102 count.** Confirmed as proposed.
+
+**Open details**
+1. **Dip window.** Differs from the wording of decision 2 ("its own fall"). Each car's start level and dip are measured in windows anchored on the leader's fall: 5 s before it for the level; from it to the leader's recovery plus 20 s for the dip. Reason: no follower response decides where to measure. The 20 s margin comes from `Checks/c7_search_margin.py` (synthetic; assumed delays up to 3 s per car, linear follower): 10 s gives a D error of 0.102, 20 s gives 0.000.
+2. **Non-recovering follower dip.** Keep the pair, report counts and a sensitivity analysis with them excluded.
+3. **Overlapping events.** Merge by the leader's windows, no cap.
+4. **Short-gap baseline.** Score −h, cut h* fitted on training labels only, direction fixed in advance.
+5. **IDM calibration.** Training split only, one fit per type, rollout fit. Bounds (v0 15 to 45 m/s; T 0.5 to 4 s; s0 0.5 to 8 m; a 0.1 to 4 m/s²; b 0.1 to 5 m/s²), δ = 4, `differential_evolution` with seed 0 and default settings, are fixed in `Configs/baselines.toml`. They cover the speeds (up to 34.5 m/s) and headways (up to about 3.5 s) in the data; the values are judgement. Any fitted parameter at a bound is reported.
+6. **ACC-min on 4 and 5 Jul.** One type, with a descriptive breakdown by day.
+7. **Events and chunks.** Found on whole contiguous runs, assigned to one side by the whole window; events crossing the cut, touching the buffer or needing a dropped sample are excluded.
+
+**Baselines 4 and 5 (left unspecified in section 8).** Baseline 4: AR(1) σ and ρ fitted by the Kalman likelihood (speed observation noise fixed at 0.02 m/s, as in our model) on the acceleration the baseline 3 IDM does not explain, training split only, one fit per type, 20 noise seeds. A naive lag-1 fit was rejected because it biases ρ low (`Checks/c1_measurement_noise.py`). Baseline 5: cf-stability v2.2.0 with its published settings (read from the release's `configs/train.yaml` and `configs/model/mlp.yaml`, code only, nothing run), trained on our training split. Five changes are forced by our data and listed with reasons in `Configs/baselines.toml`: the dv sign (the release uses v − v_lead), our pair table as data source, our split and validation run for early stopping, one pooled model without type input (the validation run is ACC-min only), and package versions. Both baselines are in `Configs/baselines.toml`.
+
+**Not pursued.** Adding other openACC campaigns. The prereg stays on AstaZero.
+
 ## Sources
 
 - Ciuffo, B. et al. (2021). Requiem on the positive effects of commercial adaptive cruise control on motorway traffic and recommendations for future automated driving systems. *Transportation Research Part C* 130:103305. Sections 3.2 and 5.3, Eq. 3.

@@ -1,6 +1,6 @@
 # HANDOFF: Person 1, first half (repo, audit, pair table, splits, statistics, score)
 
-Status, 21 Nov 2026: tasks 1–9 are done and the tests pass. No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The repo is on GitHub (private), as `phantom-jam-gns`.
+Status, 24 Nov 2026: tasks 1–9 are done and the tests pass. All pre-registration choices and implementation details are decided by Anirudh (pending team agreement); see `Docs/prereg_draft.md`. No events, depth ratios D, labels or event counts have been computed on the AstaZero data. The repo is on GitHub (private), as `phantom-jam-gns`.
 
 ## What was built and where
 
@@ -13,8 +13,9 @@ Status, 21 Nov 2026: tasks 1–9 are done and the tests pass. No events, depth r
 | `Src/phantomjam/config.py` | TOML loading and repo-relative paths |
 | `Configs/data.toml`, `stats.toml`, `eval.toml`, `splits/*.toml` | Every threshold and choice |
 | `Tests/` | Synthetic-data tests for the parser, splits, stats and score |
-| `Checks/` | C1–C6 check scripts, copied verbatim |
-| `Docs/prereg_rationale.md` | Reasons and numbers behind each suggested prereg choice |
+| `Checks/` | C1–C7 check scripts (C7, the dip-window margin, is synthetic) |
+| `Docs/prereg_rationale.md` | Reasons and numbers behind each prereg choice, with a Decisions log |
+| `Configs/baselines.toml` | Baselines 1–5: methods, IDM bounds, Kalman AR(1) fit, cf-stability settings and forced changes |
 | `Docs/data_audit.md` | File audit, drop counts, splits, statistics |
 | `Docs/prereg_draft.md` | DRAFT pre-registration, not agreed |
 | `Results/stats/stats.json`, `drop_report.json` | Committed statistics |
@@ -113,28 +114,27 @@ Every file keeps at least 99.6%.
 - **0.2 rule:** absolute 0.2 m/s with SG ṡ is the default. The relative reading and its 0.5 m/s |Δv| floor are kept in config as a reference only.
 - **Speed bins:** 2 m/s. Margin curves exclude sparse bins and say so.
 
-## Open (☐ in `Docs/prereg_draft.md`; suggestions, not agreed)
+## Decided on 24 Nov 2026 (chosen by Anirudh, pending team agreement; full text in `Docs/prereg_draft.md`)
 
-1. ☐ **Split.** Suggested: `by_run_time_blocks` as primary, the only option that tests all three controller types without the test slowdowns appearing in training. `lovo` also tests all three, but neighbouring pairs share the held-out car's slowdowns, so it is reported separately.
-2. ☐ **Noise reference.** Suggested: the ACC-min within-chunk speed SD (3.77 m/s). The audit runs on ACC-min only, and the pooled SD includes switches between speed levels.
-3. ☐ **Near-equilibrium.** Suggested: v ≥ 2 m/s, |Δv| < 0.5 m/s, |a| < 0.2 m/s², held for 5 s.
-4. ☐ **Event rule.** Suggested: Option A (leader falls ≥ 2 m/s within 10 s and returns to within 1 m/s of its 5 s starting level inside 60 s).
-5. ☐ **Magnitude reference.** Suggested: (b), each car's drop from its own 5 s starting mean. The alternative is (a), depth below the pre-event common platoon speed.
-6. ☐ **Baselines.** Suggested five: controller type only; short-gap rule; calibrated IDM; IDM with AR(1) noise replaying the recorded leader (cf-uncertainty style); cf-stability MLP.
-7. ☐ **Makridis count.** Suggested: report our event count against both 39 and 102 rather than choosing one.
-8. ☐ **Small controller types.** Suggested: within-type Pass 1 applies only to a type with at least 10 growing and 10 dying events; other types are reported with counts and intervals and do not count toward pass or fail.
-9. **Controller-type mapping:** human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
-10. **Smaller config choices:** chunk tails are merged (the alternative is to drop them); minimum fragment length is 60 s; SG polynomial order is 2 (the page gives only the window).
+**Decisions:** label 1.05 primary (1.02 and 1.00 reported); event rule A; split `by_run_time_blocks` primary, `lovo` separate; small types judged within type only with at least 10 growing and 10 dying labelled pairs, each class from at least 5 events, overall AUROC always judged, "wide interval" flag below 20 pairs; dip magnitude (b); noise reference 3.77 m/s; near-equilibrium as in section 6 of the draft; five baselines; event count reported against 39 and 102.
 
-### Open details from `Docs/prereg_rationale.md` (fix before `Docs/prereg.md` is committed)
+**Implementation details:**
+1. Dip window anchored on the leader's fall: start level over the 5 s before it, dip from it to leader recovery + 20 s (`Checks/c7_search_margin.py`).
+2. Non-recovering follower dips are kept; counts and a sensitivity run are reported.
+3. Overlapping events merge by the leader's windows, no cap.
+4. Short-gap baseline: score −h, cut fitted on training labels only.
+5. IDM: training split, per type, rollout fit, `differential_evolution` seed 0, bounds in `Configs/baselines.toml`, δ = 4.
+6. ACC-min on 4 and 5 Jul is one type; day breakdown is descriptive.
+7. Events found on whole contiguous runs, assigned by whole window; events crossing the cut, touching the buffer or needing a dropped sample are excluded.
 
-11. ☐ How a follower's fall start is found, and the window in which its dip is searched for.
-12. ☐ What happens when a follower's dip does not recover within the event.
-13. ☐ How overlapping events merge (by the leader's windows, or by any car's).
-14. ☐ The short-gap rule's threshold (baseline 2).
-15. ☐ The IDM calibration method and data (baseline 3).
-16. ☐ Whether ACC-min on 4 Jul and on 5 Jul count as one type (same as item 9).
-17. ☐ Whether chunk boundaries and the ACC-max time-block cut may split an event, or events are found on whole runs and assigned to one side.
+**Baselines 4 and 5:** AR(1) fitted by the Kalman likelihood (speed noise 0.02 m/s) on the IDM's unexplained acceleration, 20 seeds. cf-stability v2.2.0 with its published settings and five forced changes, all in `Configs/baselines.toml`.
+
+## Open
+
+1. ☐ Team agreement on every item in `Docs/prereg_draft.md`.
+2. ☐ Then commit `Docs/prereg.md` (the commit hash is the time stamp). No events, D or labels before that.
+3. Unspecified so far: how D̂ is produced for baselines 3 and 5 (suggested: D from one deterministic rollout with the recorded direct leader, as baseline 4 does per seed).
+4. Not a prereg item: the 10 smaller config choices from 21 Nov (chunk tails merged, minimum fragment 60 s, SG order 2) stay as built.
 
 ## Differences from the expected layout
 
@@ -151,5 +151,5 @@ The expected layout was confirmed in every respect: the 45 identical column name
 ## Not done (by design)
 
 - No events, D, labels or event counts on real data, and neither event rule has been run.
-- No torch, no model, no baselines, no cluster use, no downloads.
+- No torch, no model, no baselines trained, no cluster use. The cf-stability v2.2.0 code (not data) was downloaded once to read its settings; nothing from it was run.
 - No collaborators or settings changed on GitHub.
