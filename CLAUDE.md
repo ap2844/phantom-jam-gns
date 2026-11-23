@@ -9,13 +9,13 @@ AI3001 course project: a learned car-following model (GNS-style), string-stabili
 
 ## Layout
 ```
-Src/phantomjam/   package: download, load_openacc, load_campaign, audit_campaign, splits, stats, events, event_figures, evaluate, config
+Src/phantomjam/   package: download, load_openacc, load_campaign, audit_campaign, splits, stats, events, event_figures, events_v2, event_figures_v2, evaluate, config
 Tests/            pytest, synthetic data only
 Checks/           numerical checks C1-C5 (run from inside Checks/)
-Configs/          data.toml, campaigns.toml, events.toml, stats.toml, eval.toml, baselines.toml, splits/*.toml
-Docs/             data_audit*.md, prereg.md (binding), prereg_rationale.md, prereg_draft.md (superseded)
+Configs/          data.toml, campaigns.toml, events.toml, events_v2.toml, stats.toml, eval.toml, baselines.toml, splits/*.toml
+Docs/             data_audit*.md, prereg.md (binding), prereg_amendment_1.md (binding for the amended analysis), prereg_rationale.md, prereg_draft.md (superseded)
 Data/             git-ignored: raw/<campaign> (seven campaigns), processed/<campaign>/pairs.parquet, events.parquet
-Results/          stats/ and events/ committed; runs/ git-ignored
+Results/          stats/, events/ (registered) and events_v2/ (amended) committed; runs/ git-ignored
 Jobs/slurm/       cluster job files
 ```
 
@@ -23,6 +23,7 @@ Jobs/slurm/       cluster job files
 - Δv = v_leader − v. Δt = 0.1 s. Semi-implicit Euler (update v, then x with the new v).
 - Margin m = ½ f_v² − f_Δv f_v − f_s. Sign limits f_s ≥ 0, f_v ≤ 0, f_Δv ≥ 0. No past accelerations in the drift. The margin is never in the loss.
 - `Docs/prereg.md` is committed (commit `52e0b57`, the time stamp) and is never edited. Changes are reported deviations (`Results/events/deviations.md`).
+- `Docs/prereg_amendment_1.md` (commit `f9df785`) is never edited either. Its results are labelled "amended analysis" everywhere; `Results/events/` is never overwritten by them. Deviations: `Results/events_v2/deviations.md`.
 - Dataset, split, statistics and baseline choices live in `Configs/`, not in code.
 - The repo must run from a plain Python venv (Python >= 3.11). No WSL-only steps.
 - Data is never committed. Nothing over 5 MB is committed.
@@ -39,6 +40,8 @@ python -m phantomjam.audit_campaign --all         # -> Results/stats/<campaign>/
 python -m phantomjam.splits                       # per-type row counts for every split config
 python -m phantomjam.stats                        # -> Results/stats/stats.json
 python -m phantomjam.events --campaign astazero   # -> Data/processed/astazero/events.parquet, Results/events/astazero/
+python -m phantomjam.events_v2 --all              # amended analysis -> Data/processed/<campaign>/events_v2.parquet, Results/events_v2/
+python -m phantomjam.event_figures_v2 --all       # -> Results/events_v2/<campaign>/figures/
 pytest
 ```
 

@@ -136,12 +136,10 @@ def extract_run(t: np.ndarray, leader_v: np.ndarray, cars: dict, cfg: dict,
               None -> "none"
     Returns (candidate rows, event rows, pair rows).
     """
-    ev, win, pr, lab = cfg["event"], cfg["window"], cfg["pair"], cfg["labels"]
+    ev, win = cfg["event"], cfg["window"]
     n_pre, n_margin = n_samples(win["pre_s"]), n_samples(win["margin_s"])
-    n_last = n_samples(pr["min_in_last_s"])
-    positions = sorted(cars)
     all_present = np.ones(len(t), dtype=bool)
-    for p in positions:
+    for p in sorted(cars):
         all_present &= cars[p]["present"]
     cand_rows, event_rows, pair_rows = [], [], []
     ok_lead = np.isfinite(leader_v)
@@ -172,54 +170,70 @@ def extract_run(t: np.ndarray, leader_v: np.ndarray, cars: dict, cfg: dict,
             row.setdefault("split", None)
             if row["status"] == STATUS_ANALYSED:
                 a0, kf, a1 = s0 + ws, s0 + e.k_fall, s0 + we + 1       # pre = [a0, kf), dip = [kf, a1)
-                lead_pre = leader_v[a0:kf]
-                lead_dip = leader_v[kf:a1]
-                row["leader_depth"] = float(lead_pre.mean() - lead_dip.min())
-                row["leader_min"] = float(lead_dip.min())
-                mk_ref = float(lead_pre.max())
-                for p in positions:
-                    c = cars[p]
-                    pre_f, dip_f = c["v"][a0:kf], c["v"][kf:a1]
-                    pre_l, dip_l = c["v_lead"][a0:kf], c["v_lead"][kf:a1]
-                    st_f, st_l = float(pre_f.mean()), float(pre_l.mean())
-                    dep_f, dep_l = st_f - float(dip_f.min()), st_l - float(dip_l.min())
-                    types = pd.unique(c["type"][a0:a1])
-                    reason = None
-                    if len(types) > 1:
-                        reason = "controller_change"
-                    elif dep_l < pr["min_leader_depth_mps"]:
-                        reason = "leader_dip_below_floor"
-                    D = dep_f / dep_l if reason is None else np.nan
-                    v_pre = float(pre_f.mean())
-                    gap_pre = c["gap"][a0:kf]
-                    scored = reason is None and v_pre >= pr["min_prefall_speed_mps"]
-                    k_min = int(np.argmin(dip_f))
-                    linf_f = float(np.abs(dip_f - st_f).max())
-                    linf_l = float(np.abs(dip_l - st_l).max())
-                    prow = {
-                        "position": p, "pair_id": p,
-                        "controller_type": str(types[0]) if len(types) == 1 else "mixed",
-                        "lead_start": st_l, "lead_min": float(dip_l.min()), "lead_depth": dep_l,
-                        "foll_start": st_f, "foll_min": float(dip_f.min()), "foll_depth": dep_f,
-                        "t_foll_min": float(t[kf + k_min]),
-                        "D": D, "no_label_reason": reason, "scored": bool(scored),
-                        "foll_recovered": bool(dip_f[-1] >= st_f - pr["non_recovered_tol_mps"]),
-                        "foll_min_in_last_5s": bool(k_min >= len(dip_f) - n_last),
-                        "v_prefall": v_pre,
-                        "h_prefall": float(np.mean(gap_pre / np.maximum(pre_f, 1e-6))),
-                        "makridis_foll": mk_ref - float(dip_f.min()),
-                        "makridis_lead": mk_ref - float(dip_l.min()),
-                        "ciuffo_linf_foll": linf_f, "ciuffo_linf_lead": linf_l,
-                        "ciuffo_ratio": linf_f / linf_l if linf_l > 0 else np.nan,
-                    }
-                    prow["makridis_grows"] = bool(prow["makridis_foll"] > prow["makridis_lead"])
-                    for thr in lab["thresholds"]:
-                        prow[f"label_{int(round(thr * 100))}"] = label(D, thr)
-                    prim = prow[f"label_{int(round(lab['primary'] * 100))}"]
-                    prow["label"] = prim if scored else np.nan
-                    pair_rows.append({**prow, "_event": len(event_rows)})
+                extra, prows = measure_event(t, leader_v, cars, a0, kf, a1, cfg)
+                row.update(extra)
+                pair_rows += [{**r, "_event": len(event_rows)} for r in prows]
             event_rows.append(row)
     return cand_rows, event_rows, pair_rows
+
+
+def measure_event(t: np.ndarray, leader_v: np.ndarray, cars: dict, a0: int, kf: int, a1: int,
+                  cfg: dict) -> tuple[dict, list[dict]]:
+    """Dips, D, labels and side measures of one analysed event (prereg 4.1 to 4.5).
+
+    Absolute sample indices: start-level window [a0, kf), dip window [kf, a1). Returns the event's
+    leader columns and one row per follower position in `cars`.
+    """
+    pr, lab = cfg["pair"], cfg["labels"]
+    n_last = n_samples(pr["min_in_last_s"])
+    lead_pre = leader_v[a0:kf]
+    lead_dip = leader_v[kf:a1]
+    extra = {"leader_depth": float(lead_pre.mean() - lead_dip.min()),
+             "leader_min": float(lead_dip.min())}
+    mk_ref = float(lead_pre.max())
+    rows = []
+    for p in sorted(cars):
+        c = cars[p]
+        pre_f, dip_f = c["v"][a0:kf], c["v"][kf:a1]
+        pre_l, dip_l = c["v_lead"][a0:kf], c["v_lead"][kf:a1]
+        st_f, st_l = float(pre_f.mean()), float(pre_l.mean())
+        dep_f, dep_l = st_f - float(dip_f.min()), st_l - float(dip_l.min())
+        types = pd.unique(c["type"][a0:a1])
+        reason = None
+        if len(types) > 1:
+            reason = "controller_change"
+        elif dep_l < pr["min_leader_depth_mps"]:
+            reason = "leader_dip_below_floor"
+        D = dep_f / dep_l if reason is None else np.nan
+        v_pre = float(pre_f.mean())
+        gap_pre = c["gap"][a0:kf]
+        scored = reason is None and v_pre >= pr["min_prefall_speed_mps"]
+        k_min = int(np.argmin(dip_f))
+        linf_f = float(np.abs(dip_f - st_f).max())
+        linf_l = float(np.abs(dip_l - st_l).max())
+        prow = {
+            "position": p, "pair_id": p,
+            "controller_type": str(types[0]) if len(types) == 1 else "mixed",
+            "lead_start": st_l, "lead_min": float(dip_l.min()), "lead_depth": dep_l,
+            "foll_start": st_f, "foll_min": float(dip_f.min()), "foll_depth": dep_f,
+            "t_foll_min": float(t[kf + k_min]),
+            "D": D, "no_label_reason": reason, "scored": bool(scored),
+            "foll_recovered": bool(dip_f[-1] >= st_f - pr["non_recovered_tol_mps"]),
+            "foll_min_in_last_5s": bool(k_min >= len(dip_f) - n_last),
+            "v_prefall": v_pre,
+            "h_prefall": float(np.mean(gap_pre / np.maximum(pre_f, 1e-6))),
+            "makridis_foll": mk_ref - float(dip_f.min()),
+            "makridis_lead": mk_ref - float(dip_l.min()),
+            "ciuffo_linf_foll": linf_f, "ciuffo_linf_lead": linf_l,
+            "ciuffo_ratio": linf_f / linf_l if linf_l > 0 else np.nan,
+        }
+        prow["makridis_grows"] = bool(prow["makridis_foll"] > prow["makridis_lead"])
+        for thr in lab["thresholds"]:
+            prow[f"label_{int(round(thr * 100))}"] = label(D, thr)
+        prim = prow[f"label_{int(round(lab['primary'] * 100))}"]
+        prow["label"] = prim if scored else np.nan
+        rows.append(prow)
+    return extra, rows
 
 
 # ---------------------------------------------------------------- campaigns
@@ -269,6 +283,28 @@ def leader_series(campaign_cfg: dict, file_name: str):
     return df["Time"].to_numpy(), df[f"Speed{first}"].to_numpy(float), first
 
 
+def build_cars(pf: pd.DataFrame, t: np.ndarray, lead_pos: int, positions=None) -> dict:
+    """Per-follower arrays on the file's time grid from one file's pair-table rows.
+    positions: if given, only these follower positions are kept."""
+    idx = {round(x, 1): i for i, x in enumerate(np.round(t, 1))}
+    cars = {}
+    for p, g in pf.groupby("position", observed=True):
+        if int(p) <= lead_pos or (positions is not None and int(p) not in positions):
+            continue
+        ii = np.array([idx[round(x, 1)] for x in g["t"].to_numpy()])
+        arr = {k: np.full(len(t), np.nan) for k in ("v", "v_lead", "gap")}
+        for k in arr:
+            arr[k][ii] = g[k].to_numpy()
+        pres = np.zeros(len(t), dtype=bool)
+        pres[ii] = True
+        typ = np.full(len(t), None, dtype=object)
+        typ[ii] = g["controller_type"].astype(str).to_numpy()
+        cars[int(p)] = {**arr, "present": pres, "type": typ,
+                        "follower_vehicle": str(g["follower_vehicle"].iloc[0]),
+                        "leader_vehicle": str(g["leader_vehicle"].iloc[0])}
+    return cars
+
+
 def run_campaign(name: str, camps: dict, ecfg: dict, split_cfg: dict | None):
     c = camps["campaign"][name]
     pairs = pd.read_parquet(resolve(c["pairs"]))
@@ -276,22 +312,7 @@ def run_campaign(name: str, camps: dict, ecfg: dict, split_cfg: dict | None):
     for fname, pf in pairs.groupby("file", observed=True, sort=False):
         t, v1, lead_pos = leader_series(c, str(fname))
         run_id = str(pf["run_id"].iloc[0])
-        idx = {round(x, 1): i for i, x in enumerate(np.round(t, 1))}
-        cars = {}
-        for p, g in pf.groupby("position", observed=True):
-            if int(p) <= lead_pos:
-                continue
-            ii = np.array([idx[round(x, 1)] for x in g["t"].to_numpy()])
-            arr = {k: np.full(len(t), np.nan) for k in ("v", "v_lead", "gap")}
-            for k in arr:
-                arr[k][ii] = g[k].to_numpy()
-            pres = np.zeros(len(t), dtype=bool)
-            pres[ii] = True
-            typ = np.full(len(t), None, dtype=object)
-            typ[ii] = g["controller_type"].astype(str).to_numpy()
-            cars[int(p)] = {**arr, "present": pres, "type": typ,
-                            "follower_vehicle": str(g["follower_vehicle"].iloc[0]),
-                            "leader_vehicle": str(g["leader_vehicle"].iloc[0])}
+        cars = build_cars(pf, t, lead_pos)
         # positions of the platoon in this file: every follower position with pair columns
         cr, er, prs = extract_run(t, v1, cars, ecfg, make_split_of(run_id, pf, split_cfg))
         base = {"campaign": name, "run_id": run_id, "file": str(fname),

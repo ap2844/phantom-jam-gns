@@ -2,7 +2,8 @@
 
 Run from the repository root:  python Docs/viva/make_progress_deck.py
 Every number is read from Results/ or Configs/. The example-event figure is redrawn when the event
-tables are present in Data/processed/astazero/, otherwise the committed PNG is reused.
+tables are present in Data/processed/astazero/, otherwise the committed PNG is reused. Slides on the
+amended analysis (Docs/prereg_amendment_1.md) say so in their title.
 All text is at least 24 pt; every slide has speaker notes.
 """
 from __future__ import annotations
@@ -42,7 +43,10 @@ def load():
     total = sum(p["rows_total"] for f in drop["files"].values() for p in f["pairs"].values())
     stats = j("Results/stats/stats.json")
     ecfg = tomllib.loads((ROOT / "Configs/events.toml").read_text())
-    return {"audits": audits, "ev": ev, "kept": kept, "total": total, "stats": stats, "ecfg": ecfg}
+    v2 = {c: j(f"Results/events_v2/{c}/summary.json") for c in camps
+          if (ROOT / f"Results/events_v2/{c}/summary.json").exists()}
+    return {"audits": audits, "ev": ev, "kept": kept, "total": total, "stats": stats, "ecfg": ecfg,
+            "v2": v2}
 
 
 def labels(ev, thr="1.05", split=None):
@@ -81,6 +85,13 @@ def event_figure(path: Path) -> None:
     for pos, g in run.groupby("position"):
         ax.plot(g["t"] - t0, g["v"], color=colors[pos - 1], lw=2.6,
                 label=f"Car {pos}: D = {p.loc[pos, 'D']:.2f}", zorder=10 - pos)
+    # each car's lowest point in the dip window [t_fall, window_end]: the value its depth uses
+    dip = lead[(lead["t"] >= e["t_fall"]) & (lead["t"] <= e["window_end"])]
+    k = dip["v_lead"].idxmin()
+    marks = [(dip.loc[k, "t"], dip.loc[k, "v_lead"], colors[0])]
+    marks += [(p.loc[pos, "t_foll_min"], p.loc[pos, "foll_min"], colors[pos - 1]) for pos in p.index]
+    for tm, vm, col in marks:
+        ax.scatter([tm - t0], [vm], s=170, color=col, edgecolor="#16191d", linewidth=2, zorder=30)
     ax.axvspan(e["window_start"] - t0, 0, color="#26292e", zorder=0)
     ax.axvspan(0, e["window_end"] - t0, color="#1f2a38", zorder=0)
     ax.set_xlim(lo - t0, hi - t0)
@@ -286,14 +297,16 @@ def build(d) -> Presentation:
     s = new_slide(prs, "An event, and its depth ratio D", "A real event from the test run on 5 "
                   "July, one of six picked at random. The grey band is where each car's starting "
                   "speed is measured; the blue band is where its dip is found. D compares each "
-                  "car's dip with the dip of the car directly ahead. Here every car dips deeper "
+                  "car's dip with the dip of the car directly ahead. The dots mark each car's "
+                  "lowest point, the speed its depth is measured to. Here every car dips deeper "
                   "than the one in front: the slowdown grows.", nxt())
     if (ROOT / "Data" / "processed" / "astazero" / "events.parquet").exists():
         event_figure(FIG)
     pic = s.shapes.add_picture(str(FIG), MARGIN, BODY_TOP - Inches(0.1), width=CONTENT_W)
     pic.name = "Example event"
     md.text_box(s, MARGIN, BODY_TOP + pic.height, CONTENT_W, Inches(1.2), [
-        [("D > 1: the dip grows.  ", {"bold": True}), ("Grey: starting speed.  Blue: dip window.", {})]],
+        [("D > 1: the dip grows.  ", {"bold": True}),
+         ("Grey: starting speed.  Blue: dip window.  Dots: each car's lowest point.", {})]],
         size=24, color=INK, name="Caption")
 
     # 8 Counts
@@ -347,32 +360,119 @@ def build(d) -> Presentation:
     md.text_box(s, MARGIN, BODY_TOP + 7 * Inches(0.62), CONTENT_W, Inches(0.6),
                 ["Different event rules, so a sanity check, not a test."], size=24, color=MUTED)
 
-    # 10 Claims
-    s = new_slide(prs, "What we can and cannot say yet", "We can say what the data show: in "
-                  "AstaZero, ACC-min slowdowns that recover within a minute almost always grow. "
-                  "We cannot yet score a model on the test set, because it has no dying pair: "
-                  "a score that compares growing with dying pairs needs both. This is recorded as "
-                  "a deviation; the team decides what to report instead, before any model result "
-                  "is seen.", nxt())
+    # 10 Registered result
+    s = new_slide(prs, "Why the registered result cannot answer",
+                  "This is the analysis we pre-registered, and it stays the registered result. "
+                  "It found 33 events, all ACC-min, and every one of the 44 test pairs grows. A "
+                  "score that compares growing with dying slowdowns needs both, so Pass 1 can be "
+                  "neither met nor failed. The reason is the event rule, not the cars: the planned "
+                  "slowdowns of 4 July hold the lower speed for 69 to 297 seconds, so the 60 second "
+                  "recovery rule dropped every slowdown of the human and ACC-max runs.", nxt())
     two_cards(s, [
-        ("We can say", [f"ACC-min slowdowns in AstaZero almost always grow: {g105} of "
-                        f"{g105 + d105} labelled pairs.",
-                        "The rules came before the results."], YES),
-        ("Not yet", ["Anything about human drivers or ACC-max: no events.",
-                     f"A test score: the test set has {dt} dying pairs.",
-                     "Anything about other campaigns."], GREY)],
+        ("What it found", [f"{ev['analysed_events']} events, all ACC-min.",
+                           f"Test set: {gt} grow, {dt} die.",
+                           "No human or ACC-max event."], GREY),
+        ("Why it cannot answer", ["A grows-versus-dies score needs both classes.",
+                                  "The 4 July slowdowns hold the low speed 69 to 297 s, so the "
+                                  "60 s recovery rule removed them."], GREY)],
+        BODY_TOP, Inches(4.2), head_size=30)
+    md.text_box(s, MARGIN, BODY_TOP + Inches(4.45), CONTENT_W, Inches(0.6),
+                ["It stays the registered result, reported as such."], size=24, color=MUTED)
+
+    # 11 Amendment
+    s = new_slide(prs, "Amendment 1 (amended analysis)",
+                  "We changed four things, in a separate time-stamped document, after seeing the "
+                  "registered labels but before any model or baseline prediction existed. Each "
+                  "change rests on facts about the leader or the data quality, never on the "
+                  "labels. A1 keeps held slowdowns and measures the dip on the way down, as Ciuffo "
+                  "did. A2 checks the gap sensor pair by pair instead of over a whole campaign. A3 "
+                  "scores how well the predicted ratio ranks the measured one. A4: the registered "
+                  "result stays; everything new is called the amended analysis.", nxt())
+    rows = [("A1  Events", "Keep held slowdowns; measure the way down"),
+            ("A2  Data", "Gap check per pair, not per campaign"),
+            ("A3  Score", "Rank match of predicted and measured D"),
+            ("A4  Report", "Registered result stays; new ones say amended")]
+    table(s, MARGIN, BODY_TOP - Inches(0.15), [Inches(2.9), Inches(9.2)], Inches(0.75),
+          ["Change", "What it does"], rows)
+    md.text_box(s, MARGIN, BODY_TOP + 5 * Inches(0.75), CONTENT_W, Inches(1.1),
+                ["Committed 24 Nov 2026 (f9df785), after the registered labels, before any model "
+                 "prediction."], size=24, color=MUTED)
+
+    # 12 v2 counts
+    v2 = d["v2"]
+    vrows = []
+    for c in ["astazero", "casale", "zalazone", "jrc_low_speed", "vicolungo"]:
+        if c not in v2:
+            continue
+        agg = {}
+        for r in v2[c].get("by_type_setting", []):
+            k = r["controller_types"]
+            a = agg.setdefault(k, {"units": 0, "with_D": 0, "g": 0, "d": 0, "b": 0, "f": 0})
+            a["units"] += r["units"]
+            a["with_D"] += r["with_D"]
+            a["g"] += r["1.05"]["grows"]
+            a["d"] += r["1.05"]["dies"]
+            a["b"] += r["1.05"]["dead_band"]
+            a["f"] += r["foll_min_in_last_5s"]
+        if not agg:
+            vrows.append((CAMPAIGN_NAMES[c], "–", "0", "0", "–"))
+        for k in sorted(agg, key=lambda x: (x != "human", x)):
+            a = agg[k]
+            lab = f"{a['g']} / {a['d']} / {a['b']}" if a["with_D"] else "no D"
+            vrows.append((CAMPAIGN_NAMES[c], k, str(a["units"]), str(a["with_D"]), lab))
+    hum = next((r for r in v2.get("astazero", {}).get("by_type_setting", [])
+                if r["controller_types"] == "human"), None)
+    n_h = sum(r["with_D"] for r in v2.get("astazero", {}).get("by_type_setting", [])
+              if r["controller_types"] == "human")
+    f_h = sum(r["foll_min_in_last_5s"] for r in v2.get("astazero", {}).get("by_type_setting", [])
+              if r["controller_types"] == "human")
+    s = new_slide(prs, "Events v2 per campaign and type (amended)",
+                  "Amended analysis. AstaZero now has events for every controller type: the held "
+                  "4 July slowdowns bring in human and ACC-max runs. ACC-min still almost always "
+                  "grows. Human pairs mostly read as dying, but treat that with care: for "
+                  f"{f_h} of the {n_h} human pairs the follower is still slowing when the window "
+                  "closes, so the dip is cut short and D reads too small. The other campaigns pass "
+                  "the per-pair gap check, but our cleaning rules remove most of their samples, so "
+                  "almost no event survives: one labelled pair in all.", nxt())
+    table(s, MARGIN, BODY_TOP - Inches(0.2), [Inches(2.9), Inches(2.4), Inches(1.7), Inches(2.2),
+                                              Inches(2.9)], Inches(0.56),
+          ["Campaign", "Type", "Events", "Pairs", "Grow/die/band"], vrows[:7])
+    if hum is not None:
+        md.text_box(s, MARGIN, BODY_TOP - Inches(0.2) + (min(len(vrows), 7) + 1) * Inches(0.56)
+                    + Inches(0.1), CONTENT_W, Inches(0.9),
+                    [f"Labels at 1.05. Human: in {f_h} of {n_h} pairs the window closes before the "
+                     "follower's lowest point."], size=24, color=MUTED)
+
+    # 13 Claims
+    s = new_slide(prs, "What we can and cannot say yet", "Registered analysis: ACC-min slowdowns "
+                  "that recover within a minute almost always grow in AstaZero. Amended analysis: "
+                  "held ACC-min slowdowns grow too. We cannot yet say that human platoons damp "
+                  "slowdowns, because the dip window often closes before the human followers "
+                  "reach their lowest speed. No model has been scored yet, and the other campaigns "
+                  "add almost nothing after cleaning.", nxt())
+    two_cards(s, [
+        ("We can say", [f"Registered: ACC-min slowdowns almost always grow ({g105} of "
+                        f"{g105 + d105} labelled pairs).",
+                        "Amended: held ACC-min slowdowns grow too."], YES),
+        ("Not yet", ["Whether human platoons damp slowdowns: the window is too short for them.",
+                     "A model score: nothing trained.",
+                     "Other campaigns: one labelled pair."], GREY)],
         BODY_TOP, Inches(4.9), head_size=30)
 
-    # 11 Next
-    s = new_slide(prs, "Next steps", "Person 2 writes the model specification, builds the model "
-                  "and the five baselines, and runs Pass 1 once the team has decided how to handle "
-                  "the one-class test set. Person 3 runs the noise audit on the growing ACC-min "
-                  "test pairs, with five seeds per setting, and treats weight decay as its own "
-                  "factor.", nxt())
-    steps = [("Team", "Decide how to report Pass 1, since the test set has no dying pair"),
+    # 14 Next
+    gt2 = sum(r["1.05"]["grows"] for r in v2.get("astazero", {}).get("by_type_setting", [])
+              if r["controller_types"] == "ACC-min" and r["split"] == "test")
+    s = new_slide(prs, "Next steps", "The team first settles three open points in the amended "
+                  "analysis, before any prediction is seen: the human window, how a constant "
+                  "baseline counts in the rank score, and whether types are judged separately. "
+                  "Person 2 writes the model specification, builds the model and the five "
+                  "baselines, and scores them under the amendment's rank score. Person 3 runs the "
+                  "noise audit on the growing ACC-min test pairs, registered and amended.", nxt())
+    steps = [("Team", "Settle the human window and two scoring points, before any prediction"),
              ("Person 2", "Model spec, then the model and the five baselines"),
-             ("Person 2", "Score every event with the same replay for every model"),
-             ("Person 3", f"Noise audit on the {gt} growing ACC-min test pairs, five seeds")]
+             ("Person 2", "Score with the rank match of predicted and measured D"),
+             ("Person 3", f"Noise audit on growing ACC-min test pairs ({gt} registered, "
+                          f"{gt2} amended)")]
     for k, (who, what) in enumerate(steps):
         y = BODY_TOP + k * Inches(1.2)
         md.card(s, MARGIN, y, Inches(2.6), Inches(0.95), fill=TINT, name=f"Who {k + 1}")

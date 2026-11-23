@@ -1,0 +1,23 @@
+# Amended analysis: event rule v2 (A1) and data quality per pair (A2) of Docs/prereg_amendment_1.md
+# (commit f9df785). Every rule not named here is read from Configs/events.toml (the registered rules)
+# and is unchanged. Code: phantomjam.events_v2. Outputs: Results/events_v2/<campaign>/.
+base = "Configs/events.toml"
+
+[event_v2]                   # applies to slowdowns that do not recover within 60 s (A1 reading 3)
+lowest_span_s = 60.0         # v_min = leader's minimum over [t_fall, t_hit + 60 s]
+arrive_tol_mps = 0.5         # t_arr = first sample at or after t_fall with leader speed <= v_min + 0.5
+hold_tol_mps = 1.0           # hold: leader speed <= v_min + 1 m/s ...
+hold_s = 10.0                #   ... at every sample of [t_arr, t_arr + 10 s]
+margin_s = 20.0              # window end = t_arr + 20 s (Checks/c7_search_margin.py)
+# slowdowns that recover within 60 s keep the v1 window [t_fall - 5 s, t_rec + 20 s]
+
+[pair_quality]               # A2: per direct pair and file, r from Results/stats/<campaign>/audit.json
+min_r = 0.99                 # a pair passes if its gap-rate vs dv r is at least this
+exclude_file_below_r = 0.0   # a file with any pair below this is excluded whole
+require_gap_column = true
+require_per_car_speed = true
+min_followers = 1            # direct pairs in at least one file
+
+[figures]
+n_per_campaign = 6
+seed = 0
