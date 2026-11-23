@@ -281,3 +281,20 @@ ACC-max has no data above 28 m/s, and human has none above 30 m/s.
 | 34-36 | 226 | 39.9–53.4 | – | 39.9–53.4 (n 226, **sparse**) | – | 0.00 / – / 0.00 / – |
 
 Speeds above 30 m/s occur only in ACC-min runs on 4 Jul (platoon5–9), at positions 3–5. The leader never goes above 27.7 m/s.
+
+## 9. Data-quality exclusion rules and smoothing check (added 24 Nov 2026)
+
+The pre-registration (`Docs/prereg.md`) applies the same data-quality rules to every openACC campaign (`phantomjam.audit_campaign`, `Results/stats/astazero/audit.json`). AstaZero:
+
+| Rule | AstaZero | Result |
+| --- | --- | --- |
+| Gap column present | IVS1–IVS4 in every file | pass |
+| Speed for every car | Speed1–Speed5 in every file | pass |
+| At least three followers | four in every file | pass |
+| Gap-rate vs speed-difference r ≥ 0.99 (pooled, follower speed > 1 m/s) | 0.9998 (every pair ≥ 0.999) | pass |
+
+**Smoothing check.** The share of the power of the speed increments above 2 Hz is 0.0049 (median over cars and files). That is as low as in the campaigns interpolated with splines from 3 to 5 Hz (Cherasco 0.0011, Vicolungo 0.0006, ZalaZONE 0.0001) and far below the unfiltered 10 Hz GNSS campaigns (Casale 0.72, JRC low speed 0.76). The AstaZero notes say only that the >100 Hz OxTS data were downsampled to 10 Hz; the data suggest the downsampling included low-pass filtering, or that speed noise is very small. Either way, the AstaZero speeds are smooth above 2 Hz, so "AstaZero only" for the noise audit rests on how the campaigns were processed (as published), not on a difference this check can see.
+
+The pair table now lives at `Data/processed/astazero/pairs.parquet` (moved from `Data/processed/pairs.parquet` on 24 Nov 2026; rebuilt from the raw files with identical counts, 539,147 rows, and identical statistics).
+
+Audits of the other six campaigns: `Docs/data_audit_<campaign>.md`.

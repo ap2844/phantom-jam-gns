@@ -1,0 +1,1272 @@
+{
+ "campaign": "jrc_low_speed",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.2,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "part1.csv": {
+   "run_id": "2020-09-30_part1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 3899,
+     "dropped_missing": 575,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 306,
+     "dropped_short_fragment": 3018,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 173,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part2.csv": {
+   "run_id": "2020-09-30_part2",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 4320,
+     "dropped_missing": 449,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 192,
+     "dropped_short_fragment": 3679,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 166,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part4.csv": {
+   "run_id": "2020-09-30_part4",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 3090,
+     "dropped_missing": 673,
+     "dropped_gap_range": 7,
+     "dropped_consistency": 209,
+     "dropped_short_fragment": 2201,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 134,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part5.csv": {
+   "run_id": "2020-09-30_part5",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 3096,
+     "dropped_missing": 290,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 140,
+     "dropped_short_fragment": 2666,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 125,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part6.csv": {
+   "run_id": "2020-09-30_part6",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2616,
+     "dropped_missing": 149,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 217,
+     "dropped_short_fragment": 2250,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 147,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part7.csv": {
+   "run_id": "2020-09-30_part7",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2606,
+     "dropped_missing": 169,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 203,
+     "dropped_short_fragment": 2234,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 148,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part8_1.csv": {
+   "run_id": "2020-09-30_part8_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 1446,
+     "dropped_missing": 135,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 97,
+     "dropped_short_fragment": 1214,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 60,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 1446,
+     "dropped_missing": 135,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 59,
+     "dropped_short_fragment": 1252,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 54,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part8_2.csv": {
+   "run_id": "2020-09-30_part8_2",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 2196,
+     "dropped_missing": 667,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 303,
+     "dropped_short_fragment": 1226,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 158,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2196,
+     "dropped_missing": 667,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 155,
+     "dropped_short_fragment": 1374,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 142,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part9_1.csv": {
+   "run_id": "2020-09-30_part9_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 1968,
+     "dropped_missing": 31,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 321,
+     "dropped_short_fragment": 1616,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 153,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 1968,
+     "dropped_missing": 31,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 191,
+     "dropped_short_fragment": 1746,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 135,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part9_2.csv": {
+   "run_id": "2020-09-30_part9_2",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 1520,
+     "dropped_missing": 315,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 181,
+     "dropped_short_fragment": 1024,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 88,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 1520,
+     "dropped_missing": 315,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 76,
+     "dropped_short_fragment": 1129,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 64,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part11.csv": {
+   "run_id": "2020-09-30_part11",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 2026,
+     "dropped_missing": 78,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 317,
+     "dropped_short_fragment": 1631,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 135,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2026,
+     "dropped_missing": 78,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 206,
+     "dropped_short_fragment": 1742,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 134,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part12.csv": {
+   "run_id": "2020-09-30_part12",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 3766,
+     "dropped_missing": 2157,
+     "dropped_gap_range": 72,
+     "dropped_consistency": 356,
+     "dropped_short_fragment": 1181,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 107,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 3766,
+     "dropped_missing": 2157,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 168,
+     "dropped_short_fragment": 1441,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 130,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part13_1.csv": {
+   "run_id": "2020-09-30_part13_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 4321,
+     "dropped_missing": 993,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 655,
+     "dropped_short_fragment": 2673,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 288,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 4321,
+     "dropped_missing": 993,
+     "dropped_gap_range": 17,
+     "dropped_consistency": 392,
+     "dropped_short_fragment": 2919,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 257,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part14_1.csv": {
+   "run_id": "2020-09-30_part14_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 1016,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 169,
+     "dropped_short_fragment": 847,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 39,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 1016,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 98,
+     "dropped_short_fragment": 918,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 58,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part15_1.csv": {
+   "run_id": "2020-09-30_part15_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 2656,
+     "dropped_missing": 802,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 412,
+     "dropped_short_fragment": 1442,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 137,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2656,
+     "dropped_missing": 802,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 156,
+     "dropped_short_fragment": 1698,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 146,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part16.csv": {
+   "run_id": "2020-09-30_part16",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 2666,
+     "dropped_missing": 322,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 555,
+     "dropped_short_fragment": 1789,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 200,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 2666,
+     "dropped_missing": 322,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 258,
+     "dropped_short_fragment": 2086,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 191,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part17_2.csv": {
+   "run_id": "2020-09-30_part17_2",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "BMW",
+     "rows_total": 3713,
+     "dropped_missing": 589,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 715,
+     "dropped_short_fragment": 2409,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 230,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Ford",
+     "leader_vehicle": "Hyundai",
+     "rows_total": 3713,
+     "dropped_missing": 589,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 314,
+     "dropped_short_fragment": 2810,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 233,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part18.csv": {
+   "run_id": "2020-09-30_part18",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 5686,
+     "dropped_missing": 3855,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 121,
+     "dropped_short_fragment": 1710,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 125,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part19.csv": {
+   "run_id": "2020-09-30_part19",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 2026,
+     "dropped_missing": 85,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 111,
+     "dropped_short_fragment": 1830,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 95,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part20.csv": {
+   "run_id": "2020-09-30_part20",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 3932,
+     "dropped_missing": 1439,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 187,
+     "dropped_short_fragment": 2306,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 170,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part21_1.csv": {
+   "run_id": "2020-09-30_part21_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 1736,
+     "dropped_missing": 218,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 104,
+     "dropped_short_fragment": 1414,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 82,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part22_1.csv": {
+   "run_id": "2020-09-30_part22_1",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 2616,
+     "dropped_missing": 712,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 257,
+     "dropped_short_fragment": 1647,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 192,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part23.csv": {
+   "run_id": "2020-09-30_part23",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 2816,
+     "dropped_missing": 586,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 199,
+     "dropped_short_fragment": 2031,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 177,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "part24.csv": {
+   "run_id": "2020-09-30_part24",
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai",
+     "leader_vehicle": "Ford",
+     "rows_total": 2796,
+     "dropped_missing": 469,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 270,
+     "dropped_short_fragment": 2057,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 206,
+     "rows_kept_per_type": {}
+    }
+   }
+  }
+ }
+}

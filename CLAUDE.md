@@ -14,7 +14,7 @@ Tests/            pytest, synthetic data only
 Checks/           numerical checks C1-C5 (run from inside Checks/)
 Configs/          data.toml, stats.toml, eval.toml, splits/*.toml
 Docs/             data_audit.md, prereg_draft.md (DRAFT; the committed prereg will be Docs/prereg.md)
-Data/             git-ignored: raw/astazero (13 files), processed/pairs.parquet
+Data/             git-ignored: raw/astazero (13 files), processed/<campaign>/pairs.parquet
 Results/          stats/ committed; runs/ git-ignored
 Jobs/slurm/       cluster job files
 ```
@@ -32,7 +32,7 @@ Jobs/slurm/       cluster job files
 ```
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt && pip install -e .
-python -m phantomjam.load_openacc                 # -> Data/processed/pairs.parquet, Results/stats/drop_report.json
+python -m phantomjam.load_openacc                 # -> Data/processed/astazero/pairs.parquet, Results/stats/drop_report.json
 python -m phantomjam.splits                       # per-type row counts for every split config
 python -m phantomjam.stats                        # -> Results/stats/stats.json
 pytest

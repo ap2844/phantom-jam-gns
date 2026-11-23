@@ -1,0 +1,2357 @@
+{
+ "campaign": "jrc_low_speed",
+ "summary": {
+  "n_files": 24,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 2,
+  "files_with_at_least_3_followers": 0,
+  "gap_dv_r_pooled": 0.987715554379603,
+  "gap_dv_r_min_pair": 0.7647929543176617,
+  "gap_dv_r_median_pair": 0.9845401767507511,
+  "gap_dv_share_abs_err_over_0.2": 0.11947803682001414,
+  "hf_share_median": 0.7550706736996351,
+  "hours_platoon": 1.9035833333333334,
+  "passes": false,
+  "fails": [
+   "fewer than 3 followers (at most 2)",
+   "gap-rate vs dv correlation 0.9877 < 0.99"
+  ]
+ },
+ "files": {
+  "part1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3899,
+   "t_start": 31564.7,
+   "t_end": 31954.5,
+   "duration_s": 389.90000000000003,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000218279,
+   "nan_counts": {
+    "Speed1": 161,
+    "Speed2": 440,
+    "IVS1": 575
+   },
+   "driver_values": {},
+   "speed_range": {
+    "Speed1": [
+     0.7759999993482928,
+     7.94962900561489
+    ],
+    "Speed2": [
+     0.0060000001121446435,
+     8.908000000679314
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.513138354784301,
+     15.85814175239708
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3324,
+     "r": 0.9555513010527393,
+     "rmse": 0.12122644312369332,
+     "share_abs_err_over_0.2": 0.09205776173285199,
+     "sx": 9.756612626938798,
+     "sy": 56.828375818763504,
+     "sxx": 469.2969103485678,
+     "syy": 549.4070394792301,
+     "sxy": 484.9274713622535
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5858115536504153,
+    "Speed2": 0.803575625368216
+   }
+  },
+  "part2.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 4320,
+   "t_start": 32136.0,
+   "t_end": 32567.9,
+   "duration_s": 432.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000218279,
+   "nan_counts": {
+    "Speed1": 437,
+    "IVS1": 437
+   },
+   "driver_values": {},
+   "speed_range": {
+    "Speed1": [
+     0.0010000000070683054,
+     7.76599999998421
+    ],
+    "Speed2": [
+     0.0019999999991154507,
+     12.03900000025023
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     2.0591941045619038,
+     38.36470983646928
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3742,
+     "r": 0.9939154187096072,
+     "rmse": 0.09701882554293598,
+     "share_abs_err_over_0.2": 0.05050774986638162,
+     "sx": -124.77783674328049,
+     "sy": -93.85146489768468,
+     "sxx": 2786.3194056643633,
+     "syy": 2867.4508577357674,
+     "sxy": 2809.2740588543593
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7398530469521356,
+    "Speed2": 0.7575139865788282
+   }
+  },
+  "part4.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3090,
+   "t_start": 32865.0,
+   "t_end": 33173.9,
+   "duration_s": 309.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 668,
+    "IVS1": 668
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2947,
+     "Human": 143
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.005,
+     10.524000000381402
+    ],
+    "Speed2": [
+     0.003000000005688176,
+     12.168000000835884
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     0.4323159823873457,
+     21.738621518937286
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2348,
+     "r": 0.9806266437751106,
+     "rmse": 0.11872242948305309,
+     "share_abs_err_over_0.2": 0.06984667802385008,
+     "sx": 124.85042893349825,
+     "sy": 138.32017829970533,
+     "sxx": 798.6675254350073,
+     "syy": 861.8665355354317,
+     "sxy": 813.7194825672105
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": NaN,
+    "Speed2": 0.7909866524304298
+   }
+  },
+  "part5.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3096,
+   "t_start": 33229.0,
+   "t_end": 33538.5,
+   "duration_s": 309.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 284,
+    "IVS1": 284
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2948,
+     "Human": 148
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.003000000000875661,
+     11.094000000103176
+    ],
+    "Speed2": [
+     0.0020000001713523442,
+     12.580000000393314
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     2.0334547293645526,
+     31.608224128568093
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2756,
+     "r": 0.9903006493874273,
+     "rmse": 0.1011689979361021,
+     "share_abs_err_over_0.2": 0.05079825834542816,
+     "sx": 122.64159751708706,
+     "sy": 115.2006531974866,
+     "sxx": 1452.494376323367,
+     "syy": 1462.1069576240457,
+     "sxy": 1443.196608028108
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.8272731026134134,
+    "Speed2": 0.8105358204219533
+   }
+  },
+  "part6.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2616,
+   "t_start": 33592.0,
+   "t_end": 33853.5,
+   "duration_s": 261.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 149,
+    "IVS1": 149
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2494,
+     "Human": 122
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0029999999984486212,
+     13.263000001742231
+    ],
+    "Speed2": [
+     0.0030000000007079928,
+     13.469000003332452
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     2.5422375484344526,
+     40.09550385548717
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2429,
+     "r": 0.9963154755335273,
+     "rmse": 0.1163599287519585,
+     "share_abs_err_over_0.2": 0.08892548373816385,
+     "sx": 90.88898747157167,
+     "sy": 98.09212742619123,
+     "sxx": 4394.315880996677,
+     "syy": 4462.761627221935,
+     "sxy": 4412.094869807535
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.62121374343677,
+    "Speed2": 0.6509368728562572
+   }
+  },
+  "part7.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2606,
+   "t_start": 33888.0,
+   "t_end": 34148.5,
+   "duration_s": 260.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 123,
+    "Speed2": 46,
+    "IVS1": 169
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2498,
+     "Human": 108
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.004000000000072132,
+     13.268000001696734
+    ],
+    "Speed2": [
+     0.002000000098180247,
+     13.391000002199668
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.423847344467972,
+     29.751876412605704
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2421,
+     "r": 0.9943926900217056,
+     "rmse": 0.1146419505200995,
+     "share_abs_err_over_0.2": 0.08384964890541098,
+     "sx": 0.2817867024212717,
+     "sy": -8.202716068626103,
+     "sxx": 2796.0680040877933,
+     "syy": 2841.1809291448326,
+     "sxy": 2802.7151352768487
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7308059477195521,
+    "Speed2": 0.7550706736996351
+   }
+  },
+  "part8_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1446,
+   "t_start": 35080.0,
+   "t_end": 35224.5,
+   "duration_s": 144.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 135,
+    "IVS1": 135,
+    "IVS2": 135
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1331,
+     "Human": 115
+    },
+    "Driver3": {
+     "ACC": 1250,
+     "Human": 196
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     8.289578207705478
+    ],
+    "Speed2": [
+     0.0009999999959988588,
+     8.431000000121706
+    ],
+    "Speed3": [
+     0.0009999999982225956,
+     10.36899999979594
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     8.581190371123563,
+     14.860272422079511
+    ],
+    "IVS2": [
+     2.1927376475058047,
+     16.146139765123724
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1223,
+     "r": 0.9293065044922882,
+     "rmse": 0.10966757879854272,
+     "share_abs_err_over_0.2": 0.07931316434995912,
+     "sx": 11.674029863700756,
+     "sy": -2.2733914950295553,
+     "sxx": 92.95620399539244,
+     "syy": 106.67316966661454,
+     "sxy": 92.4601898821281
+    },
+    "pair3": {
+     "n": 1175,
+     "r": 0.9710447486263974,
+     "rmse": 0.09934842279330298,
+     "share_abs_err_over_0.2": 0.05021276595744681,
+     "sx": 25.352620140161676,
+     "sy": 24.93588788079806,
+     "sxx": 193.27064149246965,
+     "syy": 203.7024174474117,
+     "sxy": 192.6878403669245
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.27323714264662874,
+    "Speed2": 0.8503718668949035,
+    "Speed3": 0.774688989854689
+   }
+  },
+  "part8_2.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 2196,
+   "t_start": 35227.0,
+   "t_end": 35446.5,
+   "duration_s": 219.60000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 642,
+    "IVS1": 642,
+    "IVS2": 642
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2196
+    },
+    "Driver3": {
+     "ACC": 2196
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     5.124478633114248,
+     9.067757458785954
+    ],
+    "Speed2": [
+     7.277999999538367,
+     8.380999999863592
+    ],
+    "Speed3": [
+     6.858000000680269,
+     10.915000001143909
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     8.981906448561832,
+     14.509681578535393
+    ],
+    "IVS2": [
+     11.208559923962014,
+     16.669413319815106
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1529,
+     "r": 0.7647929543176617,
+     "rmse": 0.15851974568777005,
+     "share_abs_err_over_0.2": 0.19816873773708307,
+     "sx": -5.673799016670037,
+     "sy": 44.17429470331946,
+     "sxx": 79.54215740258043,
+     "syy": 78.12318261646358,
+     "sxy": 59.62192428812827
+    },
+    "pair3": {
+     "n": 1529,
+     "r": 0.949020963385091,
+     "rmse": 0.12223477587189677,
+     "share_abs_err_over_0.2": 0.1013734466971877,
+     "sx": -44.940475795352185,
+     "sy": -27.2999367610353,
+     "sxx": 200.46034274116775,
+     "syy": 227.95671354282683,
+     "sxy": 202.7858733813871
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.265391761873423,
+    "Speed2": NaN,
+    "Speed3": 0.852452311691823
+   }
+  },
+  "part9_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1968,
+   "t_start": 35535.0,
+   "t_end": 35731.7,
+   "duration_s": 196.8,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 31,
+    "IVS1": 31,
+    "IVS2": 31
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1968
+    },
+    "Driver3": {
+     "ACC": 1755,
+     "Human": 213
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.003173132333731664,
+     10.980511064666526
+    ],
+    "Speed2": [
+     0.002000000003262375,
+     10.796999998966973
+    ],
+    "Speed3": [
+     0.0029999999977505802,
+     10.771000000337311
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.2109820951110306,
+     23.46390117329873
+    ],
+    "IVS2": [
+     1.528235027087404,
+     22.13448498817457
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1850,
+     "r": 0.9836678440229011,
+     "rmse": 0.15943175480567454,
+     "share_abs_err_over_0.2": 0.16864864864864865,
+     "sx": -43.20568028625571,
+     "sy": -41.44591596084672,
+     "sxx": 1365.5320144138466,
+     "syy": 1445.9951394600075,
+     "sxy": 1382.2514788295416
+    },
+    "pair3": {
+     "n": 1856,
+     "r": 0.9902492554147289,
+     "rmse": 0.12406407897476635,
+     "share_abs_err_over_0.2": 0.10290948275862069,
+     "sx": 122.86590810959711,
+     "sy": 114.93782921789739,
+     "sxx": 1419.7014058650225,
+     "syy": 1471.8801626512995,
+     "sxy": 1431.5071050561178
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.30619924652564756,
+    "Speed2": 0.596876142578098,
+    "Speed3": 0.6796220292965792
+   }
+  },
+  "part9_2.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1520,
+   "t_start": 35733.6,
+   "t_end": 35885.5,
+   "duration_s": 152.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 311,
+    "IVS1": 311,
+    "IVS2": 311
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1437,
+     "Human": 83
+    },
+    "Driver3": {
+     "ACC": 1409,
+     "Human": 111
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.02013283791050189,
+     9.551816903743797
+    ],
+    "Speed2": [
+     0.0030000000999494784,
+     10.535999999571274
+    ],
+    "Speed3": [
+     0.0039999999117072685,
+     10.675000000629751
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.672031183305193,
+     19.48558087053164
+    ],
+    "IVS2": [
+     3.6711681100233085,
+     21.297576347093976
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1157,
+     "r": 0.9784292795553649,
+     "rmse": 0.14609121913833453,
+     "share_abs_err_over_0.2": 0.15211754537597233,
+     "sx": -104.04544269293083,
+     "sy": -99.07253442653666,
+     "sxx": 587.3863242301368,
+     "syy": 564.8173685550222,
+     "sxy": 563.755126659635
+    },
+    "pair3": {
+     "n": 1170,
+     "r": 0.9894179144337818,
+     "rmse": 0.10374271840470359,
+     "share_abs_err_over_0.2": 0.0641025641025641,
+     "sx": -98.4114293829895,
+     "sy": -96.67742001818752,
+     "sxx": 537.214068057209,
+     "syy": 582.1279324743996,
+     "sxy": 553.3749075669358
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.3263918763355661,
+    "Speed2": NaN,
+    "Speed3": 0.7552747485137582
+   }
+  },
+  "part11.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 2026,
+   "t_start": 36188.0,
+   "t_end": 36390.5,
+   "duration_s": 202.60000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 78,
+    "IVS1": 78,
+    "IVS2": 78
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1974,
+     "Human": 52
+    },
+    "Driver3": {
+     "ACC": 1901,
+     "Human": 125
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.2259911446897533,
+     8.324013634914879
+    ],
+    "Speed2": [
+     0.0019999999995533764,
+     10.717000000396627
+    ],
+    "Speed3": [
+     0.000999999992536393,
+     10.64299999937768
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.4830526918572575,
+     39.07015443807199
+    ],
+    "IVS2": [
+     0.9458362856068828,
+     22.30379961882697
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1878,
+     "r": 0.980793597008082,
+     "rmse": 0.14791331828448767,
+     "share_abs_err_over_0.2": 0.15867944621938232,
+     "sx": 173.50394868888606,
+     "sy": 204.21564292561683,
+     "sxx": 843.9858723084907,
+     "syy": 997.8929456747508,
+     "sxy": 900.3956385989741
+    },
+    "pair3": {
+     "n": 1883,
+     "r": 0.9853415163931462,
+     "rmse": 0.1265935768346057,
+     "share_abs_err_over_0.2": 0.10939989378651088,
+     "sx": 14.652146039952115,
+     "sy": 11.652878781227272,
+     "sxx": 966.232730844768,
+     "syy": 1027.9603592423407,
+     "sxy": 982.0081284689782
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.18552807298620203,
+    "Speed2": 0.75246620946913,
+    "Speed3": 0.8039593776956747
+   }
+  },
+  "part12.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 3766,
+   "t_start": 36396.0,
+   "t_end": 36772.5,
+   "duration_s": 376.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 2157,
+    "IVS1": 2157,
+    "IVS2": 2157
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 3672,
+     "Human": 94
+    },
+    "Driver3": {
+     "ACC": 3265,
+     "Human": 501
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.03100876600928078,
+     9.004963952804736
+    ],
+    "Speed2": [
+     0.0010000000003294917,
+     15.677999999998205
+    ],
+    "Speed3": [
+     1.4135073320153955e-12,
+     15.79499999994736
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.613359294925336,
+     127.34693044405992
+    ],
+    "IVS2": [
+     2.713768367415449,
+     28.951690999510266
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 72,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1592,
+     "r": 0.9887208095001571,
+     "rmse": 0.2944769738547903,
+     "share_abs_err_over_0.2": 0.2537688442211055,
+     "sx": -711.8843666855809,
+     "sy": -730.1494590041,
+     "sxx": 5994.686892353283,
+     "syy": 6377.552541489283,
+     "sxy": 6117.093233169267
+    },
+    "pair3": {
+     "n": 1574,
+     "r": 0.9904498940515298,
+     "rmse": 0.1273825042899355,
+     "share_abs_err_over_0.2": 0.10673443456162643,
+     "sx": -50.250781824084044,
+     "sy": -40.53705207612103,
+     "sxx": 1294.4204281569118,
+     "syy": 1337.9510446527527,
+     "sxy": 1303.415636416681
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.2592005534552817,
+    "Speed2": NaN,
+    "Speed3": 0.8074275398345031
+   }
+  },
+  "part13_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 4321,
+   "t_start": 37088.5,
+   "t_end": 37520.5,
+   "duration_s": 432.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 966,
+    "IVS1": 966,
+    "IVS2": 966
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 4281,
+     "Human": 40
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.545807262691542,
+     12.055716450968022
+    ],
+    "Speed2": [
+     0.0040000000068613605,
+     12.00700000011619
+    ],
+    "Speed3": [
+     0.004999999996160436,
+     12.393999999583487
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     5.570220910910522,
+     29.04582573699304
+    ],
+    "IVS2": [
+     0.006655159742540384,
+     23.181829356870733
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3309,
+     "r": 0.9692192367111879,
+     "rmse": 0.18229162664970316,
+     "share_abs_err_over_0.2": 0.1979449984889695,
+     "sx": -60.4373964261962,
+     "sy": -53.371543051289336,
+     "sxx": 1806.6744772731258,
+     "syy": 1755.7777841361342,
+     "sxy": 1726.2467033455891
+    },
+    "pair3": {
+     "n": 3293,
+     "r": 0.9859999936896617,
+     "rmse": 0.1337917971654991,
+     "share_abs_err_over_0.2": 0.11904038870331005,
+     "sx": 110.10732034627779,
+     "sy": 64.84831257682329,
+     "sxx": 2024.7900387962518,
+     "syy": 2097.662082066069,
+     "sxy": 2031.753307057144
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.18680815251672242,
+    "Speed2": 0.7985373854428723,
+    "Speed3": 0.7854207388818122
+   }
+  },
+  "part14_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1016,
+   "t_start": 37645.0,
+   "t_end": 37746.5,
+   "duration_s": 101.60000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1016
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0017794184233408227,
+     13.987213914609544
+    ],
+    "Speed2": [
+     1.0512424264419453e-15,
+     14.524999999720313
+    ],
+    "Speed3": [
+     0.0010000000000729193,
+     15.753000004360663
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.95378404560151,
+     25.187132161090805
+    ],
+    "IVS2": [
+     3.7070820255702617,
+     44.808093274547126
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 953,
+     "r": 0.9686882747374187,
+     "rmse": 0.21246637629584603,
+     "share_abs_err_over_0.2": 0.17733473242392445,
+     "sx": 115.56233127874916,
+     "sy": 64.79030209018438,
+     "sxx": 667.937636599878,
+     "syy": 621.6927945632625,
+     "sxy": 623.3050711382491
+    },
+    "pair3": {
+     "n": 944,
+     "r": 0.9946513286510119,
+     "rmse": 0.13076760782292982,
+     "share_abs_err_over_0.2": 0.1038135593220339,
+     "sx": 258.565840921217,
+     "sy": 262.41376664839737,
+     "sxx": 1572.9095802093384,
+     "syy": 1583.6727207771182,
+     "sxy": 1570.2198715485229
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.20782571390977397,
+    "Speed2": 0.8192630410471224,
+    "Speed3": 0.7310692085399839
+   }
+  },
+  "part15_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 2656,
+   "t_start": 37829.0,
+   "t_end": 38094.5,
+   "duration_s": 265.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 774,
+    "IVS1": 774,
+    "IVS2": 774
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2656
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0019817378757158717,
+     12.347766606080668
+    ],
+    "Speed2": [
+     0.0040000000027158545,
+     12.157999999949352
+    ],
+    "Speed3": [
+     0.0020000000001212433,
+     13.31200000068568
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     5.008898483125841,
+     26.56111817949702
+    ],
+    "IVS2": [
+     2.1609832147295016,
+     22.536684405068026
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1795,
+     "r": 0.9557020186613502,
+     "rmse": 0.21217863609368534,
+     "share_abs_err_over_0.2": 0.22785515320334263,
+     "sx": 93.64781259956123,
+     "sy": 72.0735104958828,
+     "sxx": 871.2050319822836,
+     "syy": 931.5839297613951,
+     "sxy": 860.9892340527568
+    },
+    "pair3": {
+     "n": 1790,
+     "r": 0.988531691222318,
+     "rmse": 0.11559571120648014,
+     "share_abs_err_over_0.2": 0.08715083798882682,
+     "sx": 134.58302475617725,
+     "sy": 133.13137460089158,
+     "sxx": 1027.454858211704,
+     "syy": 1058.1513480828157,
+     "sxy": 1030.8437833851078
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.3916026807380606,
+    "Speed2": NaN,
+    "Speed3": 0.76433481515091
+   }
+  },
+  "part16.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 2666,
+   "t_start": 38255.0,
+   "t_end": 38521.5,
+   "duration_s": 266.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 322,
+    "IVS1": 322,
+    "IVS2": 322
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2666
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.002217441235159324,
+     16.01733300071846
+    ],
+    "Speed2": [
+     0.002999999996842649,
+     14.58799999974325
+    ],
+    "Speed3": [
+     0.002999999999310608,
+     15.612000001061823
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.377433858574899,
+     29.700967240711627
+    ],
+    "IVS2": [
+     2.9573534045653,
+     49.87070213326246
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2287,
+     "r": 0.9812897351802413,
+     "rmse": 0.20351251117866442,
+     "share_abs_err_over_0.2": 0.24267599475295146,
+     "sx": 40.33682449233346,
+     "sy": -0.5466735666721689,
+     "sxx": 2533.648847630804,
+     "syy": 2469.3308666469375,
+     "sxy": 2454.129126326028
+    },
+    "pair3": {
+     "n": 2277,
+     "r": 0.9965274692385805,
+     "rmse": 0.12355687746720276,
+     "share_abs_err_over_0.2": 0.11286780851998243,
+     "sx": 54.983434690925975,
+     "sy": 47.88032363384502,
+     "sxx": 4976.089953311541,
+     "syy": 5011.698426693782,
+     "sxy": 4976.513505210448
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.1947747265100207,
+    "Speed2": 0.6296532973358674,
+    "Speed3": 0.7139866141373348
+   }
+  },
+  "part17_2.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "BMW",
+     "Hyundai",
+     "Ford"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 3713,
+   "t_start": 38610.2,
+   "t_end": 38981.4,
+   "duration_s": 371.3,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 585,
+    "IVS1": 585,
+    "IVS2": 585
+   },
+   "driver_values": {
+    "Driver2": {
+     "ACC": 3713
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     1.8111467701222983,
+     13.960760908188432
+    ],
+    "Speed2": [
+     1.025,
+     14.352372089991126
+    ],
+    "Speed3": [
+     0.37,
+     16.118921672297198
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.402898781950843,
+     29.315807457271948
+    ],
+    "IVS2": [
+     3.355205219677305,
+     48.46657233496605
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3124,
+     "r": 0.9845401767507511,
+     "rmse": 0.19910302198343155,
+     "share_abs_err_over_0.2": 0.22887323943661972,
+     "sx": 0.27446000176355057,
+     "sy": -82.90288884575186,
+     "sxx": 3880.4155584246773,
+     "syy": 3962.9039875944463,
+     "sxy": 3859.738948136657
+    },
+    "pair3": {
+     "n": 3118,
+     "r": 0.9947606788552716,
+     "rmse": 0.12996618238405175,
+     "share_abs_err_over_0.2": 0.10070558050032072,
+     "sx": 81.48107816995207,
+     "sy": 74.12088709640739,
+     "sxx": 4900.588848253062,
+     "syy": 5018.424202956538,
+     "sxy": 4933.1731314543285
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.19058297414885994,
+    "Speed2": 0.7224487252575226,
+    "Speed3": 0.7009432933988202
+   }
+  },
+  "part18.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 5686,
+   "t_start": 40945.0,
+   "t_end": 41513.5,
+   "duration_s": 568.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 3850,
+    "IVS1": 3850
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 5536,
+     "Human": 150
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0009999999952916068,
+     8.14900000390587
+    ],
+    "Speed2": [
+     0.0,
+     9.01100000430398
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.642603744266432,
+     18.620125167816788
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1798,
+     "r": 0.9721616421931037,
+     "rmse": 0.10308166325593779,
+     "share_abs_err_over_0.2": 0.06729699666295884,
+     "sx": 162.45209081178152,
+     "sy": 154.646900666911,
+     "sxx": 356.7721543873787,
+     "syy": 356.26258252455364,
+     "sxy": 346.9647479156162
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.9138131975913364,
+    "Speed2": NaN
+   }
+  },
+  "part19.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2026,
+   "t_start": 41568.0,
+   "t_end": 41770.5,
+   "duration_s": 202.60000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 20,
+    "Speed2": 65,
+    "IVS1": 85
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 1968,
+     "Human": 58
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0069999998503474424,
+     8.430000000070324
+    ],
+    "Speed2": [
+     0.0019999999997991754,
+     10.014000000768107
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.39129386695351,
+     18.513308779463514
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1909,
+     "r": 0.9814344797375412,
+     "rmse": 0.10037807084466605,
+     "share_abs_err_over_0.2": 0.05814562598218963,
+     "sx": -45.13259648167214,
+     "sy": -43.59686579778812,
+     "sxx": 510.06319846344695,
+     "syy": 523.3794728066073,
+     "sxy": 507.1040254768759
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.9018657977902176,
+    "Speed2": 0.8103341454160014
+   }
+  },
+  "part20.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3932,
+   "t_start": 41772.0,
+   "t_end": 42165.1,
+   "duration_s": 393.20000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 26,
+    "Speed2": 1409,
+    "IVS1": 1435
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 3795,
+     "Human": 137
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.003000000006046416,
+     8.432999999970711
+    ],
+    "Speed2": [
+     0.0029999999943148468,
+     10.556999997326619
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.468730690316991,
+     29.601437617116428
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2408,
+     "r": 0.9866982122226787,
+     "rmse": 0.10828239362790792,
+     "share_abs_err_over_0.2": 0.07516611295681064,
+     "sx": -231.81147736178008,
+     "sy": -248.65474783641028,
+     "sxx": 974.2681999269378,
+     "syy": 1060.1717108735875,
+     "sxy": 1003.1029629694364
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.8662086980450839,
+    "Speed2": NaN
+   }
+  },
+  "part21_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1736,
+   "t_start": 42310.0,
+   "t_end": 42483.5,
+   "duration_s": 173.60000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 82,
+    "Speed2": 136,
+    "IVS1": 218
+   },
+   "driver_values": {},
+   "speed_range": {
+    "Speed1": [
+     0.012999999989017498,
+     10.934999998933025
+    ],
+    "Speed2": [
+     0.000999999996812122,
+     11.092000000257666
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     4.050297100428305,
+     20.077141986066678
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1477,
+     "r": 0.9754503261145817,
+     "rmse": 0.10753121982228298,
+     "share_abs_err_over_0.2": 0.07041299932295193,
+     "sx": 50.35357638987446,
+     "sy": 48.55390795561712,
+     "sxx": 328.6795922148616,
+     "syy": 352.88131988881383,
+     "sxy": 332.24120770170595
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.8510313627509983,
+    "Speed2": 0.77495328696063
+   }
+  },
+  "part22_1.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "second shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": []
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2616,
+   "t_start": 42500.0,
+   "t_end": 42761.5,
+   "duration_s": 261.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 712,
+    "IVS1": 712
+   },
+   "driver_values": {},
+   "speed_range": {
+    "Speed1": [
+     4.3889999999999985,
+     10.933000000961792
+    ],
+    "Speed2": [
+     2.81399999999308,
+     11.70199999990252
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.598804138058719,
+     25.71532352921337
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1904,
+     "r": 0.979327329518194,
+     "rmse": 0.14031012310260385,
+     "share_abs_err_over_0.2": 0.13497899159663865,
+     "sx": 132.76706095180728,
+     "sy": 136.03425700926186,
+     "sxx": 852.1024553678817,
+     "syy": 919.4061192166685,
+     "sxy": 867.0123293181705
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.8624475591069743,
+    "Speed2": NaN
+   }
+  },
+  "part23.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2816,
+   "t_start": 42880.0,
+   "t_end": 43161.5,
+   "duration_s": 281.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed2": 586,
+    "IVS1": 586
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 2737,
+     "Human": 79
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     13.481999996574324
+    ],
+    "Speed2": [
+     0.001,
+     14.292000000160325
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     2.9418552554279414,
+     25.631156391470753
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2117,
+     "r": 0.9939744740798274,
+     "rmse": 0.12089814740242168,
+     "share_abs_err_over_0.2": 0.09400094473311289,
+     "sx": 201.3086433994871,
+     "sy": 202.71196166323563,
+     "sxx": 2565.694233690221,
+     "syy": 2594.698761336459,
+     "sxy": 2564.7250782883502
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7819554188027668,
+    "Speed2": 0.6953053887304482
+   }
+  },
+  "part24.csv": {
+   "meta": {
+    "date": "2020-09-30",
+    "vehicle_order": [
+     "Ford",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": null,
+    "distance_setting": "shortest",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2796,
+   "t_start": 43232.0,
+   "t_end": 43511.5,
+   "duration_s": 279.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {
+    "Speed1": 54,
+    "Speed2": 417,
+    "IVS1": 460
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 2717,
+     "Human": 79
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.002999999999611643,
+     13.655000003165135
+    ],
+    "Speed2": [
+     0.0,
+     14.07200000109164
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     2.94339263052773,
+     25.61010786814425
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2250,
+     "r": 0.9927000412870894,
+     "rmse": 0.12855439169402352,
+     "share_abs_err_over_0.2": 0.12,
+     "sx": -23.407605092348376,
+     "sy": -46.418052760580565,
+     "sxx": 2487.00973129459,
+     "syy": 2539.4636047041868,
+     "sxy": 2494.64465742259
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7896181185831588,
+    "Speed2": 0.8026645962199634
+   }
+  }
+ }
+}

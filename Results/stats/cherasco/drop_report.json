@@ -1,0 +1,602 @@
+{
+ "campaign": "cherasco",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.2,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "Cher-JRC_240918_rec1_part1_highway.csv": {
+   "run_id": "2018-09-24_Cher-JRC_240918_rec1_part1_highway",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 40600,
+     "dropped_missing": 0,
+     "dropped_gap_range": 126,
+     "dropped_consistency": 25114,
+     "dropped_short_fragment": 15360,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 666,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Hyundai(Ioniqhybrid)",
+     "rows_total": 40600,
+     "dropped_missing": 0,
+     "dropped_gap_range": 323,
+     "dropped_consistency": 23553,
+     "dropped_short_fragment": 16724,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 638,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "Cher-JRC_240918_rec1_part2.csv": {
+   "run_id": "2018-09-24_Cher-JRC_240918_rec1_part2",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 8054,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3815,
+     "dropped_short_fragment": 4239,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 140,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Hyundai(Ioniqhybrid)",
+     "rows_total": 8054,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3806,
+     "dropped_short_fragment": 4248,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 155,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "Cher-JRC_240918_rec2_part1.csv": {
+   "run_id": "2018-09-24_Cher-JRC_240918_rec2_part1",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 4864,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3265,
+     "dropped_short_fragment": 1599,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 79,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Hyundai(Ioniqhybrid)",
+     "rows_total": 4864,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3164,
+     "dropped_short_fragment": 1700,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 67,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "Cher-JRC_240918_rec2_part2_highway.csv": {
+   "run_id": "2018-09-24_Cher-JRC_240918_rec2_part2_highway",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 9208,
+     "dropped_missing": 0,
+     "dropped_gap_range": 771,
+     "dropped_consistency": 4989,
+     "dropped_short_fragment": 3448,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 159,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Hyundai(Ioniqhybrid)",
+     "rows_total": 9208,
+     "dropped_missing": 0,
+     "dropped_gap_range": 485,
+     "dropped_consistency": 5037,
+     "dropped_short_fragment": 3686,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 149,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-Cher_3008_rec2_part1.csv": {
+   "run_id": "2018-08-30_JRC-Cher_3008_rec2_part1",
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "VW(Polo)",
+     "rows_total": 8431,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1935,
+     "dropped_short_fragment": 6496,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 139,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-Cher_3008_rec2_part2.csv": {
+   "run_id": "2018-08-30_JRC-Cher_3008_rec2_part2",
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "VW(Polo)",
+     "rows_total": 22821,
+     "dropped_missing": 0,
+     "dropped_gap_range": 121,
+     "dropped_consistency": 6733,
+     "dropped_short_fragment": 15967,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 465,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-Cher_240918_rec1_part2_highway.csv": {
+   "run_id": "2018-09-24_JRC-Cher_240918_rec1_part2_highway",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 34491,
+     "dropped_missing": 0,
+     "dropped_gap_range": 4,
+     "dropped_consistency": 6536,
+     "dropped_short_fragment": 26624,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1327,
+     "short_fragments": 542,
+     "rows_kept_per_type": {
+      "ACC-min": 1327
+     }
+    }
+   }
+  },
+  "JRC-Cher_240918_rec2_highway.csv": {
+   "run_id": "2018-09-24_JRC-Cher_240918_rec2_highway",
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Volvo(XC40)",
+     "leader_vehicle": "Fiat(500X)",
+     "rows_total": 18519,
+     "dropped_missing": 0,
+     "dropped_gap_range": 602,
+     "dropped_consistency": 3801,
+     "dropped_short_fragment": 13111,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1005,
+     "short_fragments": 292,
+     "rows_kept_per_type": {
+      "ACC-min": 1005
+     }
+    }
+   }
+  },
+  "JRC-Cher_300818_rec1_part1_highway.csv": {
+   "run_id": "2018-08-30_JRC-Cher_300818_rec1_part1_highway",
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "VW(Polo)",
+     "rows_total": 5359,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3160,
+     "dropped_short_fragment": 2199,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 168,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-Cher_300818_rec1_part2.csv": {
+   "run_id": "2018-08-30_JRC-Cher_300818_rec1_part2",
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "VW(Polo)",
+     "rows_total": 1448,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 782,
+     "dropped_short_fragment": 666,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 55,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-Cher_300818_rec1_part3.csv": {
+   "run_id": "2018-08-30_JRC-Cher_300818_rec1_part3",
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Hyundai(Ioniqhybrid)",
+     "leader_vehicle": "VW(Polo)",
+     "rows_total": 12600,
+     "dropped_missing": 0,
+     "dropped_gap_range": 35,
+     "dropped_consistency": 4008,
+     "dropped_short_fragment": 8557,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 468,
+     "rows_kept_per_type": {}
+    }
+   }
+  }
+ }
+}

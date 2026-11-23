@@ -34,7 +34,7 @@ Data/raw/astazero/
 ## Running
 
 ```bash
-python -m phantomjam.load_openacc   # builds Data/processed/pairs.parquet and Results/stats/drop_report.json
+python -m phantomjam.load_openacc   # builds Data/processed/astazero/pairs.parquet and Results/stats/drop_report.json
 python -m phantomjam.splits         # prints per-controller-type row counts for every split in Configs/splits/
 python -m phantomjam.stats          # writes Results/stats/stats.json
 ```

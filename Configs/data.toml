@@ -2,7 +2,7 @@
 
 [paths]
 raw_dir = "Data/raw/astazero"
-pairs = "Data/processed/pairs.parquet"
+pairs = "Data/processed/astazero/pairs.parquet"
 drop_report = "Results/stats/drop_report.json"
 
 [sampling]
