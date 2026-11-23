@@ -13,7 +13,8 @@ Status, 21 Nov 2026: tasks 1–9 are done and the tests pass. No events, depth r
 | `Src/phantomjam/config.py` | TOML loading and repo-relative paths |
 | `Configs/data.toml`, `stats.toml`, `eval.toml`, `splits/*.toml` | Every threshold and choice |
 | `Tests/` | Synthetic-data tests for the parser, splits, stats and score |
-| `Checks/` | C1–C5 check scripts, copied verbatim |
+| `Checks/` | C1–C6 check scripts, copied verbatim |
+| `Docs/prereg_rationale.md` | Reasons and numbers behind each suggested prereg choice |
 | `Docs/data_audit.md` | File audit, drop counts, splits, statistics |
 | `Docs/prereg_draft.md` | DRAFT pre-registration, not agreed |
 | `Results/stats/stats.json`, `drop_report.json` | Committed statistics |
@@ -124,6 +125,16 @@ Every file keeps at least 99.6%.
 8. ☐ **Small controller types.** Suggested: within-type Pass 1 applies only to a type with at least 10 growing and 10 dying events; other types are reported with counts and intervals and do not count toward pass or fail.
 9. **Controller-type mapping:** human / ACC-min / ACC-max per follower from the Driver column. The leader is always ACC and is never a follower in the table. Agree whether ACC-min on 4 Jul and on 5 Jul should be treated as one type.
 10. **Smaller config choices:** chunk tails are merged (the alternative is to drop them); minimum fragment length is 60 s; SG polynomial order is 2 (the page gives only the window).
+
+### Open details from `Docs/prereg_rationale.md` (fix before `Docs/prereg.md` is committed)
+
+11. ☐ How a follower's fall start is found, and the window in which its dip is searched for.
+12. ☐ What happens when a follower's dip does not recover within the event.
+13. ☐ How overlapping events merge (by the leader's windows, or by any car's).
+14. ☐ The short-gap rule's threshold (baseline 2).
+15. ☐ The IDM calibration method and data (baseline 3).
+16. ☐ Whether ACC-min on 4 Jul and on 5 Jul count as one type (same as item 9).
+17. ☐ Whether chunk boundaries and the ACC-max time-block cut may split an event, or events are found on whole runs and assigned to one side.
 
 ## Differences from the expected layout
 

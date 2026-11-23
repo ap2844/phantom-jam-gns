@@ -1,5 +1,7 @@
 # DRAFT: pre-registration (not agreed, not binding)
 
+Rationale for each choice, with the numbers behind it: `Docs/prereg_rationale.md`.
+
 > **DRAFT.** This file collects the current proposals so the team can agree or change them. It is not the pre-registration. The binding version will be committed as `Docs/prereg.md` once the team has agreed every item marked ☐. Until then, no event rule, depth ratio D or label is computed on the AstaZero data. Neither event rule below has been run on real data.
 
 Status: proposals as of 21 Nov 2026; section 1 lists what is already decided. Data facts referenced here are in `Docs/data_audit.md`.

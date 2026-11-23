@@ -1,4 +1,4 @@
-# Numerical checks C1–C4 (29 Oct 2026)
+# Numerical checks C1–C6
 
 Simulations of known linear car-following systems, used only to reason about estimators
 and training choices. They are not project data. Run from this folder with `python3 <file>` (numpy, scipy); c2_sens.py loads c2_noise_injection.py from the same folder.
@@ -13,5 +13,6 @@ Results are recorded in the project doc `claude/phantom-jam-design-checks.md`.
 | c4_delay_misspec.py | What does a memoryless drift learn from a follower with a response delay? | rho pushed to 0.985-0.995, f_dv < 0, peak gain overstated |
 | c2_scaling.py | Does the C2 flip point scale with the speed spread? (11 Nov 2026) | eta*/speed SD = 4.5-5.1% across an 8-fold change in spread; 3.2-6.5% across leader time scales 60-5 s |
 | c5_label_check.py | Does the SD-ratio label R separate stable from unstable on a 5-car platoon? (11 Nov 2026) | No: stable S gets R = 1.16 when the leader does not recover; depth ratio D = 1.00. U shrinks a 12 s dip (D 0.98), grows a 20 s one (1.07) |
+| c6_prereg_numbers.py | What do the prereg's noise and sample-size choices imply? (23 Nov 2026) | 0.02 m/s speed noise, 2 m/s dip: D spans 0.984-1.016 when true D is 1; 10 growing + 10 dying: AUROC 0.75 has 95% interval 0.53-0.97 |
 
 Conventions: dt = 0.1 s, Delta v = v_leader - v, m = 0.5 fv^2 - fdv fv - fs.
