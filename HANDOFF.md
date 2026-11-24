@@ -6,6 +6,8 @@ Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all sev
 
 **Amendment 1 time stamp:** commit `f9df7858421cf7c75d29898be72c0e96b5826abd` ("prereg amendment 1", 24 Nov 2026 00:25 +0300). It adds `Docs/prereg_amendment_1.md` alone, after the v1 labels were seen and before any v2 event, D or label, and before any model or baseline prediction.
 
+**Amendment 2 time stamp:** commit `8c0e52e5d23c810937be8fb8acab68703f7fc1e2` ("prereg amendment 2", 24 Nov 2026 06:30 +0300). It adds `Docs/prereg_amendment_2.md` alone, after the v2 labels were seen and before any v3 event table, D or label, and before any model or baseline prediction (no D̂ exists). The floor check it cites, `Checks/c8_dip_floor.py`, was committed just before it (commit `5d9639c`).
+
 **Read this first, before anything else:**
 1. `Results/events/deviations.md`, item D1: under the registered rules the primary test set has 44 growing and 0 dying pairs, so the registered Pass 1 cannot be evaluated. It stays reported as the registered analysis.
 2. `Docs/prereg_amendment_1.md`: the team's answer to D1. A1 event rule v2 (held slowdowns, depth on the deceleration phase), A2 data quality per pair, **A3 scoring (Spearman of D̂ against D, interval from resampling whole events; MAE; AUROC only where the small-type rule is met)**, A4 everything v2 is labelled "amended analysis".
