@@ -144,8 +144,11 @@ def merge_v2(slows: list[SlowdownV2], n_pre: int, margins: dict) -> list[EventV2
 
 
 def extract_run_v2(t: np.ndarray, leader_v: np.ndarray, cars: dict, cfg: dict, cfg2: dict,
-                   split_of=None) -> tuple[list[dict], list[dict], list[dict]]:
-    """As phantomjam.events.extract_run, with the v2 event rule. `cars` holds the passing pairs."""
+                   split_of=None, measure=None) -> tuple[list[dict], list[dict], list[dict]]:
+    """As phantomjam.events.extract_run, with the v2 event rule. `cars` holds the passing pairs.
+    measure: dip/D function with the signature of phantomjam.events.measure_event (default: that
+    function, amendment 1). Amendment 2 (phantomjam.events_v3) passes its own."""
+    measure = measure or measure_event
     ev, win, ev2 = cfg["event"], cfg["window"], cfg2["event_v2"]
     n_pre = n_samples(win["pre_s"])
     margins = {RULE_V1: n_samples(win["margin_s"]), RULE_V2: n_samples(ev2["margin_s"])}
@@ -188,7 +191,7 @@ def extract_run_v2(t: np.ndarray, leader_v: np.ndarray, cars: dict, cfg: dict, c
             row.setdefault("split", None)
             if row["status"] == STATUS_ANALYSED:
                 a0, kf, a1 = s0 + ws, s0 + e.k_fall, s0 + we + 1
-                extra, prows = measure_event(t, leader_v, cars, a0, kf, a1, cfg)
+                extra, prows = measure(t, leader_v, cars, a0, kf, a1, cfg)
                 row.update(extra)
                 row["t_leader_min"] = float(t[kf + int(np.argmin(leader_v[kf:a1]))])
                 pair_rows += [{**r, "_event": len(event_rows)} for r in prows]
@@ -198,7 +201,8 @@ def extract_run_v2(t: np.ndarray, leader_v: np.ndarray, cars: dict, cfg: dict, c
 
 # ---------------------------------------------------------------- campaigns
 def run_campaign_v2(name: str, camps: dict, cfg: dict, cfg2: dict, split_cfg: dict | None,
-                    quality: dict):
+                    quality: dict, measure_for=None):
+    """measure_for: None (amendment 1), or a function lead_pos -> measure (see extract_run_v2)."""
     c = camps["campaign"][name]
     pairs = pd.read_parquet(resolve(c["pairs"]))
     by_file = {str(f): g for f, g in pairs.groupby("file", observed=True, sort=False)}
@@ -221,7 +225,8 @@ def run_campaign_v2(name: str, camps: dict, cfg: dict, cfg2: dict, split_cfg: di
                            "gap": np.full(len(t), np.nan), "present": np.zeros(len(t), bool),
                            "type": np.full(len(t), None, dtype=object),
                            "follower_vehicle": "?", "leader_vehicle": "?"}
-        cr, er, prs = extract_run_v2(t, v1, cars, cfg, cfg2, make_split_of(run_id, pf, split_cfg))
+        cr, er, prs = extract_run_v2(t, v1, cars, cfg, cfg2, make_split_of(run_id, pf, split_cfg),
+                                     measure=measure_for(lead_pos) if measure_for else None)
         base = {"campaign": name, "run_id": run_id, "file": fname, "date": date}
         cands += [{**base, **r} for r in cr]
         offset = len(events)

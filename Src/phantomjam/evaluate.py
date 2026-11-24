@@ -217,18 +217,43 @@ def score_v2(predictions: pd.DataFrame, events: pd.DataFrame, n_boot: int = 1000
     return pd.DataFrame(res)
 
 
-def pass1_v2(model: pd.Series, baselines: dict[str, pd.Series]) -> dict:
-    """A3 verdict for one group: Spearman lower bound > 0 and point estimate above every baseline.
+def pass1_v2(model: pd.Series | pd.DataFrame,
+             baselines: dict[str, pd.Series | pd.DataFrame]) -> dict:
+    """Pass 1 v2: A3 rule, judged on the pooled test set only (amendment 2, A7).
 
-    A baseline whose Spearman is undefined (constant D_hat, e.g. baseline 1 within one type) makes
-    the comparison undecided: A3 does not say how to treat it, so the verdict is None with a reason.
+    model, baselines: score_v2() results. A DataFrame is judged on its "overall" row; a Series is
+    taken to be that row. Passed if the model's Spearman lower bound is above 0 and its point
+    estimate is above every baseline's pooled point estimate.
+
+    Within-type rows (DataFrame input) are reported under "within_type" with counts and intervals
+    and are never judged (A7). A baseline whose within-type Spearman is undefined (baseline 1 is
+    constant within a type) is reported as "undefined". If a baseline's *pooled* Spearman is
+    undefined, the verdict is None (undecided) with the reason.
     """
-    undefined = sorted(k for k, b in baselines.items() if not np.isfinite(b["spearman"]))
-    lower_ok = bool(np.isfinite(model["spearman_lo"]) and model["spearman_lo"] > 0)
-    beats = {k: bool(model["spearman"] > b["spearman"]) for k, b in baselines.items()
+    def pooled(x):
+        return x.loc["overall"] if isinstance(x, pd.DataFrame) else x
+
+    m, bs = pooled(model), {k: pooled(b) for k, b in baselines.items()}
+    undefined = sorted(k for k, b in bs.items() if not np.isfinite(b["spearman"]))
+    lower_ok = bool(np.isfinite(m["spearman_lo"]) and m["spearman_lo"] > 0)
+    beats = {k: bool(m["spearman"] > b["spearman"]) for k, b in bs.items()
              if np.isfinite(b["spearman"])}
+    out = {"judged_on": "overall", "lower_bound_above_0": lower_ok, "beats": beats}
     if undefined:
-        return {"passed": None, "lower_bound_above_0": lower_ok, "beats": beats,
-                "reason": f"baseline Spearman undefined: {undefined}"}
-    return {"passed": bool(lower_ok and all(beats.values())), "lower_bound_above_0": lower_ok,
-            "beats": beats, "reason": None}
+        out.update(passed=None, reason=f"baseline pooled Spearman undefined: {undefined}")
+    else:
+        out.update(passed=bool(lower_ok and all(beats.values())), reason=None)
+    if isinstance(model, pd.DataFrame):
+        keep = [c for c in ("n_units", "n_pairs", "spearman", "spearman_lo", "spearman_hi", "mae",
+                            "mae_lo", "mae_hi", "auroc_reported", "auroc", "auroc_lo", "auroc_hi")
+                if c in model.columns]
+        wt = {}
+        for g in (x for x in model.index if x != "overall"):
+            r = {"judged": False, **{c: model.loc[g, c] for c in keep}, "baselines": {}}
+            for k, b in baselines.items():
+                if isinstance(b, pd.DataFrame) and g in b.index:
+                    v = b.loc[g, "spearman"]
+                    r["baselines"][k] = float(v) if np.isfinite(v) else "undefined"
+            wt[str(g)] = r
+        out["within_type"] = wt
+    return out

@@ -42,6 +42,10 @@ python -m phantomjam.splits         # prints per-controller-type row counts for 
 python -m phantomjam.stats          # writes Results/stats/stats.json
 python -m phantomjam.events --campaign astazero         # events, D and labels (Docs/prereg.md)
 python -m phantomjam.event_figures --campaign astazero  # six random events plotted
+python -m phantomjam.events_v2 --all          # amended analysis (Docs/prereg_amendment_1.md) -> Results/events_v2/
+python -m phantomjam.event_figures_v2 --all
+python -m phantomjam.events_v3 --all          # amended analysis (2) (Docs/prereg_amendment_2.md) -> Results/events_v3/
+python -m phantomjam.event_figures_v3 --all
 ```
 
 The full rebuild and the pickup check are in `HANDOFF.md`.
@@ -64,9 +68,9 @@ The tests use synthetic data only and do not need the AstaZero files.
 | --- | --- |
 | `Src/phantomjam/` | download, data loading, audits, splits, statistics, events, evaluation |
 | `Tests/` | pytest suite |
-| `Checks/` | numerical checks C1–C7 on simulated linear car-following systems |
+| `Checks/` | numerical checks C1–C8 on simulated linear car-following systems |
 | `Configs/` | TOML configs for data, campaigns, events, splits, statistics, evaluation, baselines |
-| `Docs/` | data audits, pre-registration (`prereg.md`) and its rationale |
+| `Docs/` | data audits, pre-registration (`prereg.md`), amendments 1 and 2, and the rationale |
 | `Data/` | raw and processed data (not committed) |
-| `Results/` | `stats/` and `events/` (committed) and `runs/` (not committed) |
+| `Results/` | `stats/`, `events/` (registered), `events_v2/` and `events_v3/` (amended) (committed) and `runs/` (not committed) |
 | `Jobs/` | cluster job files |
