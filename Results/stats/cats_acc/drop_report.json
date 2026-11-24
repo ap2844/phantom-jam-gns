@@ -1,0 +1,2039 @@
+{
+ "campaign": "cats_acc",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.65,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "test0501_1-8.csv": {
+   "run_id": "2020-04-26_test0501_1-8",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 5691,
+     "dropped_missing": 240,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 5451,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 5451
+     }
+    }
+   }
+  },
+  "test0501_9-10.csv": {
+   "run_id": "2020-04-26_test0501_9-10",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 1571,
+     "dropped_missing": 40,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1531,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 1531
+     }
+    }
+   }
+  },
+  "test0501_11-18.csv": {
+   "run_id": "2020-04-26_test0501_11-18",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 5641,
+     "dropped_missing": 290,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 5351,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-mid": 5351
+     }
+    }
+   }
+  },
+  "test0501_19-20.csv": {
+   "run_id": "2020-04-26_test0501_19-20",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 1541,
+     "dropped_missing": 50,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1491,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-mid": 1491
+     }
+    }
+   }
+  },
+  "test0501_21-27.csv": {
+   "run_id": "2020-04-26_test0501_21-27",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 4601,
+     "dropped_missing": 130,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4471,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-mid": 4471
+     }
+    }
+   }
+  },
+  "test0501_28-29.csv": {
+   "run_id": "2020-04-26_test0501_28-29",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 1961,
+     "dropped_missing": 190,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1771,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-mid": 1771
+     }
+    }
+   }
+  },
+  "test0501_30.csv": {
+   "run_id": "2020-04-26_test0501_30",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 1091,
+     "dropped_missing": 190,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 901,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-mid": 901
+     }
+    }
+   }
+  },
+  "test0501_31-32.csv": {
+   "run_id": "2020-04-26_test0501_31-32",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "max",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 2031,
+     "dropped_missing": 160,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1871,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 1871
+     }
+    }
+   }
+  },
+  "test0501_33-40.csv": {
+   "run_id": "2020-04-26_test0501_33-40",
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "max",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Following",
+     "leader_vehicle": "Leading",
+     "rows_total": 5631,
+     "dropped_missing": 440,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 5191,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 5191
+     }
+    }
+   }
+  },
+  "test1118_test1.csv": {
+   "run_id": "2020-11-18_test1118_test1",
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 14278,
+     "dropped_missing": 12938,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 59,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1281,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1281
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 14278,
+     "dropped_missing": 12723,
+     "dropped_gap_range": 32,
+     "dropped_consistency": 18,
+     "dropped_short_fragment": 22,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1483,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1483
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 14278,
+     "dropped_missing": 13236,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1042,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 51,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 14278,
+     "dropped_missing": 14152,
+     "dropped_gap_range": 33,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 93,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 2,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1118_test2.csv": {
+   "run_id": "2020-11-18_test1118_test2",
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 3775,
+     "dropped_missing": 2390,
+     "dropped_gap_range": 209,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 413,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 758,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-unknown": 758
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 3775,
+     "dropped_missing": 2233,
+     "dropped_gap_range": 29,
+     "dropped_consistency": 18,
+     "dropped_short_fragment": 2,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1493,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1493
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 3775,
+     "dropped_missing": 2700,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1075,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 44,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 3775,
+     "dropped_missing": 3469,
+     "dropped_gap_range": 21,
+     "dropped_consistency": 20,
+     "dropped_short_fragment": 265,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 7,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1118_test3.csv": {
+   "run_id": "2020-11-18_test1118_test3",
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 3777,
+     "dropped_missing": 2574,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 15,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1188,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1188
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 3777,
+     "dropped_missing": 1855,
+     "dropped_gap_range": 48,
+     "dropped_consistency": 7,
+     "dropped_short_fragment": 1,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1866,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1866
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 3777,
+     "dropped_missing": 2394,
+     "dropped_gap_range": 86,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1297,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 55,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 3777,
+     "dropped_missing": 3440,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 337,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 1,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1118_test4.csv": {
+   "run_id": "2020-11-18_test1118_test4",
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 2669,
+     "dropped_missing": 993,
+     "dropped_gap_range": 255,
+     "dropped_consistency": 15,
+     "dropped_short_fragment": 46,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1360,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1360
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 2669,
+     "dropped_missing": 537,
+     "dropped_gap_range": 115,
+     "dropped_consistency": 42,
+     "dropped_short_fragment": 820,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1155,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1155
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 2669,
+     "dropped_missing": 1467,
+     "dropped_gap_range": 74,
+     "dropped_consistency": 14,
+     "dropped_short_fragment": 1114,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 52,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 2669,
+     "dropped_missing": 2498,
+     "dropped_gap_range": 5,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 161,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 5,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1118_test5.csv": {
+   "run_id": "2020-11-18_test1118_test5",
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 27740,
+     "dropped_missing": 22919,
+     "dropped_gap_range": 101,
+     "dropped_consistency": 88,
+     "dropped_short_fragment": 545,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4087,
+     "short_fragments": 11,
+     "rows_kept_per_type": {
+      "ACC-unknown": 4087
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 27740,
+     "dropped_missing": 20711,
+     "dropped_gap_range": 302,
+     "dropped_consistency": 164,
+     "dropped_short_fragment": 1975,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4588,
+     "short_fragments": 18,
+     "rows_kept_per_type": {
+      "ACC-unknown": 4588
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 27740,
+     "dropped_missing": 22659,
+     "dropped_gap_range": 544,
+     "dropped_consistency": 97,
+     "dropped_short_fragment": 4440,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 239,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 27740,
+     "dropped_missing": 26994,
+     "dropped_gap_range": 499,
+     "dropped_consistency": 10,
+     "dropped_short_fragment": 237,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 7,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1124_test1.csv": {
+   "run_id": "2020-11-24_test1124_test1",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 6954,
+     "dropped_missing": 6270,
+     "dropped_gap_range": 59,
+     "dropped_consistency": 12,
+     "dropped_short_fragment": 613,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 32,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 6954,
+     "dropped_missing": 6895,
+     "dropped_gap_range": 25,
+     "dropped_consistency": 17,
+     "dropped_short_fragment": 17,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 2,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 6954,
+     "dropped_missing": 3720,
+     "dropped_gap_range": 66,
+     "dropped_consistency": 28,
+     "dropped_short_fragment": 266,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2874,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "human": 2874
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 6954,
+     "dropped_missing": 3196,
+     "dropped_gap_range": 537,
+     "dropped_consistency": 41,
+     "dropped_short_fragment": 67,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3113,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "human": 3113
+     }
+    }
+   }
+  },
+  "test1124_test2.csv": {
+   "run_id": "2020-11-24_test1124_test2",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 4408,
+     "dropped_missing": 2586,
+     "dropped_gap_range": 17,
+     "dropped_consistency": 32,
+     "dropped_short_fragment": 1773,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 98,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 4408,
+     "dropped_missing": 3958,
+     "dropped_gap_range": 21,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 424,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 15,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 4408,
+     "dropped_missing": 1789,
+     "dropped_gap_range": 67,
+     "dropped_consistency": 56,
+     "dropped_short_fragment": 1703,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 793,
+     "short_fragments": 13,
+     "rows_kept_per_type": {
+      "human": 793
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 4408,
+     "dropped_missing": 1789,
+     "dropped_gap_range": 76,
+     "dropped_consistency": 36,
+     "dropped_short_fragment": 1734,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 773,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "human": 773
+     }
+    }
+   }
+  },
+  "test1124_test3.csv": {
+   "run_id": "2020-11-24_test1124_test3",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 9180,
+     "dropped_missing": 8804,
+     "dropped_gap_range": 21,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 350,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 22,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 9180,
+     "dropped_missing": 9180,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 0,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 9180,
+     "dropped_missing": 6204,
+     "dropped_gap_range": 5,
+     "dropped_consistency": 52,
+     "dropped_short_fragment": 2043,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 876,
+     "short_fragments": 26,
+     "rows_kept_per_type": {
+      "human": 876
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 9180,
+     "dropped_missing": 6292,
+     "dropped_gap_range": 182,
+     "dropped_consistency": 34,
+     "dropped_short_fragment": 1816,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 856,
+     "short_fragments": 24,
+     "rows_kept_per_type": {
+      "human": 856
+     }
+    }
+   }
+  },
+  "test1124_test4.csv": {
+   "run_id": "2020-11-24_test1124_test4",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    4,
+    5
+   ],
+   "pairs": {
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 12680,
+     "dropped_missing": 10868,
+     "dropped_gap_range": 240,
+     "dropped_consistency": 29,
+     "dropped_short_fragment": 1543,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 13,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 12680,
+     "dropped_missing": 10934,
+     "dropped_gap_range": 14,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1732,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 17,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "test1124_test5.csv": {
+   "run_id": "2020-11-24_test1124_test5",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    4,
+    5
+   ],
+   "pairs": {
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 7923,
+     "dropped_missing": 5102,
+     "dropped_gap_range": 147,
+     "dropped_consistency": 125,
+     "dropped_short_fragment": 1564,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 985,
+     "short_fragments": 11,
+     "rows_kept_per_type": {
+      "human": 985
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 7923,
+     "dropped_missing": 5324,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 53,
+     "dropped_short_fragment": 1581,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 965,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "human": 965
+     }
+    }
+   }
+  },
+  "test1124_test6.csv": {
+   "run_id": "2020-11-24_test1124_test6",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 6778,
+     "dropped_missing": 4857,
+     "dropped_gap_range": 19,
+     "dropped_consistency": 15,
+     "dropped_short_fragment": 841,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1046,
+     "short_fragments": 13,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1046
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 6778,
+     "dropped_missing": 4267,
+     "dropped_gap_range": 7,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 421,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2078,
+     "short_fragments": 8,
+     "rows_kept_per_type": {
+      "ACC-unknown": 2078
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 6778,
+     "dropped_missing": 4635,
+     "dropped_gap_range": 278,
+     "dropped_consistency": 60,
+     "dropped_short_fragment": 177,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1628,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "human": 1628
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 6778,
+     "dropped_missing": 4972,
+     "dropped_gap_range": 14,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 156,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1636,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "human": 1636
+     }
+    }
+   }
+  },
+  "test1124_test7.csv": {
+   "run_id": "2020-11-24_test1124_test7",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 16742,
+     "dropped_missing": 14294,
+     "dropped_gap_range": 104,
+     "dropped_consistency": 12,
+     "dropped_short_fragment": 1441,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 891,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "ACC-unknown": 891
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 16742,
+     "dropped_missing": 13370,
+     "dropped_gap_range": 85,
+     "dropped_consistency": 69,
+     "dropped_short_fragment": 1010,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2208,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "ACC-unknown": 2208
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 16742,
+     "dropped_missing": 13050,
+     "dropped_gap_range": 583,
+     "dropped_consistency": 221,
+     "dropped_short_fragment": 2045,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 843,
+     "short_fragments": 50,
+     "rows_kept_per_type": {
+      "human": 843
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 16742,
+     "dropped_missing": 14708,
+     "dropped_gap_range": 57,
+     "dropped_consistency": 32,
+     "dropped_short_fragment": 1000,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 945,
+     "short_fragments": 13,
+     "rows_kept_per_type": {
+      "human": 945
+     }
+    }
+   }
+  },
+  "test1124_test8.csv": {
+   "run_id": "2020-11-24_test1124_test8",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 14139,
+     "dropped_missing": 11126,
+     "dropped_gap_range": 13,
+     "dropped_consistency": 46,
+     "dropped_short_fragment": 1682,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1272,
+     "short_fragments": 18,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1272
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 14139,
+     "dropped_missing": 10420,
+     "dropped_gap_range": 198,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3521,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-unknown": 3521
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 14139,
+     "dropped_missing": 11308,
+     "dropped_gap_range": 59,
+     "dropped_consistency": 107,
+     "dropped_short_fragment": 1913,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 752,
+     "short_fragments": 17,
+     "rows_kept_per_type": {
+      "human": 752
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 14139,
+     "dropped_missing": 11697,
+     "dropped_gap_range": 14,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1696,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 732,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "human": 732
+     }
+    }
+   }
+  },
+  "test1124_test9.csv": {
+   "run_id": "2020-11-24_test1124_test9",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 19410,
+     "dropped_missing": 17091,
+     "dropped_gap_range": 38,
+     "dropped_consistency": 65,
+     "dropped_short_fragment": 1097,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1119,
+     "short_fragments": 19,
+     "rows_kept_per_type": {
+      "ACC-unknown": 1119
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 19410,
+     "dropped_missing": 15226,
+     "dropped_gap_range": 81,
+     "dropped_consistency": 32,
+     "dropped_short_fragment": 297,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3774,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "ACC-unknown": 3774
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 19410,
+     "dropped_missing": 16727,
+     "dropped_gap_range": 116,
+     "dropped_consistency": 62,
+     "dropped_short_fragment": 1867,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 638,
+     "short_fragments": 22,
+     "rows_kept_per_type": {
+      "human": 638
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 19410,
+     "dropped_missing": 17143,
+     "dropped_gap_range": 61,
+     "dropped_consistency": 43,
+     "dropped_short_fragment": 1545,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 618,
+     "short_fragments": 15,
+     "rows_kept_per_type": {
+      "human": 618
+     }
+    }
+   }
+  },
+  "test1124_test10.csv": {
+   "run_id": "2020-11-24_test1124_test10",
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "veh2",
+     "leader_vehicle": "veh1",
+     "rows_total": 7285,
+     "dropped_missing": 3890,
+     "dropped_gap_range": 239,
+     "dropped_consistency": 22,
+     "dropped_short_fragment": 1013,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2121,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "ACC-unknown": 2121
+     }
+    },
+    "position3": {
+     "follower_vehicle": "veh3",
+     "leader_vehicle": "veh2",
+     "rows_total": 7285,
+     "dropped_missing": 3267,
+     "dropped_gap_range": 114,
+     "dropped_consistency": 12,
+     "dropped_short_fragment": 45,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3847,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-unknown": 3847
+     }
+    },
+    "position4": {
+     "follower_vehicle": "veh4",
+     "leader_vehicle": "veh3",
+     "rows_total": 7285,
+     "dropped_missing": 4366,
+     "dropped_gap_range": 104,
+     "dropped_consistency": 52,
+     "dropped_short_fragment": 2078,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 685,
+     "short_fragments": 17,
+     "rows_kept_per_type": {
+      "human": 685
+     }
+    },
+    "position5": {
+     "follower_vehicle": "veh5",
+     "leader_vehicle": "veh4",
+     "rows_total": 7285,
+     "dropped_missing": 4737,
+     "dropped_gap_range": 105,
+     "dropped_consistency": 6,
+     "dropped_short_fragment": 2437,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 15,
+     "rows_kept_per_type": {}
+    }
+   }
+  }
+ }
+}

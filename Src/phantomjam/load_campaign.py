@@ -106,6 +106,7 @@ def controller_types(df: pd.DataFrame, pos: int, meta: dict, vehicle: str, file_
         out = np.full(n, "unknown", dtype=object)
         out[d.eq("Human").to_numpy()] = "human"
         out[d.eq("ACC").to_numpy()] = acc_type
+        out[d.eq("CACC").to_numpy()] = "CACC"          # external datasets only (CARMA1); never ACC
         return out
     flag = (meta["acc"] or "").strip()
     if flag == "1":
@@ -122,6 +123,8 @@ def build_file(path: Path, cfg: dict, ccfg: dict, campaign: str) -> tuple[pd.Dat
     run_id = f"{meta['date']}_{stem}"
     dt = cfg["sampling"]["dt"]
     sg, cc, ch = cfg["savgol"], cfg["consistency"], cfg["chunks"]
+    if "consistency_threshold" in ccfg:        # external datasets (amendment 3, A10) only
+        cc = {**cc, "threshold": ccfg["consistency_threshold"]}
     L = int(round(ch["length_s"] / dt))
     min_frag = int(round(ch["min_fragment_s"] / dt))
     t = df["Time"].to_numpy()
@@ -258,8 +261,11 @@ def main(argv: list[str] | None = None) -> None:
         pairs.to_parquet(out, index=False)
         rp = resolve(camps[name]["drop_report"])
         rp.parent.mkdir(parents=True, exist_ok=True)
-        rp.write_text(json.dumps({"campaign": name, "rules": {k: cfg[k] for k in (
-            "sampling", "gap", "savgol", "consistency", "chunks")}, "files": reports}, indent=1))
+        rules = {k: cfg[k] for k in ("sampling", "gap", "savgol", "consistency", "chunks")}
+        if "consistency_threshold" in camps[name]:
+            rules["consistency"] = {**rules["consistency"],
+                                    "threshold": camps[name]["consistency_threshold"]}
+        rp.write_text(json.dumps({"campaign": name, "rules": rules, "files": reports}, indent=1))
         print(f"{name}: {len(pairs):,} pair rows, {pairs['chunk_id'].nunique():,} chunks -> {out}")
 
 

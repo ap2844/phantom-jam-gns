@@ -1,0 +1,3579 @@
+{
+ "campaign": "cats_acc",
+ "summary": {
+  "n_files": 24,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 4,
+  "files_with_at_least_3_followers": 13,
+  "gap_dv_r_pooled": 0.9088139023705185,
+  "gap_dv_r_min_pair": 0.40881236017815437,
+  "gap_dv_r_median_pair": 0.9972853752305109,
+  "gap_dv_share_abs_err_over_0.2": 0.018129008653838975,
+  "hf_share_median": 0.2199006299555862,
+  "hours_platoon": 5.2082500000000005,
+  "passes": false,
+  "fails": [
+   "gap-rate vs dv correlation 0.9088 < 0.99"
+  ]
+ },
+ "files": {
+  "test0501_1-8.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 5691,
+   "t_start": 0.0,
+   "t_end": 569.0,
+   "duration_s": 569.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 50,
+    "Speed2": 180,
+    "IVS1": 240
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 5691
+    },
+    "Driver2": {
+     "ACC": 5691
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     17.83,
+     24.51
+    ],
+    "Speed2": [
+     12.96,
+     26.73
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     14.812,
+     37.327
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 5451,
+     "r": 0.9964280990307837,
+     "rmse": 0.05251466916217261,
+     "share_abs_err_over_0.2": 0.006787745367822418,
+     "sx": -191.56683216783085,
+     "sy": -191.88500000000022,
+     "sxx": 2011.615745152358,
+     "syy": 2074.618405,
+     "sxy": 2035.6007171305364
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.005419908531647812,
+    "Speed2": 0.004405312473566986
+   }
+  },
+  "test0501_9-10.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1571,
+   "t_start": 0.0,
+   "t_end": 157.0,
+   "duration_s": 157.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 20,
+    "Speed2": 10,
+    "IVS1": 40
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 1571
+    },
+    "Driver2": {
+     "ACC": 1571
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     19.7,
+     24.49
+    ],
+    "Speed2": [
+     18.4,
+     25.69
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     14.709,
+     31.106
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1531,
+     "r": 0.9965353088250585,
+     "rmse": 0.06346134689817003,
+     "share_abs_err_over_0.2": 0.009144350097975179,
+     "sx": 3.7275104895107773,
+     "sy": 5.164999999999942,
+     "sxx": 856.6145138288646,
+     "syy": 879.4568449999999,
+     "sxy": 864.9527486923079
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.004128009677186791,
+    "Speed2": 0.003419826724735207
+   }
+  },
+  "test0501_11-18.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 5641,
+   "t_start": 0.0,
+   "t_end": 564.0,
+   "duration_s": 564.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 270,
+    "IVS1": 290
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 5641
+    },
+    "Driver2": {
+     "ACC": 5641
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     17.34,
+     24.53
+    ],
+    "Speed2": [
+     10.18,
+     26.87
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     20.298,
+     37.909
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 5351,
+     "r": 0.9969215556130633,
+     "rmse": 0.04805633882964759,
+     "share_abs_err_over_0.2": 0.0029900953092879836,
+     "sx": -0.639447552445958,
+     "sy": 2.7899999999998712,
+     "sxx": 1911.8633807244755,
+     "syy": 1968.3818199999998,
+     "sxy": 1933.9437693543127
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.005305490685615854,
+    "Speed2": 0.0030926996444945415
+   }
+  },
+  "test0501_19-20.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1541,
+   "t_start": 0.0,
+   "t_end": 154.0,
+   "duration_s": 154.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 40,
+    "IVS1": 50
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 1541
+    },
+    "Driver2": {
+     "ACC": 1541
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     19.68,
+     24.45
+    ],
+    "Speed2": [
+     18.03,
+     25.45
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     20.761,
+     39.463
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1491,
+     "r": 0.9972853752305109,
+     "rmse": 0.06946453786743244,
+     "share_abs_err_over_0.2": 0.018108651911468814,
+     "sx": 120.07872727272755,
+     "sy": 127.90500000000011,
+     "sxx": 1287.730196786195,
+     "syy": 1316.0736049999996,
+     "sxy": 1298.3046233263406
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.004090465159471365,
+    "Speed2": 0.0028927029186357166
+   }
+  },
+  "test0501_21-27.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 4601,
+   "t_start": 0.0,
+   "t_end": 460.0,
+   "duration_s": 460.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed2": 130,
+    "IVS1": 130
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4601
+    },
+    "Driver2": {
+     "ACC": 4601
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     24.5
+    ],
+    "Speed2": [
+     19.46,
+     25.18
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     28.077,
+     46.442
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4471,
+     "r": 0.9969575828281115,
+     "rmse": 0.042632463377404305,
+     "share_abs_err_over_0.2": 0.0006709908297919928,
+     "sx": -18.946370629369284,
+     "sy": -12.04499999999991,
+     "sxx": 1288.0276086335282,
+     "syy": 1319.012425,
+     "sxy": 1299.4569353566437
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.006129320353176012,
+    "Speed2": 0.003717147755270377
+   }
+  },
+  "test0501_28-29.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1961,
+   "t_start": 0.0,
+   "t_end": 196.0,
+   "duration_s": 196.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 150,
+    "Speed2": 30,
+    "IVS1": 190
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 1961
+    },
+    "Driver2": {
+     "ACC": 1961
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     18.83,
+     24.5
+    ],
+    "Speed2": [
+     18.12,
+     26.63
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     26.587,
+     47.701
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1771,
+     "r": 0.9974959467083047,
+     "rmse": 0.06718692371864059,
+     "share_abs_err_over_0.2": 0.011857707509881422,
+     "sx": -70.28467832167807,
+     "sy": -71.68999999999996,
+     "sxx": 1549.6225644110334,
+     "syy": 1581.9785499999998,
+     "sxy": 1561.8033369580419
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.004012317725120574,
+    "Speed2": 0.0028854603557374623
+   }
+  },
+  "test0501_30.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "mid",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1091,
+   "t_start": 0.0,
+   "t_end": 109.0,
+   "duration_s": 109.10000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000000853,
+   "nan_counts": {
+    "Speed1": 170,
+    "IVS1": 190
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 1091
+    },
+    "Driver2": {
+     "ACC": 1091
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     19.78,
+     24.44
+    ],
+    "Speed2": [
+     18.23,
+     24.74
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     27.554,
+     45.949
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 901,
+     "r": 0.9971000889207197,
+     "rmse": 0.06326507108577202,
+     "share_abs_err_over_0.2": 0.01997780244173141,
+     "sx": -12.265545454545773,
+     "sy": -10.82000000000005,
+     "sxx": 589.7699838576675,
+     "syy": 607.5740099999999,
+     "sxy": 596.8688845454544
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.00453832299841971,
+    "Speed2": 0.0033296155565338014
+   }
+  },
+  "test0501_31-32.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "max",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2031,
+   "t_start": 0.0,
+   "t_end": 203.0,
+   "duration_s": 203.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 110,
+    "Speed2": 40,
+    "IVS1": 160
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 2031
+    },
+    "Driver2": {
+     "ACC": 2031
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.39,
+     24.49
+    ],
+    "Speed2": [
+     20.59,
+     24.87
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     48.275,
+     56.547
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1871,
+     "r": 0.9953412765787194,
+     "rmse": 0.03632311332337819,
+     "share_abs_err_over_0.2": 0.003206841261357563,
+     "sx": -15.17482517482473,
+     "sy": -8.725000000000144,
+     "sxx": 260.4101629585273,
+     "syy": 263.18700499999994,
+     "sxy": 260.56431468997755
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.009490034055892283,
+    "Speed2": 0.00369428156800339
+   }
+  },
+  "test0501_33-40.csv": {
+   "meta": {
+    "date": "2020-04-26",
+    "vehicle_order": [
+     "Leading",
+     "Following"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "max",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 5631,
+   "t_start": 0.0,
+   "t_end": 563.0,
+   "duration_s": 563.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 420,
+    "IVS1": 440
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 5631
+    },
+    "Driver2": {
+     "ACC": 5631
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     19.77,
+     24.67
+    ],
+    "Speed2": [
+     14.35,
+     25.43
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     30.199,
+     57.847
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 5191,
+     "r": 0.9979630438806711,
+     "rmse": 0.05506022128094401,
+     "share_abs_err_over_0.2": 0.0038528221922558272,
+     "sx": -0.8855664335644491,
+     "sy": 0.9400000000000048,
+     "sxx": 3761.9034881686043,
+     "syy": 3826.96643,
+     "sxy": 3786.566368694639
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.005212579933625789,
+    "Speed2": 0.003310177717974581
+   }
+  },
+  "test1118_test1.csv": {
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 14278,
+   "t_start": 0.0,
+   "t_end": 1427.7,
+   "duration_s": 1427.8000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000013642,
+   "nan_counts": {
+    "Speed1": 12462,
+    "Speed2": 12637,
+    "Speed3": 12473,
+    "Speed4": 13135,
+    "Speed5": 12134,
+    "IVS1": 12938,
+    "IVS2": 12714,
+    "IVS3": 13212,
+    "IVS4": 14102
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 14278
+    },
+    "Driver2": {
+     "ACC": 14278
+    },
+    "Driver3": {
+     "ACC": 14278
+    },
+    "Driver4": {
+     "Human": 14278
+    },
+    "Driver5": {
+     "Human": 14278
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     16.1
+    ],
+    "Speed2": [
+     0.0,
+     16.12
+    ],
+    "Speed3": [
+     0.0,
+     16.18
+    ],
+    "Speed4": [
+     0.0,
+     19.78
+    ],
+    "Speed5": [
+     0.0,
+     19.35
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     3.785,
+     39.569
+    ],
+    "IVS2": [
+     -12.406,
+     40.65
+    ],
+    "IVS3": [
+     7.358,
+     64.364
+    ],
+    "IVS4": [
+     -15.757,
+     17.754
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 36,
+    "IVS3": 0,
+    "IVS4": 39
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1214,
+     "r": 0.9968959058305118,
+     "rmse": 0.06044305393980522,
+     "share_abs_err_over_0.2": 0.004942339373970346,
+     "sx": 234.78590209790224,
+     "sy": 237.25,
+     "sxx": 742.9106386260353,
+     "syy": 756.8496999999999,
+     "sxy": 747.6625781118885
+    },
+    "pair3": {
+     "n": 1440,
+     "r": 0.9986781079914918,
+     "rmse": 0.06062389182647343,
+     "share_abs_err_over_0.2": 0.004166666666666667,
+     "sx": 5.829867132867491,
+     "sy": 2.4400000000000546,
+     "sxx": 2000.0971609027833,
+     "syy": 1993.8092000000001,
+     "sxy": 1994.3069959440563
+    },
+    "pair4": {
+     "n": 894,
+     "r": 0.9991359858199262,
+     "rmse": 0.06993359026302433,
+     "share_abs_err_over_0.2": 0.008948545861297539,
+     "sx": 56.8601538461412,
+     "sy": 59.769999999999925,
+     "sxx": 2528.1440354567444,
+     "syy": 2528.9281,
+     "sxy": 2526.3499216783293
+    },
+    "pair5": {
+     "n": 25,
+     "r": 0.9699899320668394,
+     "rmse": 0.028468917137726465,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 38.71353146853141,
+     "sy": 39.03,
+     "sxx": 60.161806316739046,
+     "syy": 61.1915,
+     "sxy": 60.666522167832085
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5758707486717445,
+    "Speed2": 0.46312992194806285,
+    "Speed3": 0.4753137582270425,
+    "Speed4": NaN,
+    "Speed5": 0.30584830829069504
+   }
+  },
+  "test1118_test2.csv": {
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 3775,
+   "t_start": 0.0,
+   "t_end": 377.4,
+   "duration_s": 377.5,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 1881,
+    "Speed2": 2034,
+    "Speed3": 2153,
+    "Speed4": 2566,
+    "Speed5": 338,
+    "IVS1": 2352,
+    "IVS2": 2233,
+    "IVS3": 2696,
+    "IVS4": 3434
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 3775
+    },
+    "Driver2": {
+     "ACC": 3775
+    },
+    "Driver3": {
+     "ACC": 3775
+    },
+    "Driver4": {
+     "Human": 3775
+    },
+    "Driver5": {
+     "Human": 3775
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     16.4
+    ],
+    "Speed2": [
+     0.0,
+     16.55
+    ],
+    "Speed3": [
+     0.0,
+     16.68
+    ],
+    "Speed4": [
+     0.0,
+     17.77
+    ],
+    "Speed5": [
+     0.0,
+     17.54
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -13.036,
+     41.075
+    ],
+    "IVS2": [
+     -13.862,
+     41.03
+    ],
+    "IVS3": [
+     5.335,
+     33.441
+    ],
+    "IVS4": [
+     -11.185,
+     24.761
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 211,
+    "IVS2": 29,
+    "IVS3": 0,
+    "IVS4": 23
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1114,
+     "r": 0.9982149067365578,
+     "rmse": 0.04882651867622025,
+     "share_abs_err_over_0.2": 0.0026929982046678637,
+     "sx": 292.2246503496499,
+     "sy": 282.25,
+     "sxx": 795.85448085764,
+     "syy": 786.3572999999999,
+     "sxy": 789.7779863170163
+    },
+    "pair3": {
+     "n": 1401,
+     "r": 0.9992956823717551,
+     "rmse": 0.046967245451898974,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -63.546363636363196,
+     "sy": -61.900000000000034,
+     "sxx": 2160.4306660165294,
+     "syy": 2178.1436,
+     "sxy": 2167.741884545455
+    },
+    "pair4": {
+     "n": 886,
+     "r": 0.9989801503252688,
+     "rmse": 0.05704960952806726,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 41.035902097895146,
+     "sy": 46.12999999999999,
+     "sxx": 1380.5972200415495,
+     "syy": 1393.8298999999997,
+     "sxy": 1385.7717465501187
+    },
+    "pair5": {
+     "n": 43,
+     "r": 0.8774507755719292,
+     "rmse": 0.04788920321235008,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 95.92410489510478,
+     "sy": 95.23,
+     "sxx": 214.28733194194177,
+     "syy": 211.2809,
+     "sxy": 212.73480839160814
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5763968421673027,
+    "Speed2": 0.5840633762082046,
+    "Speed3": 0.470045343504052,
+    "Speed4": NaN,
+    "Speed5": 0.8883647525614189
+   }
+  },
+  "test1118_test3.csv": {
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 3777,
+   "t_start": 0.0,
+   "t_end": 377.6,
+   "duration_s": 377.70000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 781,
+    "Speed2": 1818,
+    "Speed3": 941,
+    "Speed4": 2341,
+    "Speed5": 1207,
+    "IVS1": 2574,
+    "IVS2": 1847,
+    "IVS3": 2365,
+    "IVS4": 3269
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 3777
+    },
+    "Driver2": {
+     "ACC": 3777
+    },
+    "Driver3": {
+     "ACC": 3777
+    },
+    "Driver4": {
+     "Human": 3777
+    },
+    "Driver5": {
+     "Human": 3777
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     17.3
+    ],
+    "Speed2": [
+     0.0,
+     17.11
+    ],
+    "Speed3": [
+     0.0,
+     17.53
+    ],
+    "Speed4": [
+     0.0,
+     18.86
+    ],
+    "Speed5": [
+     0.0,
+     19.77
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     6.236,
+     43.018
+    ],
+    "IVS2": [
+     -15.272,
+     59.033
+    ],
+    "IVS3": [
+     -16.156,
+     56.802
+    ],
+    "IVS4": [
+     2.762,
+     22.013
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 56,
+    "IVS3": 86,
+    "IVS4": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1141,
+     "r": 0.9992857233557811,
+     "rmse": 0.058120649344318015,
+     "share_abs_err_over_0.2": 0.0026292725679228747,
+     "sx": 188.4216083916085,
+     "sy": 194.48000000000008,
+     "sxx": 2676.1724743082805,
+     "syy": 2696.2498,
+     "sxy": 2684.2839825174833
+    },
+    "pair3": {
+     "n": 1826,
+     "r": 0.7864455826795566,
+     "rmse": 1.5555738133071666,
+     "share_abs_err_over_0.2": 0.0104052573932092,
+     "sx": -294.6880909090903,
+     "sy": -111.80000000000013,
+     "sxx": 11547.410611214877,
+     "syy": 6523.793,
+     "sxy": 6826.315377272729
+    },
+    "pair4": {
+     "n": 1240,
+     "r": 0.9991637470907677,
+     "rmse": 0.06722055581424054,
+     "share_abs_err_over_0.2": 0.0064516129032258064,
+     "sx": 70.56081818181059,
+     "sy": 70.7400000000001,
+     "sxx": 3351.7155871744303,
+     "syy": 3336.9432,
+     "sxy": 3341.527859650351
+    },
+    "pair5": {
+     "n": 176,
+     "r": 0.9919784999339017,
+     "rmse": 0.06464308219636669,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 86.50416783216771,
+     "sy": 85.97,
+     "sxx": 86.68408308773559,
+     "syy": 87.6933,
+     "sxy": 86.82096347319333
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.2678545107447951,
+    "Speed2": 0.33245572192394246,
+    "Speed3": 0.35865559358103877,
+    "Speed4": NaN,
+    "Speed5": 0.15761296574436823
+   }
+  },
+  "test1118_test4.csv": {
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 2669,
+   "t_start": 0.0,
+   "t_end": 266.8,
+   "duration_s": 266.90000000000003,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 785,
+    "Speed2": 51,
+    "Speed3": 407,
+    "Speed4": 944,
+    "Speed5": 887,
+    "IVS1": 975,
+    "IVS2": 503,
+    "IVS3": 1371,
+    "IVS4": 2443
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 2669
+    },
+    "Driver2": {
+     "ACC": 2669
+    },
+    "Driver3": {
+     "ACC": 2669
+    },
+    "Driver4": {
+     "Human": 2669
+    },
+    "Driver5": {
+     "Human": 2669
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     16.09
+    ],
+    "Speed2": [
+     0.0,
+     18.0
+    ],
+    "Speed3": [
+     0.0,
+     17.47
+    ],
+    "Speed4": [
+     0.0,
+     16.48
+    ],
+    "Speed5": [
+     0.0,
+     18.13
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -13.069,
+     49.669
+    ],
+    "IVS2": [
+     -13.819,
+     46.192
+    ],
+    "IVS3": [
+     -19.572,
+     43.239
+    ],
+    "IVS4": [
+     -14.653,
+     23.192
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 270,
+    "IVS2": 131,
+    "IVS3": 112,
+    "IVS4": 5
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1298,
+     "r": 0.9992801999969192,
+     "rmse": 0.0637913620196912,
+     "share_abs_err_over_0.2": 0.004622496147919877,
+     "sx": 387.5682867132864,
+     "sy": 381.62,
+     "sxx": 3720.184501625353,
+     "syy": 3742.7432,
+     "sxy": 3728.822850536132
+    },
+    "pair3": {
+     "n": 1580,
+     "r": 0.9996046703033331,
+     "rmse": 0.055901147034656325,
+     "share_abs_err_over_0.2": 0.0037974683544303796,
+     "sx": -62.98111188811163,
+     "sy": -60.50999999999988,
+     "sxx": 6164.160251556399,
+     "syy": 6198.465099999999,
+     "sxy": 6178.843974568766
+    },
+    "pair4": {
+     "n": 1023,
+     "r": 0.9991106383409291,
+     "rmse": 0.06494569857808395,
+     "share_abs_err_over_0.2": 0.013685239491691105,
+     "sx": 22.576447552438324,
+     "sy": 27.39999999999999,
+     "sxx": 2414.311870689475,
+     "syy": 2407.8208,
+     "sxy": 2408.9088571095567
+    },
+    "pair5": {
+     "n": 65,
+     "r": 0.9979338346052683,
+     "rmse": 0.09508245327982978,
+     "share_abs_err_over_0.2": 0.03076923076923077,
+     "sx": 84.92470629370614,
+     "sy": 80.18,
+     "sxx": 135.41998210820893,
+     "syy": 127.10520000000002,
+     "sxy": 130.96876918414887
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.31249213817588334,
+    "Speed2": 0.26225371302191713,
+    "Speed3": 0.2136928665266081,
+    "Speed4": 0.7900100949021462,
+    "Speed5": 0.22786552658378761
+   }
+  },
+  "test1118_test5.csv": {
+   "meta": {
+    "date": "2020-11-18",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 27740,
+   "t_start": 0.0,
+   "t_end": 2773.9,
+   "duration_s": 2774.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.1000000000003638,
+   "nan_counts": {
+    "Speed1": 19042,
+    "Speed2": 20147,
+    "Speed3": 15158,
+    "Speed4": 21725,
+    "Speed5": 19759,
+    "IVS1": 22915,
+    "IVS2": 20637,
+    "IVS3": 22492,
+    "IVS4": 26846
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 27740
+    },
+    "Driver2": {
+     "ACC": 27740
+    },
+    "Driver3": {
+     "ACC": 27740
+    },
+    "Driver4": {
+     "Human": 27740
+    },
+    "Driver5": {
+     "Human": 27740
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     22.24
+    ],
+    "Speed2": [
+     0.0,
+     22.86
+    ],
+    "Speed3": [
+     0.0,
+     24.97
+    ],
+    "Speed4": [
+     0.0,
+     24.76
+    ],
+    "Speed5": [
+     0.0,
+     25.33
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -19.425,
+     41.532
+    ],
+    "IVS2": [
+     -18.375,
+     54.552
+    ],
+    "IVS3": [
+     -42.89,
+     44.479
+    ],
+    "IVS4": [
+     -16.063,
+     48.576
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 103,
+    "IVS2": 356,
+    "IVS3": 576,
+    "IVS4": 522
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4174,
+     "r": 0.8089430879946703,
+     "rmse": 0.9803814729368573,
+     "share_abs_err_over_0.2": 0.04240536655486344,
+     "sx": -122.11954545454466,
+     "sy": 44.569999999999936,
+     "sxx": 11586.83225914946,
+     "syy": 7344.096100000001,
+     "sxy": 7459.548653193474
+    },
+    "pair3": {
+     "n": 6069,
+     "r": 0.971362376411018,
+     "rmse": 0.43184583130906834,
+     "share_abs_err_over_0.2": 0.02257373537650354,
+     "sx": 25.83592540792685,
+     "sy": 92.09000000000003,
+     "sxx": 20032.746518786822,
+     "syy": 18798.766499999998,
+     "sxy": 18849.850109976695
+    },
+    "pair4": {
+     "n": 3948,
+     "r": 0.9199067038405722,
+     "rmse": 0.5744786540605503,
+     "share_abs_err_over_0.2": 0.03926038500506586,
+     "sx": 48.22132867129889,
+     "sy": -88.61999999999996,
+     "sxx": 8017.063556140493,
+     "syy": 8184.339,
+     "sxy": 7449.230498951055
+    },
+    "pair5": {
+     "n": 37,
+     "r": 0.9941195434079613,
+     "rmse": 0.0709417278025429,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 45.98490909090897,
+     "sy": 46.59,
+     "sxx": 67.83593996118219,
+     "syy": 70.7437,
+     "sxy": 69.19671449883431
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.3227296276806965,
+    "Speed2": 0.3183433853552357,
+    "Speed3": 0.2760280290253814,
+    "Speed4": NaN,
+    "Speed5": 0.23733455348121346
+   }
+  },
+  "test1124_test1.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 6954,
+   "t_start": 0.0,
+   "t_end": 695.3,
+   "duration_s": 695.4000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 2811,
+    "Speed2": 4712,
+    "Speed3": 2437,
+    "Speed4": 2960,
+    "Speed5": 1,
+    "IVS1": 6197,
+    "IVS2": 6885,
+    "IVS3": 3688,
+    "IVS4": 3172
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 6954
+    },
+    "Driver2": {
+     "ACC": 6954
+    },
+    "Driver3": {
+     "ACC": 6954
+    },
+    "Driver4": {
+     "Human": 6954
+    },
+    "Driver5": {
+     "Human": 6954
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     25.72
+    ],
+    "Speed2": [
+     0.0,
+     26.03
+    ],
+    "Speed3": [
+     0.0,
+     26.15
+    ],
+    "Speed4": [
+     0.0,
+     26.4
+    ],
+    "Speed5": [
+     0.0,
+     28.02
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -12.222,
+     67.086
+    ],
+    "IVS2": [
+     -12.252,
+     2.652
+    ],
+    "IVS3": [
+     -14.265,
+     41.937
+    ],
+    "IVS4": [
+     -23.667,
+     37.851
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 59,
+    "IVS2": 25,
+    "IVS3": 68,
+    "IVS4": 560
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 490,
+     "r": 0.9979556962647923,
+     "rmse": 0.10624540675676561,
+     "share_abs_err_over_0.2": 0.04897959183673469,
+     "sx": 42.786349650338664,
+     "sy": 47.65000000000005,
+     "sxx": 1095.5905939722725,
+     "syy": 1159.7667,
+     "sxy": 1124.913065804193
+    },
+    "pair3": {
+     "n": 0,
+     "r": null,
+     "rmse": null,
+     "sxx": 0,
+     "syy": 0,
+     "sxy": 0,
+     "sx": 0,
+     "sy": 0
+    },
+    "pair4": {
+     "n": 2987,
+     "r": 0.9978928654302428,
+     "rmse": 0.08501242435831774,
+     "share_abs_err_over_0.2": 0.031134917977904252,
+     "sx": 100.84962937062976,
+     "sy": 114.50000000000004,
+     "sxx": 5110.852359997093,
+     "syy": 5112.234,
+     "sxy": 5100.749487785548
+    },
+    "pair5": {
+     "n": 3007,
+     "r": 0.9987914053652499,
+     "rmse": 0.061556914972764575,
+     "share_abs_err_over_0.2": 0.017625540405719987,
+     "sx": 120.24255244755305,
+     "sy": 105.16999999999989,
+     "sxx": 4573.8252280307825,
+     "syy": 4633.5447,
+     "sxy": 4597.987820955711
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.06136336207496568,
+    "Speed2": 0.9037741355718416,
+    "Speed3": 0.2719142803592205,
+    "Speed4": 0.13952344867535638,
+    "Speed5": 0.14955070376338453
+   }
+  },
+  "test1124_test2.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 4408,
+   "t_start": 0.0,
+   "t_end": 440.7,
+   "duration_s": 440.8,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 1111,
+    "Speed2": 1269,
+    "Speed3": 768,
+    "Speed4": 1440,
+    "Speed5": 64,
+    "IVS1": 2532,
+    "IVS2": 3598,
+    "IVS3": 1744,
+    "IVS4": 1748
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4408
+    },
+    "Driver2": {
+     "ACC": 4408
+    },
+    "Driver3": {
+     "ACC": 4408
+    },
+    "Driver4": {
+     "Human": 4408
+    },
+    "Driver5": {
+     "Human": 4408
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     24.71
+    ],
+    "Speed2": [
+     0.0,
+     24.96
+    ],
+    "Speed3": [
+     0.0,
+     25.4
+    ],
+    "Speed4": [
+     0.0,
+     26.55
+    ],
+    "Speed5": [
+     0.0,
+     27.1
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -18.936,
+     56.189
+    ],
+    "IVS2": [
+     -14.959,
+     56.537
+    ],
+    "IVS3": [
+     -13.081,
+     81.226
+    ],
+    "IVS4": [
+     -20.226,
+     36.0
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 28,
+    "IVS2": 33,
+    "IVS3": 88,
+    "IVS4": 89
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1556,
+     "r": 0.9925675180039311,
+     "rmse": 0.14402397389729926,
+     "share_abs_err_over_0.2": 0.03470437017994859,
+     "sx": 437.57113986010415,
+     "sy": 454.39,
+     "sxx": 2274.268515979906,
+     "syy": 2207.6291,
+     "sxy": 2224.8108278554746
+    },
+    "pair3": {
+     "n": 36,
+     "r": 0.9967027927532196,
+     "rmse": 0.09270192221761742,
+     "share_abs_err_over_0.2": 0.027777777777777776,
+     "sx": 0.7951188811188028,
+     "sy": 3.4600000000000017,
+     "sxx": 11.004672435283599,
+     "syy": 12.6048,
+     "sxy": 11.650050582750659
+    },
+    "pair4": {
+     "n": 2254,
+     "r": 0.9933621290858484,
+     "rmse": 0.18423320509453428,
+     "share_abs_err_over_0.2": 0.04259094942324756,
+     "sx": 551.9605384615372,
+     "sy": 519.6800000000001,
+     "sxx": 5882.078189320127,
+     "syy": 5796.228400000001,
+     "sxy": 5800.900802820514
+    },
+    "pair5": {
+     "n": 2386,
+     "r": 0.9950359788608443,
+     "rmse": 0.1248724785765644,
+     "share_abs_err_over_0.2": 0.02933780385582565,
+     "sx": 48.40701398601374,
+     "sy": 62.66000000000008,
+     "sxx": 3749.1790142527216,
+     "syy": 3714.377,
+     "sxy": 3713.1753959906764
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.26299198773509375,
+    "Speed2": 0.4506416950508128,
+    "Speed3": 0.4033261783400777,
+    "Speed4": 0.10733619626799873,
+    "Speed5": 0.11608758835005052
+   }
+  },
+  "test1124_test3.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 9180,
+   "t_start": 0.0,
+   "t_end": 917.9,
+   "duration_s": 918.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 5322,
+    "Speed2": 8449,
+    "Speed3": 4737,
+    "Speed4": 5294,
+    "Speed5": 3145,
+    "IVS1": 8743,
+    "IVS2": 9180,
+    "IVS3": 6179,
+    "IVS4": 6158
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 9180
+    },
+    "Driver2": {
+     "ACC": 9180
+    },
+    "Driver3": {
+     "ACC": 9180
+    },
+    "Driver4": {
+     "Human": 9180
+    },
+    "Driver5": {
+     "Human": 9180
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     23.63
+    ],
+    "Speed2": [
+     0.0,
+     23.72
+    ],
+    "Speed3": [
+     0.0,
+     23.89
+    ],
+    "Speed4": [
+     0.0,
+     24.77
+    ],
+    "Speed5": [
+     0.0,
+     25.01
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -11.809,
+     43.186
+    ],
+    "IVS2": [
+     NaN,
+     NaN
+    ],
+    "IVS3": [
+     -14.6,
+     50.642
+    ],
+    "IVS4": [
+     -22.05,
+     36.805
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 43,
+    "IVS2": 0,
+    "IVS3": 5,
+    "IVS4": 189
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 313,
+     "r": 0.9919336465232391,
+     "rmse": 0.1346057905994847,
+     "share_abs_err_over_0.2": 0.054313099041533544,
+     "sx": 107.7690909090838,
+     "sy": 118.01,
+     "sxx": 286.7341211952311,
+     "syy": 327.5177,
+     "sxy": 304.2903310955698
+    },
+    "pair3": {
+     "n": 0,
+     "r": null,
+     "rmse": null,
+     "sxx": 0,
+     "syy": 0,
+     "sxy": 0,
+     "sx": 0,
+     "sy": 0
+    },
+    "pair4": {
+     "n": 2863,
+     "r": 0.9930762108133241,
+     "rmse": 0.1238631229466764,
+     "share_abs_err_over_0.2": 0.03562696472231924,
+     "sx": 196.55644055943608,
+     "sy": 219.83000000000004,
+     "sxx": 3103.0236727559004,
+     "syy": 2949.0485,
+     "sxy": 3004.073908554783
+    },
+    "pair5": {
+     "n": 2445,
+     "r": 0.9989092595012352,
+     "rmse": 0.048605320522111715,
+     "share_abs_err_over_0.2": 0.0098159509202454,
+     "sx": 140.56860839160615,
+     "sy": 147.8100000000001,
+     "sxx": 2626.023625150801,
+     "syy": 2643.3619,
+     "sxy": 2631.804634219113
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.2440874662583232,
+    "Speed2": NaN,
+    "Speed3": 0.6851438046757855,
+    "Speed4": 0.25021793742773374,
+    "Speed5": 0.1705928000702223
+   }
+  },
+  "test1124_test4.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    4,
+    5
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 12680,
+   "t_start": 0.0,
+   "t_end": 1267.9,
+   "duration_s": 1268.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000013642,
+   "nan_counts": {
+    "Speed1": 8828,
+    "Speed3": 9743,
+    "Speed4": 10075,
+    "Speed5": 6728,
+    "IVS3": 10824,
+    "IVS4": 10887
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 12680
+    },
+    "Driver3": {
+     "ACC": 12680
+    },
+    "Driver4": {
+     "Human": 12680
+    },
+    "Driver5": {
+     "Human": 12680
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     24.86
+    ],
+    "Speed3": [
+     0.0,
+     26.25
+    ],
+    "Speed4": [
+     0.0,
+     26.57
+    ],
+    "Speed5": [
+     0.0,
+     28.26
+    ]
+   },
+   "ivs_range": {
+    "IVS3": [
+     -11.222,
+     47.419
+    ],
+    "IVS4": [
+     -16.585,
+     39.173
+    ]
+   },
+   "ivs_negative": {
+    "IVS3": 247,
+    "IVS4": 20
+   },
+   "ivs_over_120": {
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair4": {
+     "n": 1495,
+     "r": 0.9986257623236869,
+     "rmse": 0.06418402986483727,
+     "share_abs_err_over_0.2": 0.012040133779264214,
+     "sx": 135.63258741258477,
+     "sy": 119.64000000000007,
+     "sxx": 2192.1069522737334,
+     "syy": 2180.9354,
+     "sxy": 2183.4417828438236
+    },
+    "pair5": {
+     "n": 1502,
+     "r": 0.9994774524032911,
+     "rmse": 0.04844184427381399,
+     "share_abs_err_over_0.2": 0.0019973368841544607,
+     "sx": -188.4677622377637,
+     "sy": -189.02000000000007,
+     "sxx": 3119.7090376535116,
+     "syy": 3176.756,
+     "sxy": 3146.4702130069927
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.1762750006404272,
+    "Speed3": 0.6239853887830928,
+    "Speed4": NaN,
+    "Speed5": 0.12659449975219492
+   }
+  },
+  "test1124_test5.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    4,
+    5
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 7923,
+   "t_start": 0.0,
+   "t_end": 792.2,
+   "duration_s": 792.3000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 4427,
+    "Speed3": 3637,
+    "Speed4": 4841,
+    "Speed5": 2818,
+    "IVS3": 5102,
+    "IVS4": 5324
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 7923
+    },
+    "Driver3": {
+     "ACC": 7923
+    },
+    "Driver4": {
+     "Human": 7923
+    },
+    "Driver5": {
+     "Human": 7923
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     26.23
+    ],
+    "Speed3": [
+     0.0,
+     26.57
+    ],
+    "Speed4": [
+     0.0,
+     29.14
+    ],
+    "Speed5": [
+     0.0,
+     28.85
+    ]
+   },
+   "ivs_range": {
+    "IVS3": [
+     1.317,
+     149.68
+    ],
+    "IVS4": [
+     5.868,
+     56.23
+    ]
+   },
+   "ivs_negative": {
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "ivs_over_120": {
+    "IVS3": 147,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair4": {
+     "n": 2557,
+     "r": 0.9947357764141529,
+     "rmse": 0.32911440336418857,
+     "share_abs_err_over_0.2": 0.04653891278842393,
+     "sx": 318.85440559440485,
+     "sy": 242.74999999999994,
+     "sxx": 20015.668670570605,
+     "syy": 17588.232500000002,
+     "sxy": 18663.468207878796
+    },
+    "pair5": {
+     "n": 2419,
+     "r": 0.9911873826352324,
+     "rmse": 0.24181658961334812,
+     "share_abs_err_over_0.2": 0.03100454733360893,
+     "sx": 272.3888811188798,
+     "sy": 247.38000000000008,
+     "sxx": 7791.483740993486,
+     "syy": 7264.0548,
+     "sxy": 7457.0434398834495
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.285512008049016,
+    "Speed3": 0.45756759736721264,
+    "Speed4": 0.13406315053157267,
+    "Speed5": 0.1326681812408104
+   }
+  },
+  "test1124_test6.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 6778,
+   "t_start": 0.0,
+   "t_end": 677.7,
+   "duration_s": 677.8000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 3993,
+    "Speed2": 3232,
+    "Speed3": 3698,
+    "Speed4": 4541,
+    "Speed5": 723,
+    "IVS1": 4792,
+    "IVS2": 4260,
+    "IVS3": 4619,
+    "IVS4": 4971
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 6778
+    },
+    "Driver2": {
+     "ACC": 6778
+    },
+    "Driver3": {
+     "ACC": 6778
+    },
+    "Driver4": {
+     "Human": 6778
+    },
+    "Driver5": {
+     "Human": 6778
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     26.4
+    ],
+    "Speed2": [
+     0.0,
+     26.42
+    ],
+    "Speed3": [
+     0.0,
+     27.98
+    ],
+    "Speed4": [
+     0.0,
+     32.55
+    ],
+    "Speed5": [
+     0.0,
+     31.16
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -14.189,
+     55.144
+    ],
+    "IVS2": [
+     -12.499,
+     63.044
+    ],
+    "IVS3": [
+     -12.811,
+     277.654
+    ],
+    "IVS4": [
+     -21.239,
+     50.19
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 55,
+    "IVS2": 7,
+    "IVS3": 184,
+    "IVS4": 14
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 102,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1724,
+     "r": 0.9996285255042988,
+     "rmse": 0.030158738856775575,
+     "share_abs_err_over_0.2": 0.001160092807424594,
+     "sx": 386.7856573426551,
+     "sy": 386.03000000000003,
+     "sxx": 2047.4067717337234,
+     "syy": 2075.2637,
+     "sxy": 2060.5512041724924
+    },
+    "pair3": {
+     "n": 2209,
+     "r": 0.9990858664678317,
+     "rmse": 0.05758219696426595,
+     "share_abs_err_over_0.2": 0.0036215482118605704,
+     "sx": 502.96694405594457,
+     "sy": 517.4899999999999,
+     "sxx": 3675.911525856799,
+     "syy": 3778.0670999999998,
+     "sxy": 3723.3271118881125
+    },
+    "pair4": {
+     "n": 1704,
+     "r": 0.9989254776602848,
+     "rmse": 0.08305879285925526,
+     "share_abs_err_over_0.2": 0.034624413145539906,
+     "sx": -146.27988811188942,
+     "sy": -174.68999999999994,
+     "sxx": 5141.667152739608,
+     "syy": 5209.930700000001,
+     "sxy": 5169.92118023311
+    },
+    "pair5": {
+     "n": 1722,
+     "r": 0.9994843484736146,
+     "rmse": 0.051785460239610386,
+     "share_abs_err_over_0.2": 0.0040650406504065045,
+     "sx": 244.8953636363634,
+     "sy": 242.21000000000012,
+     "sxx": 4338.682047813699,
+     "syy": 4388.728300000001,
+     "sxy": 4361.396201025641
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.2759004857386159,
+    "Speed2": 0.25286668652998606,
+    "Speed3": 0.4743027463692182,
+    "Speed4": 0.09924295039330355,
+    "Speed5": 0.1281075204870518
+   }
+  },
+  "test1124_test7.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 16742,
+   "t_start": 0.0,
+   "t_end": 1674.1,
+   "duration_s": 1674.2,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000013642,
+   "nan_counts": {
+    "Speed1": 13378,
+    "Speed2": 12191,
+    "Speed3": 11628,
+    "Speed4": 12423,
+    "Speed5": 12581,
+    "IVS1": 14251,
+    "IVS2": 13342,
+    "IVS3": 12848,
+    "IVS4": 14601
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 16742
+    },
+    "Driver2": {
+     "ACC": 16742
+    },
+    "Driver3": {
+     "ACC": 16742
+    },
+    "Driver4": {
+     "Human": 16742
+    },
+    "Driver5": {
+     "Human": 16742
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     26.74
+    ],
+    "Speed2": [
+     0.0,
+     26.54
+    ],
+    "Speed3": [
+     0.0,
+     28.58
+    ],
+    "Speed4": [
+     0.0,
+     28.25
+    ],
+    "Speed5": [
+     0.0,
+     29.58
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -13.078,
+     49.775
+    ],
+    "IVS2": [
+     -14.494,
+     92.359
+    ],
+    "IVS3": [
+     -15.732,
+     49.818
+    ],
+    "IVS4": [
+     -26.679,
+     81.422
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 128,
+    "IVS2": 93,
+    "IVS3": 661,
+    "IVS4": 63
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2266,
+     "r": 0.9989094371766496,
+     "rmse": 0.0708707724196372,
+     "share_abs_err_over_0.2": 0.02294792586054722,
+     "sx": 190.0476993006971,
+     "sy": 212.49,
+     "sxx": 4230.49386799205,
+     "syy": 4409.3795,
+     "sxy": 4314.246002983682
+    },
+    "pair3": {
+     "n": 3004,
+     "r": 0.9929884352527701,
+     "rmse": 0.23453386683226682,
+     "share_abs_err_over_0.2": 0.03761651131824234,
+     "sx": 174.96181118881128,
+     "sy": 152.4999999999999,
+     "sxx": 11821.488483064868,
+     "syy": 11684.363200000002,
+     "sxy": 11670.30662722611
+    },
+    "pair4": {
+     "n": 2195,
+     "r": 0.9905690708768642,
+     "rmse": 0.18249901886749068,
+     "share_abs_err_over_0.2": 0.03325740318906606,
+     "sx": 122.83432867132336,
+     "sy": 109.66000000000003,
+     "sxx": 3828.5265651408213,
+     "syy": 3617.9036,
+     "sxy": 3686.661866223773
+    },
+    "pair5": {
+     "n": 1899,
+     "r": 0.40881236017815437,
+     "rmse": 4.4682461648204175,
+     "share_abs_err_over_0.2": 0.02738283307003686,
+     "sx": 758.7418111888076,
+     "sy": 189.24999999999994,
+     "sxx": 45353.73505585235,
+     "syy": 5185.3670999999995,
+     "sxy": 6312.571089860141
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.45391831628741697,
+    "Speed2": 0.2886952218942178,
+    "Speed3": 0.5325665842699109,
+    "Speed4": 0.20600824564032763,
+    "Speed5": 0.11299972722187247
+   }
+  },
+  "test1124_test8.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 14139,
+   "t_start": 0.0,
+   "t_end": 1413.8,
+   "duration_s": 1413.9,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000013642,
+   "nan_counts": {
+    "Speed1": 10555,
+    "Speed2": 9522,
+    "Speed3": 10094,
+    "Speed4": 11038,
+    "Speed5": 9524,
+    "IVS1": 10873,
+    "IVS2": 10372,
+    "IVS3": 11289,
+    "IVS4": 11645
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 14139
+    },
+    "Driver2": {
+     "ACC": 14139
+    },
+    "Driver3": {
+     "ACC": 14139
+    },
+    "Driver4": {
+     "Human": 14139
+    },
+    "Driver5": {
+     "Human": 14139
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     25.89
+    ],
+    "Speed2": [
+     0.0,
+     25.89
+    ],
+    "Speed3": [
+     0.0,
+     26.24
+    ],
+    "Speed4": [
+     0.0,
+     26.52
+    ],
+    "Speed5": [
+     0.0,
+     26.72
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -13.635,
+     58.989
+    ],
+    "IVS2": [
+     -9.052,
+     59.518
+    ],
+    "IVS3": [
+     -15.887,
+     54.846
+    ],
+    "IVS4": [
+     -23.729,
+     36.344
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 13,
+    "IVS2": 243,
+    "IVS3": 63,
+    "IVS4": 14
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2751,
+     "r": 0.9997031306211608,
+     "rmse": 0.03234111236656279,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 240.22393706293298,
+     "sy": 249.98999999999992,
+     "sxx": 4498.965959423214,
+     "syy": 4555.6821,
+     "sxy": 4525.88532885781
+    },
+    "pair3": {
+     "n": 3505,
+     "r": 0.9988875867416647,
+     "rmse": 0.06988534716138979,
+     "share_abs_err_over_0.2": 0.010841654778887305,
+     "sx": 342.4034265734274,
+     "sy": 330.1199999999999,
+     "sxx": 6707.343886951921,
+     "syy": 6936.387,
+     "sxy": 6813.306300512822
+    },
+    "pair4": {
+     "n": 2514,
+     "r": 0.9986294677097485,
+     "rmse": 0.08534757056082046,
+     "share_abs_err_over_0.2": 0.02784407319013524,
+     "sx": 49.05809090908903,
+     "sy": 73.76999999999994,
+     "sxx": 6366.77632442478,
+     "syy": 6477.9048999999995,
+     "sxy": 6413.1843630069925
+    },
+    "pair5": {
+     "n": 2371,
+     "r": 0.9959482682613868,
+     "rmse": 0.11852527534978502,
+     "share_abs_err_over_0.2": 0.007169970476592155,
+     "sx": -271.5067599067601,
+     "sy": -285.61999999999995,
+     "sxx": 4052.313689935406,
+     "syy": 4129.8382,
+     "sxy": 4074.4217553846147
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.2786813216795603,
+    "Speed2": 0.19299000436197636,
+    "Speed3": 0.425692779375135,
+    "Speed4": 0.12321855376985771,
+    "Speed5": 0.15006307665958274
+   }
+  },
+  "test1124_test9.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 19410,
+   "t_start": 0.0,
+   "t_end": 1940.9,
+   "duration_s": 1941.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000013642,
+   "nan_counts": {
+    "Speed1": 16463,
+    "Speed2": 14561,
+    "Speed3": 15072,
+    "Speed4": 16145,
+    "Speed5": 14367,
+    "IVS1": 17067,
+    "IVS2": 15203,
+    "IVS3": 16710,
+    "IVS4": 16926
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 19410
+    },
+    "Driver2": {
+     "ACC": 19410
+    },
+    "Driver3": {
+     "ACC": 19410
+    },
+    "Driver4": {
+     "Human": 19410
+    },
+    "Driver5": {
+     "Human": 19410
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     25.98
+    ],
+    "Speed2": [
+     0.0,
+     26.01
+    ],
+    "Speed3": [
+     0.0,
+     27.39
+    ],
+    "Speed4": [
+     0.0,
+     28.37
+    ],
+    "Speed5": [
+     0.0,
+     27.89
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -12.538,
+     47.131
+    ],
+    "IVS2": [
+     -10.607,
+     84.466
+    ],
+    "IVS3": [
+     -13.52,
+     57.122
+    ],
+    "IVS4": [
+     -15.435,
+     47.016
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 44,
+    "IVS2": 85,
+    "IVS3": 118,
+    "IVS4": 68
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2151,
+     "r": 0.993341477704521,
+     "rmse": 0.1672458584529563,
+     "share_abs_err_over_0.2": 0.02882380288238029,
+     "sx": 295.15786713286303,
+     "sy": 305.28,
+     "sxx": 4522.77845379359,
+     "syy": 4361.4678,
+     "sxy": 4412.040125850819
+    },
+    "pair3": {
+     "n": 3948,
+     "r": 0.9962107905661933,
+     "rmse": 0.15487012897898805,
+     "share_abs_err_over_0.2": 0.03850050658561297,
+     "sx": 116.38742657342702,
+     "sy": 114.01000000000023,
+     "sxx": 12485.051767502886,
+     "syy": 12508.282500000001,
+     "sxy": 12449.321223729605
+    },
+    "pair4": {
+     "n": 2463,
+     "r": 0.9831193990016125,
+     "rmse": 0.27083701418379513,
+     "share_abs_err_over_0.2": 0.045473000406008934,
+     "sx": 569.1406503496466,
+     "sy": 543.1400000000001,
+     "sxx": 5385.464670651843,
+     "syy": 4899.6598,
+     "sxy": 5052.228399743592
+    },
+    "pair5": {
+     "n": 2061,
+     "r": 0.9977830127934719,
+     "rmse": 0.11440415241938787,
+     "share_abs_err_over_0.2": 0.03056768558951965,
+     "sx": 64.91639160838933,
+     "sy": 37.949999999999946,
+     "sxx": 6011.970553577312,
+     "syy": 5974.4025,
+     "sxy": 5979.6990232400885
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5072173928837014,
+    "Speed2": 0.2199006299555862,
+    "Speed3": 0.3392204817889701,
+    "Speed4": 0.06225694880124455,
+    "Speed5": 0.10469157061267763
+   }
+  },
+  "test1124_test10.csv": {
+   "meta": {
+    "date": "2020-11-24",
+    "vehicle_order": [
+     "veh1",
+     "veh2",
+     "veh3",
+     "veh4",
+     "veh5"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Missing_cars"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_cars_with_speed": 5,
+   "rows": 7285,
+   "t_start": 0.0,
+   "t_end": 728.4,
+   "duration_s": 728.5,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 3282,
+    "Speed2": 2455,
+    "Speed3": 3106,
+    "Speed4": 3898,
+    "Speed5": 2392,
+    "IVS1": 3811,
+    "IVS2": 3246,
+    "IVS3": 4318,
+    "IVS4": 4585
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 7285
+    },
+    "Driver2": {
+     "ACC": 7285
+    },
+    "Driver3": {
+     "ACC": 7285
+    },
+    "Driver4": {
+     "Human": 7285
+    },
+    "Driver5": {
+     "Human": 7285
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     25.62
+    ],
+    "Speed2": [
+     0.0,
+     25.74
+    ],
+    "Speed3": [
+     0.0,
+     26.07
+    ],
+    "Speed4": [
+     0.0,
+     26.12
+    ],
+    "Speed5": [
+     0.0,
+     27.47
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -14.928,
+     46.003
+    ],
+    "IVS2": [
+     -14.197,
+     47.187
+    ],
+    "IVS3": [
+     -13.572,
+     47.048
+    ],
+    "IVS4": [
+     -23.239,
+     41.76
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 283,
+    "IVS2": 127,
+    "IVS3": 125,
+    "IVS4": 143
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0,
+    "IVS4": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2991,
+     "r": 0.7601965893447166,
+     "rmse": 1.1429788644390386,
+     "share_abs_err_over_0.2": 0.0026746907388833165,
+     "sx": 146.7673496503479,
+     "sy": 324.56,
+     "sxx": 9216.834915520723,
+     "syy": 4917.7076,
+     "sxy": 5113.549034009326
+    },
+    "pair3": {
+     "n": 3688,
+     "r": 0.9993065081268163,
+     "rmse": 0.059348132572880415,
+     "share_abs_err_over_0.2": 0.004067245119305857,
+     "sx": 198.40873659673747,
+     "sy": 223.4899999999999,
+     "sxx": 7361.549674832709,
+     "syy": 7634.603300000001,
+     "sxy": 7491.581549067601
+    },
+    "pair4": {
+     "n": 2515,
+     "r": 0.9984322611205213,
+     "rmse": 0.07249947036182257,
+     "share_abs_err_over_0.2": 0.020675944333996023,
+     "sx": -5.584083916087707,
+     "sy": -7.150000000000006,
+     "sxx": 4193.1487418053675,
+     "syy": 4143.2721,
+     "sxy": 4161.600783100232
+    },
+    "pair5": {
+     "n": 2315,
+     "r": 0.9992963004445469,
+     "rmse": 0.05964050408536651,
+     "share_abs_err_over_0.2": 0.005183585313174946,
+     "sx": -84.41276923077093,
+     "sy": -80.64000000000001,
+     "sxx": 5597.0372062309525,
+     "syy": 5678.7098000000005,
+     "sxy": 5633.756287505829
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.22417617626030306,
+    "Speed2": 0.19583762538413316,
+    "Speed3": 0.3603067119608041,
+    "Speed4": 0.1124214185635888,
+    "Speed5": 0.1359097774989055
+   }
+  }
+ }
+}

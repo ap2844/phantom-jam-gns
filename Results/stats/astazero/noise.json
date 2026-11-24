@@ -1,0 +1,986 @@
+{
+ "campaign": "astazero",
+ "method": "Speed-noise measurement and leader-only slowdown counts for a campaign (no event, dip, D or label).\n\nNoise, measured on steady-speed stretches of every car's recorded speed, at the file's own sampling\nrate (1 Hz files: the original 1 s samples only, not the 0.1 s interpolation):\n  steady stretch: at least 20 s where the speed stays within a 1 m/s range and above 5 m/s, no\n                  missing sample (stretches are cut into non-overlapping 20 s pieces);\n  sigma_diff:     1.4826 x MAD of the second differences / sqrt(6) (white noise; drift and slow\n                  oscillation cancel);\n  sigma_resid:    SD of the residual from a centred 5 s moving average (catches noise correlated\n                  over a few samples, but also includes real speed hunting).\n  The dataset's noise is the larger of the two medians over all stretches of all cars (fixed before\n  any floor was computed; a floor set too high only removes small dips).\nLeader-only: the platoon leader's slowdowns under event rule v2 (amendment 1, A1, via\nphantomjam.events_v2.classify) per file, with each one's leader depth (start level minus the leader's\nminimum over its A1 window).",
+ "summary": {
+  "steady_pieces": 1172,
+  "sigma_diff_median": 0.0013450437155877282,
+  "sigma_resid_median": 0.02488006132183243,
+  "sigma_diff_p90": 0.003148623727113138,
+  "sigma_resid_p90": 0.051797500509868186,
+  "noise_mps": 0.02488006132183243,
+  "raw_steps_s": [
+   0.1
+  ],
+  "by_step": {
+   "0.1": {
+    "files": 10,
+    "steady_pieces": 1172,
+    "sigma_diff_median": 0.0013450437155877282,
+    "sigma_resid_median": 0.02488006132183243,
+    "noise_mps": 0.02488006132183243
+   }
+  },
+  "leader_slowdowns_by_status": {
+   "non_recovering_held": 40,
+   "truncated": 9,
+   "recovering": 58,
+   "non_recovering_no_hold": 2
+  },
+  "leader_depths_v2": [
+   2.170383840599847,
+   2.23265252520045,
+   2.4044060608000137,
+   2.4334404046004607,
+   2.4337535396007333,
+   2.4830282840002305,
+   2.5662808127990537,
+   2.6232848441994356,
+   2.6940020153963964,
+   2.764458582800245,
+   2.869206063799961,
+   2.884551514001206,
+   2.8943616156000633,
+   2.96049899080003,
+   2.96749292940018,
+   3.033361620199141,
+   3.0647595978007907,
+   3.440808080599817,
+   3.709244447199776,
+   3.7543898971988874,
+   3.8302505071997643,
+   4.092272728401053,
+   4.121486870401535,
+   4.157949491999405,
+   4.172571717199752,
+   4.233272730799021,
+   4.289066667398229,
+   4.3007030288018875,
+   4.460492933801001,
+   4.853541417397958,
+   5.175072729800069,
+   5.21066464379995,
+   5.328525248999764,
+   5.3547272760000375,
+   5.426785862000198,
+   5.583874751799922,
+   5.626575756002715,
+   5.63006263160095,
+   5.643080807198594,
+   5.726874749799137,
+   6.508941414399279,
+   6.539292932002159,
+   6.599945455004354,
+   6.766492926394454,
+   6.782977775800557,
+   6.8806585870008,
+   6.899894946199851,
+   6.908923236202337,
+   6.96456969920491,
+   7.123723227401619,
+   7.891824247999107,
+   7.954288890599905,
+   8.047941418399503,
+   8.05283838039706,
+   8.135585859598017,
+   8.144193941600994,
+   8.161262631199978,
+   8.217868690999694,
+   8.226052527200263,
+   8.234494946800162,
+   8.262967675799683,
+   8.413218180799333,
+   8.43686666960191,
+   8.4650888907986,
+   8.477967670797298,
+   8.48245858659996,
+   8.486361615999485,
+   8.533668688400294,
+   8.57780606520021,
+   8.579232323403122,
+   8.593391915599113,
+   8.608698984398274,
+   8.740404039400895,
+   8.775434339200213,
+   8.848606058799803,
+   11.454953191799664,
+   13.234818181200156,
+   13.376626256200014,
+   13.879769694400782,
+   13.921812116400247,
+   13.939648481198958,
+   13.948997979200154,
+   13.954941418399544,
+   13.957575758399617,
+   13.969931308800147,
+   13.975612119200118,
+   13.984173732397368,
+   13.990987878200626,
+   14.000622225799184,
+   14.011507071600702,
+   14.026674747400069,
+   14.05944040240243,
+   14.060256563600156,
+   14.060814139600733,
+   14.061357572199759,
+   14.099779802200727,
+   14.164579796200522,
+   14.172725251799505
+  ]
+ },
+ "files": {
+  "ASta_040719_platoon3.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 63,
+     "sigma_diff_median": 0.0012227642629649032,
+     "sigma_resid_median": 0.014584781138216728
+    },
+    "2": {
+     "steady_pieces": 42,
+     "sigma_diff_median": 0.0031791901100748643,
+     "sigma_resid_median": 0.06116876490033975
+    },
+    "3": {
+     "steady_pieces": 35,
+     "sigma_diff_median": 0.0017118729944442987,
+     "sigma_resid_median": 0.042265688073458825
+    },
+    "4": {
+     "steady_pieces": 23,
+     "sigma_diff_median": 0.0011310569432451158,
+     "sigma_resid_median": 0.05060265663019147
+    },
+    "5": {
+     "steady_pieces": 14,
+     "sigma_diff_median": 0.0016507317549954155,
+     "sigma_resid_median": 0.05881108728030509
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 723.0,
+     "status": "non_recovering_held",
+     "leader_depth": 8.48245858659996
+    },
+    {
+     "t_fall": 857.3,
+     "status": "non_recovering_held",
+     "leader_depth": 8.740404039400895
+    },
+    {
+     "t_fall": 1023.4,
+     "status": "non_recovering_held",
+     "leader_depth": 8.234494946800162
+    },
+    {
+     "t_fall": 1140.6,
+     "status": "non_recovering_held",
+     "leader_depth": 8.477967670797298
+    },
+    {
+     "t_fall": 1314.7,
+     "status": "non_recovering_held",
+     "leader_depth": 8.161262631199978
+    },
+    {
+     "t_fall": 1430.6,
+     "status": "non_recovering_held",
+     "leader_depth": 8.608698984398274
+    },
+    {
+     "t_fall": 1551.1,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon4.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 47,
+     "sigma_diff_median": 0.001222761236628677,
+     "sigma_resid_median": 0.01515397596994757
+    },
+    "2": {
+     "steady_pieces": 44,
+     "sigma_diff_median": 0.0032403283232289156,
+     "sigma_resid_median": 0.027279437686430666
+    },
+    "3": {
+     "steady_pieces": 32,
+     "sigma_diff_median": 0.0016507378077054993,
+     "sigma_resid_median": 0.026936040910505797
+    },
+    "4": {
+     "steady_pieces": 29,
+     "sigma_diff_median": 0.0011004878366783046,
+     "sigma_resid_median": 0.022524354802361778
+    },
+    "5": {
+     "steady_pieces": 14,
+     "sigma_diff_median": 0.0014214679952255535,
+     "sigma_resid_median": 0.02617286156813862
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 367.2,
+     "status": "non_recovering_held",
+     "leader_depth": 8.57780606520021
+    },
+    {
+     "t_fall": 496.7,
+     "status": "non_recovering_held",
+     "leader_depth": 8.593391915599113
+    },
+    {
+     "t_fall": 668.5,
+     "status": "non_recovering_held",
+     "leader_depth": 8.217868690999694
+    },
+    {
+     "t_fall": 784.6,
+     "status": "non_recovering_held",
+     "leader_depth": 8.486361615999485
+    },
+    {
+     "t_fall": 953.6,
+     "status": "non_recovering_held",
+     "leader_depth": 8.413218180799333
+    },
+    {
+     "t_fall": 1076.0,
+     "status": "non_recovering_held",
+     "leader_depth": 8.579232323403122
+    },
+    {
+     "t_fall": 1195.8,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon5.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 42,
+     "sigma_diff_median": 0.0012686164096642099,
+     "sigma_resid_median": 0.01574147552539765
+    },
+    "2": {
+     "steady_pieces": 35,
+     "sigma_diff_median": 0.0011004878366772293,
+     "sigma_resid_median": 0.018384496539355755
+    },
+    "3": {
+     "steady_pieces": 25,
+     "sigma_diff_median": 0.001620162648442044,
+     "sigma_resid_median": 0.03276598902253954
+    },
+    "4": {
+     "steady_pieces": 13,
+     "sigma_diff_median": 0.0014978892484895211,
+     "sigma_resid_median": 0.035942070389489926
+    },
+    "5": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.002812354778497996,
+     "sigma_resid_median": 0.04111422394871193
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 343.5,
+     "status": "non_recovering_held",
+     "leader_depth": 13.969931308800147
+    },
+    {
+     "t_fall": 470.1,
+     "status": "non_recovering_held",
+     "leader_depth": 14.011507071600702
+    },
+    {
+     "t_fall": 645.7,
+     "status": "non_recovering_held",
+     "leader_depth": 13.957575758399617
+    },
+    {
+     "t_fall": 770.8,
+     "status": "non_recovering_held",
+     "leader_depth": 13.990987878200626
+    },
+    {
+     "t_fall": 943.0,
+     "status": "non_recovering_held",
+     "leader_depth": 14.000622225799184
+    },
+    {
+     "t_fall": 1078.6,
+     "status": "non_recovering_held",
+     "leader_depth": 13.921812116400247
+    },
+    {
+     "t_fall": 1215.8,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon6.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 27,
+     "sigma_diff_median": 0.0012227582102849245,
+     "sigma_resid_median": 0.0189302455410758
+    },
+    "2": {
+     "steady_pieces": 21,
+     "sigma_diff_median": 0.0010699247827930846,
+     "sigma_resid_median": 0.021608669485521634
+    },
+    "3": {
+     "steady_pieces": 12,
+     "sigma_diff_median": 0.0016201626484415063,
+     "sigma_resid_median": 0.032295687738787465
+    },
+    "4": {
+     "steady_pieces": 5,
+     "sigma_diff_median": 0.001497880169457726,
+     "sigma_resid_median": 0.032626936665863825
+    },
+    "5": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.004615941145420548,
+     "sigma_resid_median": 0.044767880097624134
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 321.3,
+     "status": "recovering",
+     "leader_depth": 2.4830282840002305
+    },
+    {
+     "t_fall": 352.5,
+     "status": "non_recovering_held",
+     "leader_depth": 13.948997979200154
+    },
+    {
+     "t_fall": 476.0,
+     "status": "non_recovering_held",
+     "leader_depth": 13.975612119200118
+    },
+    {
+     "t_fall": 622.7,
+     "status": "recovering",
+     "leader_depth": 2.4334404046004607
+    },
+    {
+     "t_fall": 652.1,
+     "status": "non_recovering_held",
+     "leader_depth": 13.879769694400782
+    },
+    {
+     "t_fall": 766.6,
+     "status": "non_recovering_no_hold"
+    },
+    {
+     "t_fall": 836.6,
+     "status": "recovering",
+     "leader_depth": 2.6940020153963964
+    },
+    {
+     "t_fall": 886.6,
+     "status": "recovering",
+     "leader_depth": 5.643080807198594
+    },
+    {
+     "t_fall": 928.0,
+     "status": "non_recovering_held",
+     "leader_depth": 13.939648481198958
+    },
+    {
+     "t_fall": 1044.3,
+     "status": "non_recovering_no_hold"
+    },
+    {
+     "t_fall": 1141.3,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon7.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 24,
+     "sigma_diff_median": 0.0011616321025155597,
+     "sigma_resid_median": 0.016064394118589446
+    },
+    "2": {
+     "steady_pieces": 22,
+     "sigma_diff_median": 0.003484876636306912,
+     "sigma_resid_median": 0.026955038005982417
+    },
+    "3": {
+     "steady_pieces": 20,
+     "sigma_diff_median": 0.0016201641616144578,
+     "sigma_resid_median": 0.03331468139481941
+    },
+    "4": {
+     "steady_pieces": 17,
+     "sigma_diff_median": 0.0011487217165507754,
+     "sigma_resid_median": 0.03537378987625767
+    },
+    "5": {
+     "steady_pieces": 8,
+     "sigma_diff_median": 0.0014673171155692806,
+     "sigma_resid_median": 0.02464750737540869
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 300.1,
+     "status": "recovering",
+     "leader_depth": 11.454953191799664
+    },
+    {
+     "t_fall": 346.5,
+     "status": "non_recovering_held",
+     "leader_depth": 13.234818181200156
+    },
+    {
+     "t_fall": 452.0,
+     "status": "non_recovering_held",
+     "leader_depth": 8.047941418399503
+    },
+    {
+     "t_fall": 612.9,
+     "status": "recovering",
+     "leader_depth": 8.775434339200213
+    },
+    {
+     "t_fall": 667.8,
+     "status": "non_recovering_held",
+     "leader_depth": 14.060814139600733
+    },
+    {
+     "t_fall": 754.0,
+     "status": "recovering",
+     "leader_depth": 8.262967675799683
+    },
+    {
+     "t_fall": 797.0,
+     "status": "non_recovering_held",
+     "leader_depth": 8.135585859598017
+    },
+    {
+     "t_fall": 890.7,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon8.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 32,
+     "sigma_diff_median": 0.0011310614827693458,
+     "sigma_resid_median": 0.0156243892047803
+    },
+    "2": {
+     "steady_pieces": 28,
+     "sigma_diff_median": 0.003332038669296487,
+     "sigma_resid_median": 0.0288519264409776
+    },
+    "3": {
+     "steady_pieces": 28,
+     "sigma_diff_median": 0.0016660178214767706,
+     "sigma_resid_median": 0.03559843633822704
+    },
+    "4": {
+     "steady_pieces": 19,
+     "sigma_diff_median": 0.001069918730103429,
+     "sigma_resid_median": 0.028436054301795795
+    },
+    "5": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.0013756082826751979,
+     "sigma_resid_median": 0.030231337259015147
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 348.2,
+     "status": "non_recovering_held",
+     "leader_depth": 14.099779802200727
+    },
+    {
+     "t_fall": 471.9,
+     "status": "non_recovering_held",
+     "leader_depth": 13.954941418399544
+    },
+    {
+     "t_fall": 645.2,
+     "status": "non_recovering_held",
+     "leader_depth": 14.060256563600156
+    },
+    {
+     "t_fall": 781.3,
+     "status": "non_recovering_held",
+     "leader_depth": 14.05944040240243
+    },
+    {
+     "t_fall": 904.4,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_040719_platoon9.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 35,
+     "sigma_diff_median": 0.0012227672893065052,
+     "sigma_resid_median": 0.016845342485630247
+    },
+    "2": {
+     "steady_pieces": 31,
+     "sigma_diff_median": 0.0032097592166540406,
+     "sigma_resid_median": 0.025091286912083427
+    },
+    "3": {
+     "steady_pieces": 26,
+     "sigma_diff_median": 0.001666019334648109,
+     "sigma_resid_median": 0.03274957956934186
+    },
+    "4": {
+     "steady_pieces": 18,
+     "sigma_diff_median": 0.0011004878366777668,
+     "sigma_resid_median": 0.030579401325012467
+    },
+    "5": {
+     "steady_pieces": 10,
+     "sigma_diff_median": 0.001375611309017069,
+     "sigma_resid_median": 0.028747171282456258
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 375.9,
+     "status": "non_recovering_held",
+     "leader_depth": 8.848606058799803
+    },
+    {
+     "t_fall": 505.7,
+     "status": "non_recovering_held",
+     "leader_depth": 8.533668688400294
+    },
+    {
+     "t_fall": 679.5,
+     "status": "non_recovering_held",
+     "leader_depth": 8.226052527200263
+    },
+    {
+     "t_fall": 793.8,
+     "status": "non_recovering_held",
+     "leader_depth": 8.4650888907986
+    }
+   ]
+  },
+  "ASta_040719_platoon10.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 39,
+     "sigma_diff_median": 0.001192201209100649,
+     "sigma_resid_median": 0.016200043836442923
+    },
+    "2": {
+     "steady_pieces": 19,
+     "sigma_diff_median": 0.001192195156390028,
+     "sigma_resid_median": 0.053961450641063655
+    },
+    "3": {
+     "steady_pieces": 14,
+     "sigma_diff_median": 0.0017271590609686607,
+     "sigma_resid_median": 0.06905292672238958
+    },
+    "4": {
+     "steady_pieces": 12,
+     "sigma_diff_median": 0.0014061819287466176,
+     "sigma_resid_median": 0.06652727931093279
+    },
+    "5": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.003209757703476788,
+     "sigma_resid_median": 0.05374218552535055
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 336.0,
+     "status": "non_recovering_held",
+     "leader_depth": 14.061357572199759
+    },
+    {
+     "t_fall": 467.9,
+     "status": "non_recovering_held",
+     "leader_depth": 14.026674747400069
+    },
+    {
+     "t_fall": 639.4,
+     "status": "non_recovering_held",
+     "leader_depth": 14.164579796200522
+    },
+    {
+     "t_fall": 769.8,
+     "status": "non_recovering_held",
+     "leader_depth": 13.376626256200014
+    },
+    {
+     "t_fall": 946.8,
+     "status": "non_recovering_held",
+     "leader_depth": 14.172725251799505
+    },
+    {
+     "t_fall": 1071.9,
+     "status": "non_recovering_held",
+     "leader_depth": 13.984173732397368
+    },
+    {
+     "t_fall": 1204.5,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_050719_platoon1.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 38,
+     "sigma_diff_median": 0.0011922012090898972,
+     "sigma_resid_median": 0.01589078463689779
+    },
+    "2": {
+     "steady_pieces": 19,
+     "sigma_diff_median": 0.0015895935418687814,
+     "sigma_resid_median": 0.026713401725085253
+    },
+    "3": {
+     "steady_pieces": 8,
+     "sigma_diff_median": 0.001788297274118411,
+     "sigma_resid_median": 0.03028109100065964
+    },
+    "4": {
+     "steady_pieces": 3,
+     "sigma_diff_median": 0.0035460193889722915,
+     "sigma_resid_median": 0.02969380684611289
+    },
+    "5": {
+     "steady_pieces": 3,
+     "sigma_diff_median": 0.0012227642629735046,
+     "sigma_resid_median": 0.02076962093252302
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 402.0,
+     "status": "recovering",
+     "leader_depth": 2.869206063799961
+    },
+    {
+     "t_fall": 431.7,
+     "status": "recovering",
+     "leader_depth": 2.170383840599847
+    },
+    {
+     "t_fall": 470.3,
+     "status": "recovering",
+     "leader_depth": 2.6232848441994356
+    },
+    {
+     "t_fall": 498.8,
+     "status": "recovering",
+     "leader_depth": 2.4044060608000137
+    },
+    {
+     "t_fall": 527.3,
+     "status": "recovering",
+     "leader_depth": 2.23265252520045
+    },
+    {
+     "t_fall": 566.1,
+     "status": "recovering",
+     "leader_depth": 3.033361620199141
+    },
+    {
+     "t_fall": 596.8,
+     "status": "recovering",
+     "leader_depth": 2.4337535396007333
+    },
+    {
+     "t_fall": 630.8,
+     "status": "recovering",
+     "leader_depth": 2.96749292940018
+    },
+    {
+     "t_fall": 670.8,
+     "status": "recovering",
+     "leader_depth": 3.440808080599817
+    },
+    {
+     "t_fall": 701.1,
+     "status": "recovering",
+     "leader_depth": 2.8943616156000633
+    },
+    {
+     "t_fall": 739.0,
+     "status": "recovering",
+     "leader_depth": 4.172571717199752
+    },
+    {
+     "t_fall": 778.1,
+     "status": "recovering",
+     "leader_depth": 3.7543898971988874
+    },
+    {
+     "t_fall": 814.7,
+     "status": "recovering",
+     "leader_depth": 3.709244447199776
+    },
+    {
+     "t_fall": 856.1,
+     "status": "recovering",
+     "leader_depth": 4.853541417397958
+    },
+    {
+     "t_fall": 903.1,
+     "status": "recovering",
+     "leader_depth": 4.3007030288018875
+    },
+    {
+     "t_fall": 949.5,
+     "status": "recovering",
+     "leader_depth": 4.460492933801001
+    },
+    {
+     "t_fall": 993.9,
+     "status": "recovering",
+     "leader_depth": 4.121486870401535
+    },
+    {
+     "t_fall": 1073.2,
+     "status": "recovering",
+     "leader_depth": 5.63006263160095
+    },
+    {
+     "t_fall": 1193.8,
+     "status": "recovering",
+     "leader_depth": 5.175072729800069
+    },
+    {
+     "t_fall": 1255.9,
+     "status": "recovering",
+     "leader_depth": 5.21066464379995
+    },
+    {
+     "t_fall": 1326.9,
+     "status": "recovering",
+     "leader_depth": 5.726874749799137
+    },
+    {
+     "t_fall": 1384.9,
+     "status": "recovering",
+     "leader_depth": 5.426785862000198
+    },
+    {
+     "t_fall": 1457.2,
+     "status": "recovering",
+     "leader_depth": 6.899894946199851
+    },
+    {
+     "t_fall": 1510.7,
+     "status": "recovering",
+     "leader_depth": 6.96456969920491
+    },
+    {
+     "t_fall": 1570.1,
+     "status": "recovering",
+     "leader_depth": 6.908923236202337
+    },
+    {
+     "t_fall": 1643.6,
+     "status": "recovering",
+     "leader_depth": 6.539292932002159
+    },
+    {
+     "t_fall": 1700.1,
+     "status": "recovering",
+     "leader_depth": 6.766492926394454
+    },
+    {
+     "t_fall": 1765.4,
+     "status": "recovering",
+     "leader_depth": 7.891824247999107
+    },
+    {
+     "t_fall": 1838.8,
+     "status": "recovering",
+     "leader_depth": 8.43686666960191
+    },
+    {
+     "t_fall": 1925.1,
+     "status": "truncated"
+    }
+   ]
+  },
+  "ASta_050719_platoon2.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 65,
+     "sigma_diff_median": 0.0012227612365964219,
+     "sigma_resid_median": 0.016622163643992077
+    },
+    "2": {
+     "steady_pieces": 43,
+     "sigma_diff_median": 0.0015895935418268497,
+     "sigma_resid_median": 0.025464952408805246
+    },
+    "3": {
+     "steady_pieces": 21,
+     "sigma_diff_median": 0.0018341524471520627,
+     "sigma_resid_median": 0.03224901969948029
+    },
+    "4": {
+     "steady_pieces": 16,
+     "sigma_diff_median": 0.0035612994026586243,
+     "sigma_resid_median": 0.03984798171654046
+    },
+    "5": {
+     "steady_pieces": 11,
+     "sigma_diff_median": 0.0010699247827855583,
+     "sigma_resid_median": 0.033519774344364185
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 689.7,
+     "status": "recovering",
+     "leader_depth": 2.764458582800245
+    },
+    {
+     "t_fall": 738.0,
+     "status": "recovering",
+     "leader_depth": 2.96049899080003
+    },
+    {
+     "t_fall": 806.5,
+     "status": "recovering",
+     "leader_depth": 2.884551514001206
+    },
+    {
+     "t_fall": 869.3,
+     "status": "recovering",
+     "leader_depth": 3.0647595978007907
+    },
+    {
+     "t_fall": 936.8,
+     "status": "recovering",
+     "leader_depth": 2.5662808127990537
+    },
+    {
+     "t_fall": 998.3,
+     "status": "recovering",
+     "leader_depth": 4.092272728401053
+    },
+    {
+     "t_fall": 1048.4,
+     "status": "recovering",
+     "leader_depth": 4.157949491999405
+    },
+    {
+     "t_fall": 1113.4,
+     "status": "recovering",
+     "leader_depth": 3.8302505071997643
+    },
+    {
+     "t_fall": 1171.0,
+     "status": "recovering",
+     "leader_depth": 4.289066667398229
+    },
+    {
+     "t_fall": 1229.5,
+     "status": "recovering",
+     "leader_depth": 4.233272730799021
+    },
+    {
+     "t_fall": 1316.4,
+     "status": "recovering",
+     "leader_depth": 5.328525248999764
+    },
+    {
+     "t_fall": 1365.4,
+     "status": "recovering",
+     "leader_depth": 5.3547272760000375
+    },
+    {
+     "t_fall": 1447.6,
+     "status": "recovering",
+     "leader_depth": 5.583874751799922
+    },
+    {
+     "t_fall": 1541.5,
+     "status": "recovering",
+     "leader_depth": 5.626575756002715
+    },
+    {
+     "t_fall": 1633.3,
+     "status": "recovering",
+     "leader_depth": 6.599945455004354
+    },
+    {
+     "t_fall": 1683.2,
+     "status": "recovering",
+     "leader_depth": 6.782977775800557
+    },
+    {
+     "t_fall": 1768.4,
+     "status": "recovering",
+     "leader_depth": 6.8806585870008
+    },
+    {
+     "t_fall": 1823.8,
+     "status": "recovering",
+     "leader_depth": 7.123723227401619
+    },
+    {
+     "t_fall": 1898.7,
+     "status": "recovering",
+     "leader_depth": 6.508941414399279
+    },
+    {
+     "t_fall": 1968.9,
+     "status": "recovering",
+     "leader_depth": 8.144193941600994
+    },
+    {
+     "t_fall": 2025.2,
+     "status": "recovering",
+     "leader_depth": 8.05283838039706
+    },
+    {
+     "t_fall": 2124.5,
+     "status": "recovering",
+     "leader_depth": 7.954288890599905
+    },
+    {
+     "t_fall": 2221.4,
+     "status": "truncated"
+    }
+   ]
+  }
+ }
+}
