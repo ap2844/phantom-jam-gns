@@ -527,7 +527,9 @@ def build(d) -> Presentation:
                       f"test set now has {st4['grow_pairs']} growing and {st4['die_pairs']} dying "
                       f"pairs from {st4['die_events']} events, below the small-type rule, so AUROC "
                       "is not reported for it; the rank score is unaffected. The new datasets add "
-                      "few labelled pairs after their own rules.", nxt())
+                      "few labelled pairs after their own rules. Pass 1 main score: Spearman rank "
+                      "correlation of predicted and measured D on the test pairs; no AUROC on the "
+                      "test set, because the small-type rule is not met.", nxt())
         md.card(s, MARGIN, BODY_TOP - Inches(0.2), Inches(4.6), Inches(3.95), fill=TINT,
                 name="Changes 3")
         md.text_box(s, MARGIN + Inches(0.25), BODY_TOP - Inches(0.05), Inches(4.2), Inches(3.7),
@@ -538,13 +540,33 @@ def build(d) -> Presentation:
                      "A12  Rules frozen"], size=24, space_after=8)
         table(s, MARGIN + Inches(4.9), BODY_TOP - Inches(0.2), [Inches(2.3), Inches(2.1), Inches(2.8)],
               Inches(0.62), ["At 1.05", "v3", "v4 amended (3)"], rows4, highlight=(3,))
-        md.text_box(s, MARGIN, BODY_TOP + Inches(3.95), CONTENT_W, Inches(1.3),
+        md.text_box(s, MARGIN, BODY_TOP + Inches(3.6), CONTENT_W, Inches(1.9),
                     [f"Amended (3): {nch} labels change; {w1f} W1 flags; test: "
                      f"{st4['die_pairs']} die ({st4['die_events']} events), below the rule.",
-                     "Pairs with D, amended (3): " + ", ".join(ext) + "; CATS platoon excluded."],
+                     "Pairs with D, amended (3): " + ", ".join(ext) + "; CATS platoon excluded.",
+                     "Pass 1 main score: Spearman of D̂ vs D on test pairs. No AUROC on the test "
+                     "set (small-type rule not met)."],
                     size=24, color=MUTED, space_after=6)
 
-    # 15 Claims
+    # 15 Is the data enough?
+    s = new_slide(prs, "Is the data enough?", "A size check before any model exists. Training uses "
+                  "539,147 samples, about 15 hours of driving, for a model of about 5,000 weights. "
+                  "ACC-max is the thin type with 1.37 hours, and speed bins with fewer than 600 "
+                  "samples are left out of the curves. The audit (Pass 2) needs growing dips and "
+                  "has 171 growing pairs under amendment 3. Pass 1 has few test events, so only a "
+                  "clear win over the baselines will show. Few ACC dips die out in any open "
+                  "dataset, as in published ACC tests; see Results/events_v4/sensitivity.md.",
+                  nxt())
+    md.card(s, MARGIN, BODY_TOP - Inches(0.2), CONTENT_W, Inches(4.7), fill=TINT, name="Data card")
+    md.text_box(s, MARGIN + Inches(0.3), BODY_TOP, CONTENT_W - Inches(0.6), Inches(4.3),
+                ["Training: 539,147 samples (about 15 h) for a model of about 5,000 weights.",
+                 "Thin spots: ACC-max has 1.37 h; speed bins under 600 samples are left out.",
+                 "Pass 2 (audit) needs growing dips: 171 growing pairs, enough.",
+                 "Pass 1 has about 24 test events: only a clear win over the baselines will show.",
+                 "Few ACC dips die out in any open dataset, as in published ACC tests."],
+                size=24, space_after=14, name="Data lines")
+
+    # 16 Claims
     s = new_slide(prs, "What we can and cannot say yet", "Registered analysis: ACC-min slowdowns "
                   "that recover within a minute almost always grow in AstaZero. Amended analysis: "
                   "held ACC-min slowdowns grow too, and still do under amendments 2 and 3. We "
@@ -562,7 +584,7 @@ def build(d) -> Presentation:
                      "Other data: few labelled pairs."], GREY)],
         BODY_TOP, Inches(4.9), head_size=30)
 
-    # 16 Next
+    # 17 Next
     gt2 = sum(r["1.05"]["grows"] for r in v2.get("astazero", {}).get("by_type_setting", [])
               if r["controller_types"] == "ACC-min" and r["split"] == "test")
     gt3 = by_type(d["v3"].get("astazero", {}), "test", "ACC-min")[0]
@@ -575,8 +597,9 @@ def build(d) -> Presentation:
                   "secondary analysis. Person 3 runs the noise audit on the growing ACC-min test "
                   "pairs of all four analyses.", nxt())
     steps = [("Team", "Done: amendment 3 fixes the dip rule; rules frozen"),
-             ("Person 2", "Model spec, then the model and the five baselines"),
-             ("Person 2", "Pass 1: rank match, pooled AstaZero test, v4 D (amended (3))"),
+             ("Person 2", "Model spec; drift MLP and AR(1) noise head; replay D̂"),
+             ("Person 2", "Margin readout and unit test; five baselines; Pass 1 (pooled AstaZero "
+                          "test, v4 D, amended (3))"),
              ("Person 3", f"Noise audit: {gt} / {gt2} / {gt3} / {gt4} growing ACC-min "
                           "test pairs, v1 to v4")]
     for k, (who, what) in enumerate(steps):

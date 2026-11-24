@@ -54,3 +54,5 @@ At 1.05, all pairs: human 8 / 9 / 9 (v3 6 / 14 / 6), ACC-max 10 / 3 / 7 (8 / 5 /
 6. **Figures** (`<campaign>/figures/`): the five W1 example events of v3 (the W1 pair drawn thicker), the three human events of the v3 figures, and two analysed events with at least one D per new dataset (seed 0). CATS ACC has none.
 7. **Sensitivity with no time-block split** for the new datasets (X3, X4) is reporting only.
 8. **D̂ protocol** under A9 reading 9 is written into `Configs/baselines.toml` (`dip_amended_3`, `dhat_amended_3`, `still_falling_amended_3`) before any D̂ exists.
+
+Sensitivity checks on frozen v4 (report only): `Results/events_v4/sensitivity.md`.
