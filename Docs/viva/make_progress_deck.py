@@ -4,7 +4,8 @@ Run from the repository root:  python Docs/viva/make_progress_deck.py
 Every number is read from Results/ or Configs/. The example-event figure is redrawn when the event
 tables are present in Data/processed/astazero/, otherwise the committed PNG is reused. Slides on the
 amended analysis (Docs/prereg_amendment_1.md) say so in their title; every number from amendment 2
-(Docs/prereg_amendment_2.md, events v3) is marked "amended (2)".
+(Docs/prereg_amendment_2.md, events v3) is marked "amended (2)"; every number from amendment 3
+(Docs/prereg_amendment_3.md, events v4) is marked "amended (3)".
 All text is at least 24 pt; every slide has speaker notes.
 """
 from __future__ import annotations
@@ -48,8 +49,11 @@ def load():
           if (ROOT / f"Results/events_v2/{c}/summary.json").exists()}
     v3 = {c: j(f"Results/events_v3/{c}/summary.json") for c in camps
           if (ROOT / f"Results/events_v3/{c}/summary.json").exists()}
+    v4 = {c: j(f"Results/events_v4/{c}/summary.json")
+          for c in ("astazero", "uga_ev", "cats_acc", "carma1")
+          if (ROOT / f"Results/events_v4/{c}/summary.json").exists()}
     return {"audits": audits, "ev": ev, "kept": kept, "total": total, "stats": stats, "ecfg": ecfg,
-            "v2": v2, "v3": v3}
+            "v2": v2, "v3": v3, "v4": v4}
 
 
 def by_type(summ, split=None, ctype=None):
@@ -495,39 +499,86 @@ def build(d) -> Presentation:
                  f"{w1['die_pairs']} die: below the rule."],
                 size=24, color=MUTED, space_after=6)
 
-    # 14 Claims
+    # 14 Amendment 3 and v4 counts (amended (3))
+    a4 = d["v4"].get("astazero", {})
+    if a4:
+        rows4 = [(nm, fmt(by_type(a3, None, ct)), fmt(by_type(a4, None, ct)))
+                 for nm, ct in (("Human", "human"), ("ACC-max", "ACC-max"), ("ACC-min", "ACC-min"))]
+        rows4.append(("Test, pooled", fmt(by_type(a3, "test")), fmt(by_type(a4, "test"))))
+        rows4.append(("Pass 2 pairs", p2(a3), p2(a4)))
+        st4 = a4["small_type_rule"]["test_pooled"]
+        nch = len(a4["label_change_pairs"])
+        w1f = sum(r["w1_flagged"] for r in a4["by_type"].values())
+        ext = []
+        for c, nm in (("uga_ev", "UGA"), ("carma1", "CARMA"), ("cats_acc", "CATS ACC")):
+            x = d["v4"].get(c)
+            if x:
+                ext.append(f"{nm} {x.get('with_D', 0) or 0}")
+        s = new_slide(prs, "Amendment 3 and events v4",
+                      "Amendment 3, committed on 24 November before any prediction, after we saw the "
+                      "amended (2) labels. A9: a check on simulated platoons with known answers "
+                      "showed that the most reliable dip is simply each follower's lowest speed up "
+                      "to the cap, so a wobble can no longer end the search. A10 adds three new "
+                      "open datasets, UGA electric cars, the CATS ACC tests and the CARMA platoon "
+                      "tests, each with its own noise floor; CACC is kept as its own type. A11: they "
+                      "are a secondary analysis; Pass 1 is still judged on the pooled AstaZero test "
+                      "set. A12 freezes the rules. Every v4 number here is amended analysis 3. "
+                      f"{nch} AstaZero pairs change label, all from early-rise stops. The pooled "
+                      f"test set now has {st4['grow_pairs']} growing and {st4['die_pairs']} dying "
+                      f"pairs from {st4['die_events']} events, below the small-type rule, so AUROC "
+                      "is not reported for it; the rank score is unaffected. The new datasets add "
+                      "few labelled pairs after their own rules.", nxt())
+        md.card(s, MARGIN, BODY_TOP - Inches(0.2), Inches(4.6), Inches(3.95), fill=TINT,
+                name="Changes 3")
+        md.text_box(s, MARGIN + Inches(0.25), BODY_TOP - Inches(0.05), Inches(4.2), Inches(3.7),
+                    [[("Amendment 3 (79e9d06)", {"bold": True, "size": 26, "color": ACCENT})],
+                     "A9  Dip: lowest speed to cap",
+                     "A10  Three new datasets",
+                     "A11  Pass 1: AstaZero only",
+                     "A12  Rules frozen"], size=24, space_after=8)
+        table(s, MARGIN + Inches(4.9), BODY_TOP - Inches(0.2), [Inches(2.3), Inches(2.1), Inches(2.8)],
+              Inches(0.62), ["At 1.05", "v3", "v4 amended (3)"], rows4, highlight=(3,))
+        md.text_box(s, MARGIN, BODY_TOP + Inches(3.95), CONTENT_W, Inches(1.3),
+                    [f"Amended (3): {nch} labels change; {w1f} W1 flags; test: "
+                     f"{st4['die_pairs']} die ({st4['die_events']} events), below the rule.",
+                     "Pairs with D, amended (3): " + ", ".join(ext) + "; CATS platoon excluded."],
+                    size=24, color=MUTED, space_after=6)
+
+    # 15 Claims
     s = new_slide(prs, "What we can and cannot say yet", "Registered analysis: ACC-min slowdowns "
                   "that recover within a minute almost always grow in AstaZero. Amended analysis: "
-                  "held ACC-min slowdowns grow too, and still do under amendment 2. We cannot yet "
-                  "say that human platoons damp slowdowns: amendment 2 no longer cuts their dips "
-                  "off at a fixed time, but about half of the human pairs end their search at an "
-                  "early rise, so their dying labels are uncertain. No model has been scored yet, "
-                  "and the other campaigns add almost nothing after cleaning.", nxt())
+                  "held ACC-min slowdowns grow too, and still do under amendments 2 and 3. We "
+                  "cannot yet say that human platoons damp slowdowns: amendment 3 measures every "
+                  "dip in full, and about a third of the human pairs die, but the human test set "
+                  "has only three dying events. No model has been scored yet, and the other "
+                  "campaigns and new datasets add few labelled pairs after their rules.", nxt())
     two_cards(s, [
         ("We can say", [f"Registered: ACC-min slowdowns almost always grow ({g105} of "
                         f"{g105 + d105} labelled pairs).",
-                        "Amended: held ACC-min slowdowns grow too, also under amendment 2."], YES),
-        ("Not yet", ["Whether human platoons damp slowdowns: half the human pairs stop at an "
-                     "early rise (amended (2), W1).",
+                        "Amended: held ACC-min slowdowns grow too, also under amendments 2 and 3."], YES),
+        ("Not yet", ["Whether human platoons damp slowdowns: too few dying test events "
+                     "(amended (3)).",
                      "A model score: nothing trained.",
-                     "Other campaigns: one labelled pair."], GREY)],
+                     "Other data: few labelled pairs."], GREY)],
         BODY_TOP, Inches(4.9), head_size=30)
 
-    # 14 Next
+    # 16 Next
     gt2 = sum(r["1.05"]["grows"] for r in v2.get("astazero", {}).get("by_type_setting", [])
               if r["controller_types"] == "ACC-min" and r["split"] == "test")
     gt3 = by_type(d["v3"].get("astazero", {}), "test", "ACC-min")[0]
-    s = new_slide(prs, "Next steps", "Amendment 2 settled the open points: the human window and "
-                  "the two scoring questions. No further amendment is planned. Person 2 writes the "
-                  "model specification, builds the model and the five baselines, and scores Pass 1 "
-                  "with the rank score on the pooled test set, using the amendment 2 depth ratios, "
-                  "with the earlier analyses alongside. Person 3 runs the noise audit on the growing "
-                  "ACC-min test pairs of all three analyses.", nxt())
-    steps = [("Team", "Done: amendment 2 settles the open points; no further amendment"),
+    gt4 = by_type(d["v4"].get("astazero", {}), "test", "ACC-min")[0]
+    s = new_slide(prs, "Next steps", "Amendment 3 fixed the dip rule and froze every labelling "
+                  "rule; anything later is a reported deviation. Person 2 writes the model "
+                  "specification, builds the model and the five baselines, and scores Pass 1 with "
+                  "the rank score on the pooled AstaZero test set, using the amendment 3 depth "
+                  "ratios, with the earlier analyses alongside, and reports the new datasets as a "
+                  "secondary analysis. Person 3 runs the noise audit on the growing ACC-min test "
+                  "pairs of all four analyses.", nxt())
+    steps = [("Team", "Done: amendment 3 fixes the dip rule; rules frozen"),
              ("Person 2", "Model spec, then the model and the five baselines"),
-             ("Person 2", "Pass 1: rank match on the pooled test set, v3 D (amended (2))"),
-             ("Person 3", f"Noise audit: {gt} registered, {gt2} amended, {gt3} amended (2) "
-                          "growing ACC-min test pairs")]
+             ("Person 2", "Pass 1: rank match, pooled AstaZero test, v4 D (amended (3))"),
+             ("Person 3", f"Noise audit: {gt} / {gt2} / {gt3} / {gt4} growing ACC-min "
+                          "test pairs, v1 to v4")]
     for k, (who, what) in enumerate(steps):
         y = BODY_TOP + k * Inches(1.2)
         md.card(s, MARGIN, y, Inches(2.6), Inches(0.95), fill=TINT, name=f"Who {k + 1}")

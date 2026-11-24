@@ -1,6 +1,6 @@
 # HANDOFF to Person 2
 
-Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all seven openACC campaigns, pair tables, splits, statistics, `score()`, the pre-registration, event extraction, **amendment 1 and the amended event extraction (v2)**, **amendment 2 and events v3**, `score_v2()` and `pass1_v2()`. Nothing has been trained. You build the model and the five baselines and run Pass 1. **Pass 1 is scored under A3 (Spearman of D̂ against D) and judged on the pooled AstaZero test set only (amendment 2, A7), on the v3 D** (amended analysis (2)). v2 (amended) and the registered AUROC result (v1) are reported alongside. **No further amendment is planned.**
+Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all seven openACC campaigns, pair tables, splits, statistics, `score()`, the pre-registration, event extraction, **amendment 1 and the amended event extraction (v2)**, **amendment 2 and events v3**, **amendment 3, four new datasets audited (three included) and events v4**, `score_v2()` and `pass1_v2()`. Nothing has been trained. You build the model and the five baselines and run Pass 1. **Pass 1 is scored under A3 (Spearman of D̂ against D) and judged on the pooled AstaZero test set only (A7, unchanged by amendment 3 A11), on the v4 D** (amended analysis (3)). v3 (amended (2)), v2 (amended) and the registered AUROC result (v1) are reported alongside. The new datasets are a secondary analysis only. **Amendment 3 (A12) freezes every event, window, dip, floor and label rule: anything later is a reported deviation.**
 
 **Pre-registration time stamp:** commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300). It adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it. `Docs/prereg.md` is never edited. Any change is a deviation recorded in `Results/events/deviations.md` (or a later deviations file) with its reason.
 
@@ -16,6 +16,8 @@ Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all sev
 3. `Results/events_v2/deviations.md`, V2 and V5: the human window was too short, and A3 left two scoring points open. **Both are settled by amendment 2.**
 4. `Docs/prereg_amendment_2.md`: A5 follower-driven dip window (each follower's search ends at its first 0.5 m/s rise after the leader's arrival t_arr′, cap t_arr′ + 60 s), A6 direct-leader floor 0.75 m/s (from `Checks/c8_dip_floor.py`), **A7 Pass 1 judged on the pooled test set only**, A8 reporting. Read its operational readings, especially reading 3.
 5. `Results/events_v3/deviations.md`, **W1 above all**: the 0.5 m/s rise sometimes ends a search at an early wobble before the car's lowest point (13 human, 2 ACC-max, 10 ACC-min pairs flagged). Without the flagged pairs, the pooled test set has 60 grow and 5 die from 19 and 3 events and no longer meets the small-type rule. Report every v3 score next to this sensitivity (column `lower_before_cap`).
+6. `Docs/prereg_amendment_3.md`: **A9** dip = each follower's lowest speed over the capped search (rule R2, chosen by `Checks/c9_dip_rule.py`, table `Results/events_v4/c9_dip_rule.md`), ended before the next leader slowdown; **A10** new datasets UGA EV, CATS ACC and CARMA1 (CATS platooning excluded), their conversion, quality rules, floors and a time-block split per run, CACC its own type; **A11** Pass 1 judged on pooled AstaZero test, v4 D primary; new datasets secondary only; **A12** freeze. Reading 9 settles the D̂ point left open for v3 (in `Configs/baselines.toml`).
+7. `Results/events_v4/deviations.md`, **X1 above all**: under v4 the pooled AstaZero test set has 63 growing and 7 dying pairs (20 and 4 units) and **does not meet the small-type rule**, so no AUROC is reported for it; Pass 1's Spearman is unaffected. The W1 check redone flags 0 pairs.
 
 ## What to read first
 
@@ -28,6 +30,8 @@ Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all sev
 5. `Results/events/astazero/summary.md` and `Results/events/deviations.md` (registered).
 6. `Results/events_v2/summary.md`, `Results/events_v2/astazero/summary.md` and `Results/events_v2/deviations.md` (amended).
 7. `Results/events_v3/summary.md`, `Results/events_v3/astazero/summary.md`, `Results/events_v3/floor_check.md` and `Results/events_v3/deviations.md` (amended (2)).
+8. `Docs/data_audit_uga_ev.md`, `data_audit_cats_acc.md`, `data_audit_cats_platoon.md`, `data_audit_carma1.md` (new datasets, licences, what could not be confirmed).
+9. `Results/events_v4/summary.md` (v1 to v4 side by side, Makridis comparison v1 to v4), `Results/events_v4/astazero/summary.md` (every pair whose label differs from v3 and why) and `Results/events_v4/deviations.md` (amended (3)).
 
 ## What is done
 
@@ -45,14 +49,20 @@ Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all sev
 | `Src/phantomjam/event_figures_v2.py` | Six random v2 events per campaign (seed 0), each car's lowest point marked |
 | `Src/phantomjam/events_v3.py` | Amended analysis (2): A5 and A6 behind flags in `Configs/events_v3.toml` on the v2 events (same event ids), A8 counts, v2 values and W1/W2 diagnostics per pair. `car_dip()` is the A5 search for one speed series |
 | `Src/phantomjam/event_figures_v3.py` | The v2 figure events plus three human events (seed 0), each car's v3 lowest point and search end marked |
+| `Src/phantomjam/dip_rules.py` | Candidate dip rules R0 to R3 for one car (`car_dip_rule`) and one event (`measure_event_rule`); R0 is v3's rule, R2 is A9's |
+| `Src/phantomjam/events_v4.py` | Amended analysis (3): A9 and A10 behind flags in `Configs/events_v4.toml`, on the v2 events (same ids) and the new datasets; v3 values, W1 check redone, label changes with reasons |
+| `Src/phantomjam/event_figures_v4.py` | The five W1 example events and three human events of v3, two events per new dataset; v3 and v4 low points marked |
+| `Src/phantomjam/download_external.py`, `load_external.py`, `noise_audit.py` | New datasets: download (GitHub, Google Drive, Socrata), conversion to the openACC generic layout, speed noise on steady stretches and leader-only slowdown counts |
 | `Src/phantomjam/evaluate.py` | `score()`: AUROC, balanced accuracy, grouped bootstrap (registered). `score_v2()`: A3. `pass1_v2()`: A3 judged on the pooled test set only (A7) |
-| `Configs/` | `data.toml`, `campaigns.toml`, `events.toml`, `events_v2.toml` (amendment 1), `events_v3.toml` (amendment 2), `stats.toml`, `eval.toml`, `baselines.toml`, `splits/*.toml` |
+| `Configs/` | `data.toml`, `campaigns.toml`, `campaigns_external.toml` (new datasets, A10 tolerances), `datasets.toml` (sources and conversion), `events.toml`, `events_v2.toml` (amendment 1), `events_v3.toml` (amendment 2), `events_v4.toml` (amendment 3), `stats.toml`, `eval.toml`, `baselines.toml`, `splits/*.toml` |
 | `Tests/` | 59 synthetic-data tests, including known-D dips, a non-recovering dip, overlapping dips, an event crossing the ACC-max cut, held steps (v2), the per-pair quality rule, A3 scoring, golden hashes proving v1 and v2 unchanged, the A5 search (slow follower, truncation, merged dip and step, missing data), the A6 floor and A7 judging |
-| `Checks/` | Numerical checks C1 to C8 (synthetic; C8 is the A6 floor) |
+| `Checks/` | Numerical checks C1 to C9 (synthetic; C8 is the A6 floor and, with `--datasets`, the A10 floors; C9 chose the A9 dip rule) |
 | `Results/stats/` | AstaZero statistics and drop report; `<campaign>/audit.json` and `drop_report.json` |
 | `Results/events/` | AstaZero event summaries, figures and deviations (registered analysis; never overwritten) |
 | `Results/events_v2/` | Amended analysis: data quality per pair, summaries per campaign, figures, deviations |
 | `Results/events_v3/` | Amended analysis (2): summaries per campaign, overview (v1, v2, v3 side by side), A8 counts, floor check, figures, deviations W1 to W5 |
+| `Results/events_v4/` | Amended analysis (3): c9 table, per-dataset floors, summaries per campaign and dataset, overview (v1 to v4, Makridis v1 to v4), figures, deviations X1 to X6 |
+| `Results/stats/<dataset>/` | New datasets: `audit.json`, `conversion.json`, `drop_report.json`, `noise.json` (also `Results/stats/astazero/noise.json` as the method's reference) |
 
 ### Campaigns
 
@@ -94,6 +104,26 @@ All seven openACC campaigns were downloaded (all under 500 MB) and audited. **Re
 - **W1 caveat:** without the pairs flagged in W1 the pooled test set is 60 grow, 5 die (19 and 3 events) and fails the rule. 8 of the 14 human "dies" and 4 of the 6 ACC-min "dies" are flagged.
 - The v2 low-point flag (19 of 28 human pairs) falls to 1 human pair under the new window (the truncated one).
 
+### AstaZero events, amended analysis (3) (`Results/events_v4/astazero/summary.md`)
+
+- The 59 v2 events and 236 pairs, same ids; 234 with D (the same truncated human follower and the pair behind it). No pair is under the 0.75 m/s floor.
+- Labels at 1.05 (grows / dies / dead band): human 8 / 9 / 9, ACC-max 10 / 3 / 7, ACC-min 153 / 2 / 33; all 171 / 14 / 49.
+- **Test set: 84 pairs with D**: human 5 / 6 / 5, ACC-max 4 / 1 / 3, ACC-min 54 / 0 / 6; pooled 63 / 7 / 14. **The pooled test set does not meet the small-type rule** (7 dying pairs from 4 units; X1). All pairs pooled meet it (171 grow from 56 units, 14 die from 11; wide interval).
+- 20 pairs change their 1.05 label from v3, every one because a v3 search stopped at an early rise (19 W1-flagged); the list with reasons is in the summary. W1 check redone: 0 flagged. 64 ACC-min searches end at the next leader slowdown (A9 reading 3).
+- Pass 2 population (ACC-min test pairs labelled grows): v1 44, v2 54, v3 53, **v4 54**.
+- Makridis comparison (all pairs with D, D > 1): v4 198 of 234 (by position 50 / 48 / 49 / 51), Eq. 6 214 of 234, against Makridis 115 of 156 (39 / 22 / 31 / 23). v1 129 of 132, v2 194 of 236, v3 191 of 234. Table: `Results/events_v4/summary.md`.
+
+### New datasets (amendment 3, A10; secondary analysis)
+
+| Dataset | Verdict | Floor | Analysed events | Pairs with D | 1.05 all (test) |
+| --- | --- | --- | --- | --- | --- |
+| UGA EV platoon (`uga_ev`) | included | 1.5 m/s | 21 (15 train, 6 test) | 39 | 24 / 4 / 11 (6 / 1 / 6) |
+| CATS ACC (`cats_acc`) | included | 1.5 m/s | 0 (X3) | 0 | – |
+| CARMA1 CACC/ACC (`carma1`) | included | 0.75 m/s | 3 (all train) | 5 (ACC-min 4, CACC 1) | 3 / 0 / 2 (none) |
+| CATS AV platooning (`cats_platoon`) | **excluded**: floor 3.0 m/s, 4 of 9 leader slowdowns clear it; none in a sheet with a direct pair | – | – | – | – |
+
+No new set meets the small-type rule, so no AUROC is reported for any of them (A11). With no time-block split (report only, X3 and X4): UGA 58, CATS ACC 11, CARMA1 8 pairs with D.
+
 ## Rebuild from a fresh clone
 
 Python ≥ 3.11, plain venv, any OS. About 870 MB of downloads in total; AstaZero alone is 100 MB and is all you need for the analysis.
@@ -132,14 +162,28 @@ python -m phantomjam.event_figures_v2 --all                # Results/events_v2/<
 python -m phantomjam.events_v3 --all                       # Data/processed/<campaign>/{events_v3,event_list_v3,candidates_v3}.parquet, Results/events_v3/
 python -m phantomjam.event_figures_v3 --all                # Results/events_v3/<campaign>/figures/
 cd Checks && python c8_dip_floor.py --out ../Results/events_v3/floor_check.md && cd ..
+
+# new datasets (amendment 3, A10): about 400 MB (CARMA1 is a 143-column subset, 372 MB)
+python -m phantomjam.download_external --all               # Data/raw/{uga_ev,cats_acc,cats_platoon,carma1}
+python -m phantomjam.load_external --all                   # Data/processed/<name>/converted/, Results/stats/<name>/conversion.json
+python -m phantomjam.audit_campaign --campaigns Configs/campaigns_external.toml --all
+python -m phantomjam.load_campaign --campaigns Configs/campaigns_external.toml --all
+python -m phantomjam.noise_audit --campaigns Configs/campaigns_external.toml --all
+python -m phantomjam.noise_audit --campaign astazero
+cd Checks && python c8_dip_floor.py --datasets uga_ev cats_acc cats_platoon carma1 --out ../Results/events_v4/floor_check.md && cd ..
+
+# events, amended analysis (3) (amendment 3)
+python -m phantomjam.events_v4 --all                       # Data/processed/<campaign>/{events_v4,event_list_v4,candidates_v4}.parquet, Results/events_v4/
+python -m phantomjam.event_figures_v4 --all                # Results/events_v4/<campaign>/figures/
+cd Checks && python c9_dip_rule.py --out ../Results/events_v4/c9_dip_rule.md && cd ..   # about 15 minutes
 pytest
 ```
 
 ## Pickup check
 
 1. Rebuild as above (AstaZero is enough).
-2. `pytest`: 59 tests pass.
-3. `git status --porcelain Results/`: empty. The rebuilt `summary.json`, `summary.md`, `stats.json` and drop reports must match the committed ones byte for byte. Check in particular: registered, 33 analysed events, 132 pairs, labels at 1.05 of 123 grow, 2 die and 7 dead band, and a test set of 11 events and 44 pairs; amended, 59 analysed events, 236 pairs, 165 grow, 23 die and 48 dead band at 1.05, and a test set of 21 events and 84 pairs; amended (2), 59 events, 236 pairs, 234 with D, 165 grow, 25 die and 44 dead band at 1.05, and a test set of 61 grow, 11 die and 12 dead band. (PNG figures may differ in bytes across matplotlib versions; the summaries may not.)
+2. `pytest`: 80 tests pass.
+3. `git status --porcelain Results/`: empty. The rebuilt `summary.json`, `summary.md`, `stats.json` and drop reports must match the committed ones byte for byte. Check in particular: registered, 33 analysed events, 132 pairs, labels at 1.05 of 123 grow, 2 die and 7 dead band, and a test set of 11 events and 44 pairs; amended, 59 analysed events, 236 pairs, 165 grow, 23 die and 48 dead band at 1.05, and a test set of 21 events and 84 pairs; amended (2), 59 events, 236 pairs, 234 with D, 165 grow, 25 die and 44 dead band at 1.05, and a test set of 61 grow, 11 die and 12 dead band; amended (3), 59 events, 236 pairs, 234 with D, 171 grow, 14 die and 49 dead band at 1.05, and a test set of 63 grow, 7 die and 14 dead band. (PNG figures may differ in bytes across matplotlib versions; the summaries may not.)
 4. Run the pre-push size check in `CLAUDE.md`.
 
 If any count differs, stop and find out why before building on it.
@@ -198,6 +242,8 @@ Rows are sorted by file, position and t. Chunks never cross a dropped sample.
 
 `event_list.parquet` has one row per event of any status (`analysed`, `needs_dropped_sample`, `truncated`, `split_boundary`), with `k_fall`, `t_hit`, `leader_level`, `window_s` and `leader_min`. `candidates.parquet` has one row per leader slowdown before merging (`recovering`, `non_recovering`, `truncated`).
 
+**Amended (3) (`events_v4.parquet`; AstaZero 236 rows, also for every new dataset):** the v3 dip columns measured under A9 (`foll_end_reason` is `cap`, `data` or `next_slowdown`), plus `t_next_fall` (the next leader slowdown's fall start), the W1 check redone (`foll_lower_before_cap`, `lead_lower_before_cap`, `lower_before_cap`: how far each car goes below its v4 dip before the cap), and for openACC campaigns the v3 values `D_v3`, `label_105_v3`, `label_102_v3`, `label_100_v3`, `no_label_reason_v3`, `foll_depth_v3`, `lead_depth_v3`, `foll_min_v3`, `lead_min_v3`, `foll_end_reason_v3`, `lower_before_cap_v3`, `foll_search_end_v3`. New datasets: controller types include `ACC-unknown` (CATS) and `CACC` (CARMA1, family `CACC`, never pooled with ACC); `split` is the A10 time block of each run.
+
 ## `score()`
 
 ```python
@@ -222,10 +268,11 @@ res = score_v2(predictions, events, n_boot=1000, ci=0.95, seed=0, strata=("vehic
 verdict = pass1_v2(res, {"b1": b1, "b2": b2, "b3": b3, "b4": b4, "b5": b5})   # full score_v2 tables
 ```
 
-- **What you receive for Pass 1:** `events_v3.parquet` with `split == "test"` (AstaZero), the primary amended (2) target. Also `events_v2.parquet` (amended, reported alongside) and `events.parquet` (registered). Each set uses the pairs with `scored` and a measured D, **dead-band pairs included**: 84 on the v3 and v2 test sets.
+- **What you receive for Pass 1:** `events_v4.parquet` with `split == "test"` (AstaZero), the primary amended (3) target. Also `events_v3.parquet` (amended (2)), `events_v2.parquet` (amended) and `events.parquet` (registered), reported alongside. Each set uses the pairs with `scored` and a measured D, **dead-band pairs included**: 84 on the v3 and v2 test sets.
 - Returns per group (`overall` and each type): `spearman` with `spearman_lo/hi` (whole events resampled within vehicle × setting strata), `mae` with its interval, and `auroc`, `bacc` with intervals only where `auroc_reported` (the group's labelled pairs meet the small-type rule; on AstaZero v2 and v3 only the pooled test set does).
 - `pass1_v2` (A7): **judged on the `overall` row only.** Passed if the model's `spearman_lo` > 0 and its `spearman` is above each baseline's pooled `spearman`. Given full tables, it also returns `within_type`: each type's values with `judged = False`, and each baseline's within-type Spearman, `"undefined"` for a constant baseline (baseline 1). `passed = None` only if a baseline's *pooled* Spearman is undefined.
-- Report three scores: Pass 1 v2 on v3 D (primary, amended (2)), the same on v2 D (amended), and the registered `score()` on `events.parquet` (registered analysis; it stays NaN, one class). Report v3 next to the W1 sensitivity: the same scores with `lower_before_cap` pairs left out.
+- Report four scores: Pass 1 v2 on v4 D (primary, amended (3)), the same on v3 D (amended (2), next to its W1 sensitivity: `lower_before_cap` pairs left out) and on v2 D (amended), and the registered `score()` on `events.parquet` (registered analysis; it stays NaN, one class). Under v4 the pooled test set does not meet the small-type rule, so `score_v2` reports no AUROC for it (X1).
+- New datasets (A11, secondary): score each dataset's test split per type, CACC separately, with `unit_col="unit_id"`; AUROC only where a set meets the small-type rule (none does now). Never pooled with AstaZero.
 
 ## `Configs/baselines.toml`
 
@@ -235,7 +282,8 @@ verdict = pass1_v2(res, {"b1": b1, "b2": b2, "b3": b3, "b4": b4, "b5": b5})   # 
 - Baseline 3: IDM per type, rollout fit on training chunks, `differential_evolution` seed 0, δ = 4, bounds in the file.
 - Baseline 4: baseline 3 plus AR(1) noise fitted by the Kalman likelihood (observation noise 0.02 m/s), 20 seeds.
 - Under amendment 1 the same protocol applies with the v2 windows: start level over [window_start, t_fall), dip window [t_fall, window_end] from `events_v2.parquet`.
-- **Under amendment 2 (v3, primary),** "exactly the window and depth rules" means the A5 search on the simulated speed. Start level over [window_start, t_fall); the search runs from t_fall, with the stop test from `t_arr3` (first 0.5 m/s rise above the lowest speed since `t_arr3`) and the cap `t_cap`. Use `phantomjam.events_v3.car_dip` on the simulated series so the rule is the same code. D̂ = simulated depth ÷ the recorded `lead_depth` of `events_v3.parquet`. Replay the follower up to `t_cap` (or the last recorded sample before it), not just to window_end. **Open before any D̂ (not in the amendment):** what D̂ is when the *simulated* speed is still falling at the cap (a label rule, not a prediction rule). Suggestion: use its lowest speed at the cap and count the cases. Record the choice in `Configs/baselines.toml` before any D̂ exists.
+- **Under amendment 3 (v4, primary):** the simulated follower speed goes through `phantomjam.dip_rules.car_dip_rule` with rule `"R2"`: start level over [window_start, t_fall), dip = lowest simulated speed from t_fall to the recorded `foll_search_end` of `events_v4.parquet`; D̂ = simulated depth ÷ recorded `lead_depth`; a simulated speed still falling at the end keeps its lowest speed (D̂ never truncated; count the cases). Settled in A9 reading 9 and written in `Configs/baselines.toml` (`dip_amended_3`, `dhat_amended_3`, `still_falling_amended_3`).
+- **Under amendment 2 (v3, reported alongside),** "exactly the window and depth rules" means the A5 search on the simulated speed. Start level over [window_start, t_fall); the search runs from t_fall, with the stop test from `t_arr3` (first 0.5 m/s rise above the lowest speed since `t_arr3`) and the cap `t_cap`. Use `phantomjam.events_v3.car_dip` on the simulated series so the rule is the same code. D̂ = simulated depth ÷ the recorded `lead_depth` of `events_v3.parquet`. Replay the follower up to `t_cap` (or the last recorded sample before it), not just to window_end. **Open before any D̂ (not in the amendment):** what D̂ is when the *simulated* speed is still falling at the cap (a label rule, not a prediction rule). Suggestion: use its lowest speed at the cap and count the cases. Record the choice in `Configs/baselines.toml` before any D̂ exists.
 - Baseline 5: cf-stability v2.2.0 MLP, **one per controller type**, Adam with weight decay 0, published settings, six forced changes listed with reasons. Early stopping: ACC-min on platoon8; human and ACC-max on the last 15% in time of their own training data with a 60 s buffer, taken out of training.
 - Any further change goes into the config, with its reason, before training, never after a score is seen.
 
@@ -244,11 +292,11 @@ verdict = pass1_v2(res, {"b1": b1, "b2": b2, "b3": b3, "b4": b4, "b5": b5})   # 
 1. **`Docs/model_spec.md`** before any code: the drift (memoryless, no past accelerations, sign limits f_s ≥ 0, f_v ≤ 0, f_Δv ≥ 0), the AR(1) noise head with observation noise 0.02 m/s, the likelihood, the integrator, the training data (training split chunks), what "noise-free" means for Pass 1, and how the margin m = ½ f_v² − f_Δv f_v − f_s is read (never in the loss).
 2. **The model** in `Src/phantomjam/`, trained on the training split only. Add torch to `requirements.txt` when training starts (pinned, as the rest).
 3. **The five baselines** exactly as `Configs/baselines.toml` says, with a shared pair-mode replay function for D̂ so that every model-based predictor goes through the same code.
-4. **Pass 1**: D̂ for every analysed event × pair, registered (`events.parquet`), amended (`events_v2.parquet`) and amended (2) (`events_v3.parquet`, primary). **Primary scoring is A3 with `score_v2()` on the v3 test set, judged on the pooled test set only by `pass1_v2()` (A7)**; within-type numbers are reported, not judged. v2 and the registered `score()` are reported alongside. V2 and V5 are settled by amendment 2, and **no further amendment is planned**: anything new is a deviation, recorded with its reason.
+4. **Pass 1**: D̂ for every analysed event × pair, registered (`events.parquet`), amended (`events_v2.parquet`), amended (2) (`events_v3.parquet`) and amended (3) (`events_v4.parquet`, primary). **Primary scoring is A3 with `score_v2()` on the v4 test set, judged on the pooled AstaZero test set only by `pass1_v2()` (A7, A11)**; within-type numbers are reported, not judged. v3, v2 and the registered `score()` are reported alongside. The new datasets get D̂ too, as a secondary analysis (A11). **Amendment 3 freezes the rules (A12)**: anything new is a deviation, recorded with its reason in `Results/events_v4/deviations.md`.
 
 **The audit arms (Person 3) treat weight decay as a separate factor.** Any optimiser with weight decay (AdamW, or Adam with `weight_decay`) must be set to 0 in those arms unless the weight-decay factor is switched on. Keep weight decay as an explicit config setting in your model code, not a hidden default, so that Person 3 can switch it.
 
-Person 3 runs the noise audit (Pass 2) on AstaZero ACC-min only: registered population 44 growing test pairs (v1); amended population 54 (v2); amended (2) population 53 (v3; the pair lost is `2019-07-05_platoon1_v2e003` position 5, a W1 pair). Five training seeds per arm and level, "reads stable" = D̂ < 1.00 from the drift (prereg 7.2), with D̂ measured by the same rule as the population's labels. Neither amendment changes Pass 2's rule.
+Person 3 runs the noise audit (Pass 2) on AstaZero ACC-min only: registered population 44 growing test pairs (v1); amended population 54 (v2); amended (2) population 53 (v3; the pair lost is `2019-07-05_platoon1_v2e003` position 5, a W1 pair); **amended (3) population 54 (v4, primary; that pair is back).** The new datasets are never used for Pass 2. Five training seeds per arm and level, "reads stable" = D̂ < 1.00 from the drift (prereg 7.2), with D̂ measured by the same rule as the population's labels. Neither amendment changes Pass 2's rule.
 
 ## Cluster
 
@@ -259,4 +307,5 @@ Not used so far. If needed: account `courses`, QoS `course`, partition `rtx`, 1 
 - Nothing trained; no torch in the requirements yet.
 - No GitHub settings or collaborators changed.
 - Registered: no campaign other than AstaZero has events (none passes). Amended: other campaigns have events, but only one labelled pair survives the pair-table rules (V3).
-- The human-window question (V2) was answered by amendment 2 (A5). Its stop rule has its own weakness (W1), reported as a sensitivity and not amended: **no further amendment is planned.**
+- The human-window question (V2) was answered by amendment 2 (A5). Its stop rule's weakness (W1) was fixed by amendment 3 (A9, chosen on synthetic data by `Checks/c9_dip_rule.py`). **Amendment 3 is the last: A12 freezes the rules.**
+- New datasets: no licence text could be confirmed for the UGA data (repository MIT, article CC BY 4.0); the CATS README names CC BY-SA 4.0 but links CC BY-NC 4.0; CARMA1 is CC BY-SA 3.0. Data are never committed. Unconfirmed items are listed in each `Docs/data_audit_<name>.md`.
