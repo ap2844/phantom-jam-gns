@@ -1,5 +1,25 @@
 # HANDOFF to Person 2
 
+## Person 2: start here
+
+Rebuild the AstaZero tables (from the repo root, venv active):
+```
+python -m phantomjam.download --campaign astazero
+python -m phantomjam.load_openacc
+python -m phantomjam.events_v4 --campaign astazero
+```
+Read: `Docs/prereg.md`, `Docs/prereg_amendment_1.md`, `Docs/prereg_amendment_2.md`, `Docs/prereg_amendment_3.md`, `Configs/baselines.toml`, `Results/events_v4/summary.md`, `Results/events_v4/sensitivity.md`.
+
+Event table schema (`Data/processed/astazero/events_v4.parquet`, one row per event x follower pair):
+- ids: `campaign`, `run_id`, `file`, `date`, `event_id`, `unit_id`, `pair_id`, `position`, `follower_vehicle`, `leader_vehicle`, `vehicle`, `controller_type`, `setting`
+- split and window: `split` (train, val, test, excluded_boundary), `t_fall`, `t_rec`, `t_arr`, `t_arr3`, `t_cap`, `t_next_fall`, `window_rule`, `window_start`, `window_end`, `n_merged`
+- depths: `leader_depth`, `lead_start`, `lead_min`, `lead_depth`, `foll_start`, `foll_min`, `foll_depth`, `t_foll_min`, `foll_search_end`, `foll_end_reason`
+- target and labels: `D` = foll_depth / lead_depth, `label_105`, `label_102`, `label_100`, `label` (primary, scored pairs only), `scored`, `no_label_reason`
+- flags: `foll_recovered`, `foll_min_in_last_5s`, `foll_still_falling`, `lead_still_falling`, `foll_lower_before_cap`, `lead_lower_before_cap`, `lower_before_cap`
+- covariates and comparisons: `v_prefall`, `h_prefall`, `makridis_*`, `ciuffo_*`; `*_v3` columns repeat the v3 values
+
+Everything else (events v1 to v3, other campaigns, new-dataset audits) is the audit trail. Keep it, but you don't need it.
+
 Status, 24 Nov 2026. Person 1's work is done: repository, data audits of all seven openACC campaigns, pair tables, splits, statistics, `score()`, the pre-registration, event extraction, **amendment 1 and the amended event extraction (v2)**, **amendment 2 and events v3**, **amendment 3, four new datasets audited (three included) and events v4**, `score_v2()` and `pass1_v2()`. Nothing has been trained. You build the model and the five baselines and run Pass 1. **Pass 1 is scored under A3 (Spearman of D̂ against D) and judged on the pooled AstaZero test set only (A7, unchanged by amendment 3 A11), on the v4 D** (amended analysis (3)). v3 (amended (2)), v2 (amended) and the registered AUROC result (v1) are reported alongside. The new datasets are a secondary analysis only. **Amendment 3 (A12) freezes every event, window, dip, floor and label rule: anything later is a reported deviation.**
 
 **Pre-registration time stamp:** commit `52e0b577ca847a54536715a8fdf4c21d2da8294e` ("pre-registration", 24 Nov 2026 00:11 +0300). It adds `Docs/prereg.md` alone. No event, dip, D or label existed on any campaign before it. `Docs/prereg.md` is never edited. Any change is a deviation recorded in `Results/events/deviations.md` (or a later deviations file) with its reason.

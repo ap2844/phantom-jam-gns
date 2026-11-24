@@ -562,7 +562,7 @@ def build(d) -> Presentation:
                 ["Training: 539,147 samples (about 15 h) for a model of about 5,000 weights.",
                  "Thin spots: ACC-max has 1.37 h; speed bins under 600 samples are left out.",
                  "Pass 2 (audit) needs growing dips: 171 growing pairs, enough.",
-                 "Pass 1 has about 24 test events: only a clear win over the baselines will show.",
+                 "Pass 1 has 21 test events: only a clear win over the baselines will show.",
                  "Few ACC dips die out in any open dataset, as in published ACC tests."],
                 size=24, space_after=14, name="Data lines")
 

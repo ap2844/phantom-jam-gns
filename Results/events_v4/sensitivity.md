@@ -9,7 +9,6 @@ No registered file, rule, event or label changed. Code: `Checks/c10_r2_boundary.
 | 0.05 m/s | 0.290 / 15% | 0.444 / 21% |
 | GPS 0.1–0.3 m/s | 0.240 / 19% | 0.461 / 23% |
 | All runs | 0.234 / 15.5% | 0.442 / 21.9% |
-
 ## Step 1b. AstaZero human dying pairs (D < 0.95), v4
 Below 1.05 by more than the human p95 (0.442, so D < 0.608): none. The lowest D is 0.814, 0.236 below 1.05.
 
@@ -30,6 +29,7 @@ Below 1.05 by more than the human p95 (0.442, so D < 0.608): none. The lowest D 
 | R2 + boundary | 0.234 | 0.442 | 0.442 | 15.5% / 21.9% |
 
 Identical pair for pair: the boundary found a next slowdown in 0 of 1451 event extractions. Each c9 platoon has one leader slowdown, so c9 cannot test the boundary.
+c9 has one slowdown per platoon, so the next-slowdown boundary (X2) is untested by simulation.
 ## Step 3. UGA labels by floor (c8 rule, dip grid extended to 10 m/s)
 
 | Speed noise (m/s) | Floor | Leader slowdowns at or above | Pairs with D | All pairs | Test | ACC pairs |
