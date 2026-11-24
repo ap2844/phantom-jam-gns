@@ -1,0 +1,492 @@
+{
+ "campaign": "carma1",
+ "slowdowns": {
+  "non_recovering_held": 6,
+  "truncated": 5,
+  "non_recovering_no_hold": 3,
+  "recovering": 1
+ },
+ "events_after_merge": 7,
+ "events_by_status": {
+  "analysed": 3,
+  "split_boundary": 2,
+  "needs_dropped_sample": 2
+ },
+ "merged": {
+  "events_with_merge": 0,
+  "slowdowns_absorbed": 0,
+  "longest_window_s": 56.6,
+  "longest_window_event": "2016-07-27_run_20160727_1627_v2e001"
+ },
+ "analysed_events": 3,
+ "pairs": 5,
+ "no_label": {},
+ "no_label_by_position": [],
+ "with_D": 5,
+ "not_scored_prefall_below_2": 0,
+ "foll_not_recovered": 3,
+ "foll_min_in_last_5s": 0,
+ "events_by_type_split": [
+  {
+   "controller_type": "ACC-min",
+   "split": "train",
+   "n": 2
+  },
+  {
+   "controller_type": "CACC",
+   "split": "train",
+   "n": 1
+  }
+ ],
+ "pairs_by_type_position_split": [
+  {
+   "controller_type": "ACC-min",
+   "position": 2,
+   "split": "train",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 3,
+   "split": "train",
+   "n": 2
+  },
+  {
+   "controller_type": "CACC",
+   "position": 3,
+   "split": "train",
+   "n": 1
+  }
+ ],
+ "labels": {
+  "1.05": {
+   "overall": {
+    "grows": 3,
+    "dead_band": 2
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 3
+    },
+    {
+     "controller_type": "CACC",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 1
+    }
+   ]
+  },
+  "1.02": {
+   "overall": {
+    "grows": 3,
+    "dead_band": 2
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 3
+    },
+    {
+     "controller_type": "CACC",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 1
+    }
+   ]
+  },
+  "1.0": {
+   "overall": {
+    "grows": 4,
+    "dies": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 4
+    },
+    {
+     "controller_type": "CACC",
+     "split": "train",
+     "cls": "dies",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "dies",
+     "n": 1
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 2
+    }
+   ]
+  }
+ },
+ "small_type_rule_test": {
+  "ACC-min": {
+   "grow_pairs": 0,
+   "die_pairs": 0,
+   "grow_events": 0,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "CACC": {
+   "grow_pairs": 0,
+   "die_pairs": 0,
+   "grow_events": 0,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "analysis": "amended analysis (3) (Docs/prereg_amendment_3.md (commit 79e9d06))",
+ "data_quality": {
+  "campaign": "carma1",
+  "n_files": 16,
+  "files_excluded_negative_r": 4,
+  "files_with_a_passing_pair": 6,
+  "pairs": 55,
+  "pairs_passing": 10,
+  "pairs_failing_r": 29,
+  "pairs_in_excluded_files": 16,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {
+  "v2_hold": 2,
+  "v1_recovering": 1
+ },
+ "mixed_type_events": 0,
+ "scoring_units": 3,
+ "by_type_setting": [
+  {
+   "family": "ACC",
+   "setting": "min",
+   "split": "train",
+   "controller_types": "ACC-min",
+   "units": 2,
+   "events": 2,
+   "pairs": 4,
+   "with_D": 4,
+   "scored": 4,
+   "1.05": {
+    "grows": 3,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "1.02": {
+    "grows": 3,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "1.0": {
+    "grows": 4,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 3,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "foll_min_in_last_5s": 0
+  },
+  {
+   "family": "CACC",
+   "setting": "none",
+   "split": "train",
+   "controller_types": "CACC",
+   "units": 1,
+   "events": 1,
+   "pairs": 1,
+   "with_D": 1,
+   "scored": 1,
+   "1.05": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "1.02": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "1.0": {
+    "grows": 0,
+    "dies": 1,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "foll_min_in_last_5s": 0
+  }
+ ],
+ "pairs_by_window_rule": {
+  "v2_hold": 3,
+  "v1_recovering": 2
+ },
+ "dip_rule": "R2",
+ "next_slowdown_boundary": true,
+ "floor_mps": 0.75,
+ "dataset_kind": "external (A10)",
+ "labels_type_setting": {
+  "all": [
+   {
+    "family": "ACC",
+    "setting": "min",
+    "events": 2,
+    "pairs_with_D": 4,
+    "scored": 4,
+    "1.05": {
+     "grows": 3,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "1.02": {
+     "grows": 3,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "1.0": {
+     "grows": 4,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 3,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "foll_min_in_last_5s": 0
+   },
+   {
+    "family": "CACC",
+    "setting": "none",
+    "events": 1,
+    "pairs_with_D": 1,
+    "scored": 1,
+    "1.05": {
+     "grows": 0,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "1.02": {
+     "grows": 0,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "1.0": {
+     "grows": 0,
+     "dies": 1,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 0,
+     "dies": 0,
+     "dead_band": 1
+    },
+    "foll_min_in_last_5s": 0
+   }
+  ],
+  "test": []
+ },
+ "small_type_rule": {
+  "test_pooled": {
+   "grow_pairs": 0,
+   "die_pairs": 0,
+   "grow_events": 0,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "test_by_type": {},
+  "all_pooled": {
+   "grow_pairs": 3,
+   "die_pairs": 0,
+   "grow_events": 2,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "all_by_type": {
+   "ACC-min": {
+    "grow_pairs": 3,
+    "die_pairs": 0,
+    "grow_events": 2,
+    "die_events": 0,
+    "judged": false,
+    "wide_interval": false
+   }
+  },
+  "test_pooled_excl_w1": {
+   "grow_pairs": 0,
+   "die_pairs": 0,
+   "grow_events": 0,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "D_distribution": {
+  "all": {
+   "ACC-min": {
+    "n": 4,
+    "min": 1.0004,
+    "p10": 1.0482,
+    "p25": 1.1199,
+    "median": 1.1884,
+    "p75": 1.4068,
+    "p90": 1.7483,
+    "max": 1.976
+   },
+   "CACC": {
+    "n": 1,
+    "min": 0.9969,
+    "p10": 0.9969,
+    "p25": 0.9969,
+    "median": 0.9969,
+    "p75": 0.9969,
+    "p90": 0.9969,
+    "max": 0.9969
+   }
+  },
+  "test": {}
+ },
+ "by_type": {
+  "ACC-min": {
+   "pairs": 4,
+   "with_D": 4,
+   "no_label": {},
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 4
+   },
+   "follower_truncated_by_end": {},
+   "low_point_last5": 0,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 3,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "labels_105_excl_w1": {
+    "grows": 3,
+    "dies": 0,
+    "dead_band": 1
+   }
+  },
+  "CACC": {
+   "pairs": 1,
+   "with_D": 1,
+   "no_label": {},
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 1
+   },
+   "follower_truncated_by_end": {},
+   "low_point_last5": 0,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "labels_105_excl_w1": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 1
+   }
+  }
+ },
+ "split_external": {
+  "events_by_split": {
+   "train": 3
+  },
+  "split_boundary_events": 2
+ },
+ "sensitivity_no_split": {
+  "events_by_status": {
+   "analysed": 5,
+   "needs_dropped_sample": 2
+  },
+  "pairs": 8,
+  "with_D": 8,
+  "labels_105_by_type": {
+   "ACC-min": {
+    "grows": 5,
+    "dies": 0,
+    "dead_band": 1
+   },
+   "CACC": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 2
+   }
+  }
+ }
+}

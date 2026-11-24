@@ -87,13 +87,16 @@ def car_dip_rule(v: np.ndarray, present: np.ndarray, a0: int, kf: int, k_arr: in
 
 # ---------------------------------------------------------------- one event, any rule
 def measure_event_rule(t: np.ndarray, leader_v: np.ndarray, cars: dict, a0: int, kf: int, a1: int,
-                       cfg: dict, *, dip: dict, floor: float, lead_pos: int) -> tuple[dict, list[dict]]:
+                       cfg: dict, *, dip: dict, floor: float, lead_pos: int,
+                       k_bound: int | None = None) -> tuple[dict, list[dict]]:
     """Drop-in for phantomjam.events.measure_event: amendment 2's A5 anchors, readings 2 to 6, with the
     follower search of `dip["rule"]` and the direct-leader floor `floor`.
 
     dip: {"rule", "arrive_tol_mps", "cap_s", "rise_mps", "hold_s", "return_tol_mps"}. With rule "R0"
     the dip columns equal phantomjam.events_v3.measure_event_v3's (Tests/test_events_v4.py).
     The platoon leader's depth is amendment 1's (window minimum), as under A5 reading 2.
+    k_bound: last sample any follower search may use (amendment 3, A9 reading 3: the sample before
+    the next leader slowdown's fall start); None = no such bound (c9, and v3 with rule "R0").
     """
     from phantomjam.events import label, measure_event
     from phantomjam.events_v3 import grid_end, window_dip, with_floor
@@ -105,11 +108,16 @@ def measure_event_rule(t: np.ndarray, leader_v: np.ndarray, cars: dict, a0: int,
     k_arr = kf + int(np.flatnonzero(lead_dip <= lead_dip.min() + dip["arrive_tol_mps"])[0])
     k_cap = k_arr + n_samples(dip["cap_s"])
     k_grid = grid_end(t, kf)
+    k_lim = k_cap if k_bound is None else max(min(k_cap, k_bound), k_arr)
     t_arr3, t_cap = float(t[k_arr]), round(float(t[k_arr]) + dip["cap_s"], 1)
     extra = {**extra, "t_arr3": t_arr3, "t_cap": t_cap}
     rule = dip["rule"]
-    dd = {p: car_dip_rule(cars[p]["v"], cars[p]["present"], a0, kf, k_arr, k_cap, k_grid, rule, dip)
+    dd = {p: car_dip_rule(cars[p]["v"], cars[p]["present"], a0, kf, k_arr, k_lim, k_grid, rule, dip)
           for p in sorted(cars)}
+    if k_lim < k_cap:                           # relabel: the search ended at the next slowdown
+        for d_ in dd.values():
+            if d_["end_reason"] == "cap":
+                d_["end_reason"] = "next_slowdown"
     n_last = n_samples(pr["min_in_last_s"])
     mk_ref = float(leader_v[a0:kf].max())
     out = []
@@ -121,7 +129,7 @@ def measure_event_rule(t: np.ndarray, leader_v: np.ndarray, cars: dict, a0: int,
         elif p - 1 in dd:
             ld = dd[p - 1]
         else:                                   # direct leader not a passing pair (A5 reading 4)
-            ld = car_dip_rule(cars[p]["v_lead"], cars[p]["present"], a0, kf, k_arr, k_cap, k_grid,
+            ld = car_dip_rule(cars[p]["v_lead"], cars[p]["present"], a0, kf, k_arr, k_lim, k_grid,
                               rule, dip)
         if r["no_label_reason"] == "controller_change":
             reason = "controller_change"

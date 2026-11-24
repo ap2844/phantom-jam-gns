@@ -20,6 +20,10 @@ speed_floor_mps = 0.0          # simulated speed is clipped at 0 (no reversing)
 non_positive_gap = "counted and reported per predictor; D_hat is still computed"
 dip = "the simulated follower speed goes through exactly the window and depth rules used for the labels (Configs/events.toml): start level = mean over the 5 s before the leader's fall; depth = start level - lowest speed from the fall to the leader's recovery + 20 s"
 dhat = "simulated follower depth / recorded direct-leader depth (the same denominator as the label)"
+# Amendment 3 (Docs/prereg_amendment_3.md, A9 reading 9; primary target v4, amended analysis (3)):
+dip_amended_3 = "the simulated follower speed goes through phantomjam.dip_rules.car_dip_rule with rule R2: start level over [window_start, t_fall), dip = lowest simulated speed from t_fall to the recorded foll_search_end of events_v4.parquet; replay the follower up to that sample"
+dhat_amended_3 = "simulated depth / recorded lead_depth of events_v4.parquet"
+still_falling_amended_3 = "a simulated speed still falling at the end of the search keeps its lowest speed (D_hat is never truncated); such cases are counted per predictor"
 deterministic = ["baseline3_idm", "baseline5_cf_stability_mlp", "our_model"]   # our model: drift only, noise off
 stochastic = { baseline4_idm_ar1 = "mean of D over noise seeds 0..19" }
 
