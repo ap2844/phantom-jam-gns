@@ -1,4 +1,4 @@
-# Numerical checks C1–C7
+# Numerical checks C1–C8
 
 Simulations of known linear car-following systems, used only to reason about estimators
 and training choices. They are not project data. Run from this folder with `python3 <file>` (numpy, scipy); c2_sens.py loads c2_noise_injection.py from the same folder.
@@ -15,5 +15,6 @@ Results are recorded in the project doc `claude/phantom-jam-design-checks.md`.
 | c5_label_check.py | Does the SD-ratio label R separate stable from unstable on a 5-car platoon? (11 Nov 2026) | No: stable S gets R = 1.16 when the leader does not recover; depth ratio D = 1.00. U shrinks a 12 s dip (D 0.98), grows a 20 s one (1.07) |
 | c6_prereg_numbers.py | What do the prereg's noise and sample-size choices imply? (23 Nov 2026) | 0.02 m/s speed noise, 2 m/s dip: D spans 0.984-1.016 when true D is 1; 10 growing + 10 dying: AUROC 0.75 has 95% interval 0.53-0.97 |
 | c7_search_margin.py | How long must the dip search window run past the leader's recovery? (24 Nov 2026, synthetic) | 5-car chain, delays up to 3 s per car: a 10 s margin gives a D error of 0.102 at the last pair, 20 s gives 0.000 |
+| c8_dip_floor.py | Smallest direct-leader dip whose D noise band stays within 1 ± 0.05 (c6 method; amendment 2, A6; 24 Nov 2026, synthetic) | 2 cm/s noise: 0.5 m/s gives 0.946-1.058 (outside), 0.75 m/s 0.962-1.040 (inside): floor 0.75 m/s. At 5 cm/s only 1.5 and 2.0 m/s stay inside |
 
 Conventions: dt = 0.1 s, Delta v = v_leader - v, m = 0.5 fv^2 - fdv fv - fs.
