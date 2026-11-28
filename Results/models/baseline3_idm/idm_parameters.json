@@ -1,0 +1,68 @@
+{
+    "human": {
+        "controller_type": "human",
+        "parameters": {
+            "v0_mps": 28.73208081608338,
+            "T_s": 2.111128754336608,
+            "s0_m": 0.5,
+            "a_mps2": 0.7410825443210564,
+            "b_mps2": 0.5679024454646954,
+            "delta": 4.0
+        },
+        "speed_rmse": 0.5969439052195293,
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "iterations": 15,
+        "parameters_at_bound": {
+            "v0_mps": false,
+            "T_s": false,
+            "s0_m": true,
+            "a_mps2": false,
+            "b_mps2": false
+        }
+    },
+    "ACC-min": {
+        "controller_type": "ACC-min",
+        "parameters": {
+            "v0_mps": 45.0,
+            "T_s": 0.8257726684540663,
+            "s0_m": 4.775501636566772,
+            "a_mps2": 1.639956605244774,
+            "b_mps2": 5.0,
+            "delta": 4.0
+        },
+        "speed_rmse": 0.5025636913251796,
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "iterations": 23,
+        "parameters_at_bound": {
+            "v0_mps": true,
+            "T_s": false,
+            "s0_m": false,
+            "a_mps2": false,
+            "b_mps2": true
+        }
+    },
+    "ACC-max": {
+        "controller_type": "ACC-max",
+        "parameters": {
+            "v0_mps": 45.0,
+            "T_s": 2.1565416390151793,
+            "s0_m": 8.0,
+            "a_mps2": 0.9349411874389802,
+            "b_mps2": 0.7511037162774571,
+            "delta": 4.0
+        },
+        "speed_rmse": 0.46602575683622904,
+        "success": true,
+        "message": "Optimization terminated successfully.",
+        "iterations": 19,
+        "parameters_at_bound": {
+            "v0_mps": true,
+            "T_s": false,
+            "s0_m": true,
+            "a_mps2": false,
+            "b_mps2": false
+        }
+    }
+}

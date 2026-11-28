@@ -27,3 +27,16 @@ slurm-*.out
 .idea/
 .DS_Store
 Thumbs.db
+
+# Allow Baseline 1-4 results
+!/Results/baselines_12/
+!/Results/baselines_12/*.csv
+
+!/Results/models/
+!/Results/models/baseline3_idm/
+!/Results/models/baseline3_idm/*.csv
+!/Results/models/baseline3_idm/*.parquet
+
+!/Results/models/baseline4_idm_ar1/
+!/Results/models/baseline4_idm_ar1/*.csv
+!/Results/models/baseline4_idm_ar1/*.parquet

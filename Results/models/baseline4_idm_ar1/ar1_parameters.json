@@ -1,0 +1,41 @@
+{
+    "human": {
+        "controller_type": "human",
+        "rho": 0.9969046830282196,
+        "sigma": 0.052879933605220426,
+        "observation_noise_mps": 0.02,
+        "log_likelihood": 126373.17817129997,
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "rho_at_bound": false,
+        "sigma_at_bound": false,
+        "n_training_chunks": 79,
+        "n_training_rows": 50334
+    },
+    "ACC-min": {
+        "controller_type": "ACC-min",
+        "rho": 0.99733984028064,
+        "sigma": 0.061130439318509276,
+        "observation_noise_mps": 0.02,
+        "log_likelihood": 555043.2747235716,
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "rho_at_bound": false,
+        "sigma_at_bound": false,
+        "n_training_chunks": 360,
+        "n_training_rows": 224014
+    },
+    "ACC-max": {
+        "controller_type": "ACC-max",
+        "rho": 0.9967707946577219,
+        "sigma": 0.033770144191211944,
+        "observation_noise_mps": 0.02,
+        "log_likelihood": 62613.577882071004,
+        "success": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "rho_at_bound": false,
+        "sigma_at_bound": false,
+        "n_training_chunks": 40,
+        "n_training_rows": 24000
+    }
+}
