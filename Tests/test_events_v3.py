@@ -57,7 +57,7 @@ def scenario():
 def canonical(out) -> str:
     h = hashlib.sha256()
     for rows in out:
-        h.update(pd.DataFrame(rows).to_csv(index=False, float_format="%.12g").encode())
+        h.update(pd.DataFrame(rows).to_csv(index=False, float_format="%.12g", lineterminator="\n").encode())
     return h.hexdigest()
 
 
