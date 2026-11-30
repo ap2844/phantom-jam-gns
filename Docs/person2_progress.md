@@ -295,3 +295,33 @@ Baseline 4 (IDM residuals) had rho 0.997 and stationary SD 0.42 to 0.84; the mon
 - R4, R5, closed-loop error, the AR(1) start rule for a noise-on replay.
 - `Results/models/baseline5_cf_stability_mlp/` still carries the Baseline 5 name; `baseline5_pass1_verdict.json` in it is wrong (bootstrap seed 42, ensemble) and must not be cited.
 - `.gitignore` gained an allow rule for `Results/main_model_early/*.csv`.
+
+## 8. Update, session 5 (1 Dec 2026, branch `person2/baselines`): one Colab job (written, not run)
+
+### 8.1 What was written
+
+Nothing was trained, replayed, scored or tested on the PC; new files were only syntax-checked (`py_compile`). Everything that computes runs in Colab inside `Jobs/colab/person2_job.py` (setup, cells and stages: `Jobs/colab/README.md`).
+
+| File | What |
+| --- | --- |
+| `Jobs/colab/person2_job.py` | One Colab job, stages S0 to S8: setup, data check (13 raw files, 100,488,029 bytes; pair table rebuilt from raw must equal `pairs.parquet`), events v1 to v4 rebuilt (v4 must equal the frozen table; v1 to v3 summaries and counts must match), gates (pytest, B3 replay exact, 15 monotone checkpoints < 1e-6), registered B5 training (three types in parallel on one GPU), Pass 1 (v4 primary; v1 to v3 alongside), closed-loop error, R4 and R5, report and commit. Stage markers and `--resume` on Drive; `FAILED.md` and no commit on any failure; `--smoke` never commits. |
+| `Jobs/colab/person2_stages.py` | The compute stages, each run in a fresh interpreter. |
+| `Src/phantomjam/version_replay.py` | D_hat under each version's own measure function (`events.measure_event` for v1 and v2, `events_v3.measure_event_v3`, `events_v4.measure_event_v4`) on the simulated follower speed; no event module edited. |
+| `Src/phantomjam/closed_loop.py` | Closed-loop error, vectorised over windows (EXPLORATORY). |
+| `Src/phantomjam/exploratory_r45.py` | R4 and R5 (EXPLORATORY), with the proposed definitions word for word. |
+| `Tests/test_version_replay.py`, `test_closed_loop.py`, `test_exploratory_r45.py` | 23 new tests: the recorded follower speed through `version_replay` reproduces the label D of every synthetic pair (v1 to v4) and, when the data is present, of every pair with a D in each real event table; the grid simulation equals `idm_replay` and `idm_ar1_replay` (same noise stream); window cutting, exact-model, collision, non-finite and bootstrap checks; median bootstrap and margin-ordering checks. |
+| `Src/phantomjam/train_baseline5.py` | Run record also names the GPU, torch threads and `torch.version.cuda`. |
+| `.gitignore` | Allow rules for the job's committed outputs (`Results/models/baseline5_registered/`, `Results/baselines_scores/`, `Results/closed_loop/`, `Results/exploratory/`). |
+| `Jobs/colab/train_baseline5.py` | Deleted (superseded by S4). |
+
+### 8.2 Readings fixed before any result
+
+- v1 to v3 D_hat: the version's own window and depth rules run on the simulated speed, so the start level is the simulated mean over [window_start, t_fall). The committed v4 replays use the recorded `foll_start`; the v4 primary table keeps that, and the job reports v4 through `version_replay` as a diagnostic.
+- v3: a simulated speed still falling at the cap keeps its lowest speed and is counted (the v4 rule in `Configs/baselines.toml`; HANDOFF left it open for v3; Configs not edited).
+- B1 and B2 are refitted on each version's training labels for v1 to v3; B3, B4, registered B5 and the main model are not refitted.
+- R5/R4 pair set: scored pairs with a measured D, all splits (dead band included); grows/dies-only set alongside. Closed-loop window: 600 samples (60.0 s) per window, non-overlapping, from the start of each test chunk; "completed" = every simulated state finite. All exploratory definitions are as proposed on 1 Dec 2026 and not agreed by the team.
+
+### 8.3 Still open
+
+- Run the smoke cell, then the full cell (`Jobs/colab/README.md`). The job appends its own summary below as 8.4.
+- The untracked local `Results/models/baseline5_registered/` (partial CPU run of session 4: human finished, ACC-min stopped at epoch 8) must be moved aside before pulling the job's commit.

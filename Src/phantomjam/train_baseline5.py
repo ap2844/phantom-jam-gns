@@ -73,7 +73,11 @@ def main():
             "rows": {"train": len(ds.train), "validation": len(ds.validation), "buffer": len(ds.buffer)},
             "epochs_run": len(history), "best_val_total": min(h["val_total"] for h in history),
             "runtime_s": runtime, "device": str(device),
-            "versions": {"python": platform.python_version(), "torch": torch.__version__},
+            "device_name": (torch.cuda.get_device_name(device) if device.type == "cuda"
+                            else platform.processor() or platform.machine()),
+            "torch_threads": torch.get_num_threads(),
+            "versions": {"python": platform.python_version(), "torch": torch.__version__,
+                         "torch_cuda": torch.version.cuda},
             "history": history,
         }
         (out / f"run_record_{ctype}.json").write_text(json.dumps(record, indent=2, default=float))
