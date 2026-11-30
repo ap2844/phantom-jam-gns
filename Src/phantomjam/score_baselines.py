@@ -7,6 +7,7 @@ Row "B5" is the monotone drift ensemble, NOT the registered Baseline 5.
 """
 from __future__ import annotations
 
+import argparse
 import tomllib
 from pathlib import Path
 
@@ -38,11 +39,21 @@ def load_pred(path: Path, col: str) -> pd.DataFrame:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--extra", action="append", default=[], metavar="LABEL|CSV|COLUMN",
+                    help="also score this D_hat file (repeatable)")
+    ap.add_argument("--only-extra", action="store_true", help="score only the --extra files")
+    ap.add_argument("--out", default="pass1_v4_recomputed.csv", help="file name inside Results/baselines_scores")
+    args = ap.parse_args()
+    sources = {} if args.only_extra else dict(SOURCES)
+    for item in args.extra:
+        label, path, col = item.split("|")
+        sources[label] = (ROOT / path, col)
     cfg = tomllib.loads((ROOT / "Configs" / "eval.toml").read_text())
     ev = pd.read_parquet(EVENTS)
     test = ev[(ev["split"] == "test") & ev["scored"].astype(bool) & ev["D"].notna()].copy()
     rows = []
-    for name, (path, col) in SOURCES.items():
+    for name, (path, col) in sources.items():
         pred = load_pred(path, col)
         s = score_v2(pred, test, n_boot=int(cfg["n_boot"]), seed=int(cfg.get("seed", 0)))
         o = s.loc["overall"] if "overall" in s.index else s.iloc[0]
@@ -51,7 +62,7 @@ def main() -> None:
                      "mae": o["mae"], "mae_lo": o["mae_lo"], "mae_hi": o["mae_hi"]})
     res = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    res.to_csv(OUT / "pass1_v4_recomputed.csv", index=False)
+    res.to_csv(OUT / args.out, index=False)
     print(res.round(3).to_string(index=False))
 
 
