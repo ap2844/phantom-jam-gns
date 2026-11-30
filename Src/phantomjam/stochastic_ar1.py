@@ -1,4 +1,21 @@
-"""AR(1) acceleration-noise extension for the Phantom Jam drift model."""
+"""AR(1) acceleration-noise extension for the Phantom Jam drift model.
+
+The deterministic drift model remains unchanged:
+    a_t = f_theta(gap_t, dv_t, v_t)
+
+The stochastic replay adds a controller-specific AR(1) residual:
+    eps_{t+1} = rho * eps_t + eta_t
+    eta_t ~ Normal(0, sigma_eta**2)
+    a_t = f_theta(...) + eps_t
+
+Fit parameters using TRAINING chunks only. Each chunk is a dict with:
+    v: observed follower speeds, shape [T]
+    a_drift: deterministic drift predictions evaluated at recorded states,
+             shape [T-1] (or [T], in which case the final value is ignored)
+
+The Kalman state is [latent_speed, eps]. Speed observations have fixed
+standard deviation 0.02 m/s, matching Configs/baselines.toml.
+"""
 
 from __future__ import annotations
 
@@ -63,6 +80,7 @@ def kalman_loglikelihood(
     for chunk in chunks:
         v_obs, a_drift = _validate_chunk(chunk, dt)
 
+        # State z_t = [latent follower speed, AR(1) acceleration residual].
         F = np.array([[1.0, dt], [0.0, rho]], dtype=np.float64)
         H = np.array([[1.0, 0.0]], dtype=np.float64)
         Q = np.array([
@@ -71,6 +89,8 @@ def kalman_loglikelihood(
         ], dtype=np.float64)
         R = r_obs
 
+        # The first measured speed initializes latent speed. The AR(1)
+        # residual starts in its stationary distribution.
         z = np.array([v_obs[0], 0.0], dtype=np.float64)
         P = np.diag([
             r_obs,
@@ -78,6 +98,7 @@ def kalman_loglikelihood(
         ])
 
         for k in range(len(a_drift)):
+            # Known deterministic acceleration is an input to the speed state.
             z = F @ z + np.array([dt * a_drift[k], 0.0])
             P = F @ P @ F.T + Q
 
@@ -95,6 +116,7 @@ def kalman_loglikelihood(
             K = (P @ H.T)[:, 0] / S
             z = z + K * innovation
 
+            # Joseph form is numerically safer than (I-KH)P.
             I_KH = np.eye(2) - np.outer(K, H[0])
             P = I_KH @ P @ I_KH.T + np.outer(K, K) * R
             P = 0.5 * (P + P.T)
@@ -141,6 +163,7 @@ def fit_ar1_kalman(
 
         return 1e100 if not np.isfinite(ll) else -ll
 
+    # Several deterministic starting points reduce sensitivity to a poor start.
     starts = [
         (0.97, np.log(0.02)),
         (0.985, np.log(0.05)),
