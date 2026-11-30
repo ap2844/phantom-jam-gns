@@ -96,3 +96,64 @@ Source: `*_scores_amendment3_test.csv` and `D_hat_ensemble_scores_amendment3_tes
 10. Slides.
 11. HANDOFF for Person 3: checkpoints, seeds, config with weight decay explicit, the noise-off drift readout.
 12. Investigate the two golden-hash test failures.
+
+## 5. Update, session 2 (1 Dec 2026, branch `person2/baselines`)
+
+Decisions applied: `Results/events_v4/summary.md` restored to its committed version; local `main` fast-forwarded to `origin/main` (`f2c6031`); the two untracked AR(1) files were backed up outside the repo (`%USERPROFILE%\Documents\phantomjam_local_backup\`) and origin's code kept. Docstring and comments were added on top in a comment-only commit (`1b0170d`, diff checked: only comment and docstring lines, 4 AR(1) tests pass from the repo root). `baselines_12.py` committed unchanged (`c1584c7`). Nothing was trained.
+
+### 5.1 Baseline 5 status
+
+**B5: not built to registered spec; retrain needed.** The registered Baseline 5 is an unconstrained cf-stability MLP, 3-64-64-1 tanh, one model per controller type, seed 0, settings in `Configs/baselines.toml`. What exists is a `MonotoneAccelerationMLP` 5-seed ensemble. No replay code for it is in git (only its outputs). The Pass 1 verdict file `baseline5_pass1_verdict.json` therefore describes the monotone ensemble, not Baseline 5. It must not be cited as Baseline 5.
+
+### 5.2 Main model, early run
+
+The existing monotone runs (`Results/models/baseline5_cf_stability_mlp/`, commit `de1cacc`, `train.py`, `training_data.py`) are relabelled **"main model, early run: deterministic monotone drift, MSE, no AR(1)"**. Spearman 0.832 (see 5.4). Not the final main model: no AR(1) noise, no Kalman objective, no 60 s rollout, no margin readout.
+
+### 5.3 Colab route
+
+Colab work runs as manual scripts: the script is written in the repo, the owner runs it in Colab, and outputs are saved to Google Drive. Reason: Windows Application Control blocks the colab-mcp launcher (and executables built in temp folders). `colab-mcp` stays registered but unused. No Windows security setting is changed.
+
+### 5.4 Pass 1 recomputed (v4 pooled AstaZero test, 84 pairs, 21 events)
+
+Code: `Src/phantomjam/score_baselines.py` (new, calls `score_v2`; 1000 resamples of whole events within vehicle x setting strata, seed 0, from `Configs/eval.toml`). Output: `Results/baselines_scores/pass1_v4_recomputed.csv`. D_hat files are the committed ones; `baselines_12.py` also re-ran (B1, B2) with no diff in tracked outputs.
+
+| Predictor | Spearman | 95% interval | MAE (95% interval) |
+| --- | --- | --- | --- |
+| B1 type only | 0.611 | 0.531 to 0.674 | 0.264 (0.252 to 0.278) |
+| B2 short gap | 0.443 | 0.316 to 0.567 | 0.208 (0.188 to 0.231) |
+| B3 IDM | 0.697 | 0.584 to 0.796 | 0.111 (0.098 to 0.122) |
+| B4 IDM + AR(1), mean of 20 seeds | 0.097 | -0.045 to 0.231 | 0.121 (0.105 to 0.137) |
+| monotone drift ensemble (not registered B5) | 0.832 | 0.742 to 0.900 | 0.051 (0.045 to 0.058) |
+
+Point estimates and MAE match the earlier reported values exactly. B1 to B4 intervals match exactly. For the monotone ensemble the interval differs slightly from the stored file (stored 0.749 to 0.903; recomputed 0.742 to 0.900). The recomputed one is stable under row order and split filtering; the cause of the stored one is not known (the code that produced it is not in the repo). The D_hat values themselves could not be regenerated (no replay code in git); the scoring starts from the committed D_hat.
+
+### 5.5 Golden-hash tests (2 failing)
+
+Both tests (`test_v1_and_v2_outputs_unchanged_byte_for_byte` in `test_events_v3.py`, `test_v1_v2_v3_unchanged_byte_for_byte` in `test_events_v4.py`) hash the output of the extraction code on one **synthetic scenario** (`scenario()`: five simulated cars, seeded noise, no real data). `canonical()` writes each output table with `DataFrame.to_csv(float_format="%.12g")` and feeds the text to SHA-256; GOLDEN_V1, V2 (events.py, events_v2.py) and V3 (events_v3.py) are the expected hashes.
+
+Cause: **line endings, not data or library numerics.** On Windows `to_csv` returns text with `\r\n`, the goldens were made with `\n`. With `lineterminator="\n"` all three hashes (V1, V2, V3) match exactly, so the extracted tables are byte-identical in content with the pinned numpy 2.5.5, pandas 3.1.1, scipy 1.18.1. The tests were not edited. (Fix, for the owner of the tests: pass `lineterminator="\n"` in `canonical()`.)
+
+### 5.6 Baseline 4 (IDM + AR(1)): fit and per-pair spread
+
+Fitted by Kalman likelihood on training chunks (`ar1_parameters.json`; observation noise 0.02 m/s):
+
+| Type | rho | sigma (m/s^2 per step) | stationary SD of xi = sigma / sqrt(1 - rho^2) |
+| --- | --- | --- | --- |
+| human | 0.9969 | 0.0529 | 0.67 m/s^2 |
+| ACC-min | 0.9973 | 0.0611 | 0.84 m/s^2 |
+| ACC-max | 0.9968 | 0.0338 | 0.42 m/s^2 |
+
+Per test pair, mean and SD of D_hat over noise seeds 0 to 19: `Results/baselines_scores/b4_per_pair_seed_stats.csv` (also min, max and the B3 D_hat). Summary: SD across seeds per pair has median 0.15, mean 0.21, max 0.77 (human mean 0.29, ACC-min 0.19, ACC-max 0.12). The spread of the 20-seed means across pairs is SD 0.095, and the standard error of one 20-seed mean is about 0.034, so about a third of the between-pair variance of the B4 score is leftover sampling noise. Mean D_hat is 1.083 for B4 against 1.002 for B3.
+
+Why B4 scores far below B3 (0.097 against 0.697), read from the files and `idm_ar1_replay.py`:
+1. The residual is large and slow. With rho near 0.997 (correlation time about 33 s) the AR(1) state acts as a nearly constant acceleration offset of 0.4 to 0.8 m/s^2 over a 5 s to 80 s replay. The replay draws that state from the stationary distribution at the start of every pair, independently of the recorded situation.
+2. That offset is larger than the drift differences B3 ranks on (B3 D_hat has SD 0.057 across pairs). The noise term, not the IDM, then sets how deep the simulated dip is.
+3. Noise also biases D upward (deeper minimum), so the ranking of pairs is mixed with a random draw per pair. Individual seeds score only -0.01 to 0.36; averaging 20 seeds lifts it to 0.097, not to B3's level.
+4. The fitted sigma and rho are estimated on IDM residuals, which contain IDM misfit (a systematic, slowly varying error), not only driver noise. That likely inflates rho and sigma. This last point is a reading, not tested here.
+
+### 5.7 Known issues (added)
+
+- The committed `Results/events_v4/summary.md` has an extra column in the ZalaZONE v2 row ("4 | 0"). The file is frozen, so this is noted, not edited.
+- B5 scoring and replay code for the MLP is not in git (see 5.1, 5.4).
+- `Docs/model_spec.md` (untracked, 4,929 bytes) was left untouched and uncommitted; it still disagrees with the tracked `Docs/model_spec` (3.11).
+- Untracked and not committed: `Src/phantomjam/ar1_noise.py` (empty file), `test_monotone_mlp.py` (repo root), `Results/smoke_test/`.
