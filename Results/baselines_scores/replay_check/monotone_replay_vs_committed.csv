@@ -1,0 +1,12 @@
+column,max_abs_diff,mean_abs_diff
+D_hat_seed_0,1.5359941984982584e-08,3.1627892540414272e-09
+D_hat_seed_1,2.3703628171389823e-08,6.861434889836646e-09
+D_hat_seed_2,1.0482078982576581e-08,2.7453769614803137e-09
+D_hat_seed_3,2.766674156440274e-08,4.448065981681248e-09
+D_hat_seed_4,1.5432451760943877e-08,3.4694786712897664e-09
+D_hat_ensemble,9.960025471045242e-09,1.9927825170441506e-09
+nonpositive_gaps_seed_0,0.0,0.0
+nonpositive_gaps_seed_1,0.0,0.0
+nonpositive_gaps_seed_2,0.0,0.0
+nonpositive_gaps_seed_3,0.0,0.0
+nonpositive_gaps_seed_4,0.0,0.0
