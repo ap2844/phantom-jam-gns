@@ -157,3 +157,69 @@ Why B4 scores far below B3 (0.097 against 0.697), read from the files and `idm_a
 - B5 scoring and replay code for the MLP is not in git (see 5.1, 5.4).
 - `Docs/model_spec.md` (untracked, 4,929 bytes) was left untouched and uncommitted; it still disagrees with the tracked `Docs/model_spec` (3.11).
 - Untracked and not committed: `Src/phantomjam/ar1_noise.py` (empty file), `test_monotone_mlp.py` (repo root), `Results/smoke_test/`.
+
+## 6. Update, session 3 (1 Dec 2026, branch `person2/baselines`)
+
+### 6.1 How D_hat is defined for noise-carrying models (verbatim quotes, task 2)
+
+- `Docs/prereg.md:188` (7.4): "D̂ is deterministic for baselines 3 and 5 and for our model's drift (noise off). For baseline 4 it is the mean of D over noise seeds 0 to 19."
+- `Docs/prereg.md:176`: Baseline 4, "20 noise seeds (0 to 19)".
+- `Configs/baselines.toml:27-28`: `deterministic = ["baseline3_idm", "baseline5_cf_stability_mlp", "our_model"]   # our model: drift only, noise off`; `stochastic = { baseline4_idm_ar1 = "mean of D over noise seeds 0..19" }`. Also `:76-78`: `n_seeds = 20`, `seed_start = 0`, `dhat = "mean of D over the 20 noise seeds"`.
+- `Docs/prereg_rationale.md:302`: "Deterministic for baselines 3 and 5 and our model's drift; mean over 20 noise seeds for baseline 4."
+- `HANDOFF.md:299`: "Deterministic for 3, 5 and our drift; mean over seeds 0 to 19 for baseline 4."
+- Reading: "mean over seeds" is a mean of per-seed D (the D of each noisy replay), not the D of a mean trajectory. This applies to Baseline 4 only. For the main model the registered D_hat is the drift-only replay, noise off.
+- AR(1) state initialisation at replay start: **not covered** in the prereg, amendments, rationale, `baselines.toml` or `HANDOFF.md`. (The only start rule is "initial gap and speed are the recorded values", `baselines.toml:15`.) Our B4 code draws the state from the stationary distribution (section 5.6); that is a code choice, not a registered one.
+- Noise seeds for the main model: **not covered** (it is replayed noise-off). Pass 2 uses "five training seeds (seeds 0 to 4)", `Docs/prereg.md:163`, which is training seeds, not noise seeds.
+- R4, R5, closed-loop error: **not covered** anywhere in `Docs/`, `HANDOFF.md`, `Configs/` (searched for R4, R5, closed-loop, human vs ACC, headway order).
+- Main model's training objective: `HANDOFF.md:312` only lists "the AR(1) noise head with observation noise 0.02 m/s, the likelihood, the integrator, the training data ..." as contents of `Docs/model_spec.md`, to be written. No objective is fixed in the prereg, amendments, rationale or config. Baseline 5's loss is fixed (`prereg.md:177`, `baselines.toml:105-108`): one-step acceleration MSE plus rollout loss, weight 1, 50 steps, 256 segments, warm-up 30.
+
+### 6.2 Golden-hash helper (task 3)
+
+`canonical()` in `Tests/test_events_v3.py` (v4 test imports it) now passes `lineterminator="\n"` to `to_csv`; nothing else changed. Full suite: **80 passed, 0 failed** (was 78 of 80). With the new `Tests/test_mlp_replay.py` (3 tests) the suite is 83 passed. Commit `86ad34f`.
+
+### 6.3 `mlp_replay.py` (task 4)
+
+`Src/phantomjam/mlp_replay.py` replays the recorded leader for any `mu(gap, dv, v)` checkpoint. It calls `idm_replay.replay_event_pair` (same windows, R2 rule, integrator, clipping); `idm_replay.simulate_pair` got an optional `accel_fn` argument, default unchanged (B3 D_hat recomputed on all 84 pairs: max abs difference 0.0 against the committed file).
+
+Regenerated D_hat for the 15 monotone checkpoints and the 5-seed mean, against `baseline5_dhat_amendment3_test.csv` (84 pairs; `Results/baselines_scores/replay_check/monotone_replay_vs_committed.csv`):
+
+| Column | max abs diff | mean abs diff |
+| --- | --- | --- |
+| D_hat_seed_0 | 1.5e-8 | 3.2e-9 |
+| D_hat_seed_1 | 2.4e-8 | 6.9e-9 |
+| D_hat_seed_2 | 1.0e-8 | 2.7e-9 |
+| D_hat_seed_3 | 2.8e-8 | 4.4e-9 |
+| D_hat_seed_4 | 1.5e-8 | 3.5e-9 |
+| D_hat_ensemble (mean of per-seed D_hat) | 1.0e-8 | 2.0e-9 |
+| nonpositive_gaps_seed_0 to 4 | 0 | 0 |
+
+So the committed D_hat is reproducible from git at float32 precision. Rescored with `score_baselines.py` (`--only-extra`): committed and regenerated both give 0.832, interval 0.742 to 0.900 (MAE 0.051, 0.045 to 0.058).
+
+**The interval gap is explained.** The stored file (`D_hat_ensemble_scores_amendment3_test.csv`, 0.7485 to 0.9030, MAE 0.0446 to 0.0577) is reproduced to all four endpoints by `score_v2` with **bootstrap seed 42**. `Configs/eval.toml` says seed 0, which gives 0.7419 to 0.8998. Seeds 1 and 2 give other values (`interval_seed_diagnosis.csv`). Row order, split filtering and the strata were ruled out. The stored interval used a non-registered seed; 0.742 to 0.900 is the registered one. Point estimate and MAE unaffected.
+
+Unit tests: `Tests/test_mlp_replay.py` replays a known IDM through the generic path and matches `idm_replay` D_hat to 1e-12 (and the non-positive gap count); two more check a checkpoint round trip for both network classes.
+
+### 6.4 Within-type Spearman (task 5, EXPLORATORY, not Pass 1)
+
+`Src/phantomjam/within_type_exploratory.py` -> `Results/baselines_scores/within_type_exploratory.csv`. Point estimates only; per-type event counts are tiny (ACC-max 2 events, human 4, ACC-min 15), so no intervals. B1 skipped (constant within a type).
+
+| Predictor | ACC-max (8 pairs, 2 events) | ACC-min (60, 15) | human (16, 4) | pooled (84, 21) |
+| --- | --- | --- | --- | --- |
+| B2 short gap | 0.786 | -0.034 | 0.306 | 0.443 |
+| B3 IDM | 0.857 | 0.539 | 0.976 | 0.697 |
+| B4 IDM + AR(1) | 0.643 | 0.281 | 0.747 | 0.097 |
+| monotone ensemble | 0.952 | 0.683 | 0.888 | 0.832 |
+
+### 6.5 Registered Baseline 5 training (task 6)
+
+Implemented: `Src/phantomjam/unconstrained_mlp.py` (3-64-64-1 tanh, no constraints; raw `[gap, dv, v]` in, release convention `dv = v - v_lead` applied after standardisation), `Src/phantomjam/train_baseline5.py` (reuses `train.train_one_model` through a new optional `model_factory`, default unchanged; `training_data` unchanged; every setting read from `Configs/baselines.toml`; seed 0, one model per type; writes `{type}_seed_0.pt/.csv` and `run_record_{type}.json` with config, seed, git commit, history, runtime).
+
+Timing: 1 epoch, human, CPU (8 torch threads): **20.6 s** (300 steps plus validation). Per-epoch cost is the same for every type (fixed batch and rollout size). The monotone runs stopped after 78, 91 and 32 epochs (201 in total, about 70 min); the worst case at 100 epochs each is about 105 min. Both exceed the 60 min limit, so **nothing was trained locally**. `Results/models/baseline5_registered/` does not exist yet.
+
+Next: run `Jobs/colab/train_baseline5.py` in Colab (needs a `GITHUB_TOKEN` secret and `pairs.parquet` on Drive; takes the Drive path as its argument; outputs go to Drive). Copy the three `.pt` and `run_record_*.json` files into `Results/models/baseline5_registered/`, then run `mlp_replay` and `score_baselines --only-extra`. A GPU run may differ slightly from a CPU run; the run record names the device. The Colab script was syntax-checked only, not run.
+
+### 6.6 Still open
+
+- R4, R5, closed-loop error and the main model's objective and AR(1) start rule need written definitions (6.1).
+- Stored B5 verdict file and interval used bootstrap seed 42; the registered seed-0 scores are in `pass1_v4_recomputed.csv`.
+- Untracked and untouched: `Docs/model_spec.md`, `Src/phantomjam/ar1_noise.py` (empty), `test_monotone_mlp.py`, `Results/smoke_test/`. Stash `10eec88` left alone.
