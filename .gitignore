@@ -40,3 +40,8 @@ Thumbs.db
 !/Results/models/baseline4_idm_ar1/
 !/Results/models/baseline4_idm_ar1/*.csv
 !/Results/models/baseline4_idm_ar1/*.parquet
+
+# Allow Baseline 5 results
+!/Results/models/baseline5_cf_stability_mlp/
+!/Results/models/baseline5_cf_stability_mlp/*.csv
+!/Results/models/baseline5_cf_stability_mlp/*.parquet
