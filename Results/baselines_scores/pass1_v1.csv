@@ -1,0 +1,23 @@
+version,analysis,predictor,key,group,n_events,n_pairs,n_grow,n_die,auroc,bacc,auroc_lo,auroc_hi,auroc_n_boot_valid,bacc_lo,bacc_hi,bacc_n_boot_valid,n_excluded,status_auroc,status,note
+v1,registered analysis,B1 type only,B1,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B1 type only,B1,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B2 short gap,B2,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B2 short gap,B2,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B3 IDM,B3,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B3 IDM,B3,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B4 IDM + AR(1) (mean of D over noise seeds 0-19),B4,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,B4 IDM + AR(1) (mean of D over noise seeds 0-19),B4,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"B5 registered (unconstrained cf-stability MLP, seed 0)",B5reg,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"B5 registered (unconstrained cf-stability MLP, seed 0)",B5reg,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early (mean of 5 per-seed D_hat; primary, D3)",main_mean,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early (mean of 5 per-seed D_hat; primary, D3)",main_mean,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 0",main_s0,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 0",main_s0,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 1",main_s1,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 1",main_s1,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 2",main_s2,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 2",main_s2,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 3",main_s3,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 3",main_s3,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 4",main_s4,overall,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test
+v1,registered analysis,"main model early, seed 4",main_s4,ACC-min,11.0,44.0,44.0,0.0,,,,,0.0,,,0.0,0.0,not evaluable (one class),ok,reported alongside; v4 is the primary test

@@ -325,3 +325,31 @@ Nothing was trained, replayed, scored or tested on the PC; new files were only s
 
 - Run the smoke cell, then the full cell (`Jobs/colab/README.md`). The job appends its own summary below as 8.4.
 - The untracked local `Results/models/baseline5_registered/` (partial CPU run of session 4: human finished, ACC-min stopped at epoch 8) must be moved aside before pulling the job's commit.
+
+### 8.4 Colab run 20261130T220506Z (written by the job)
+
+Full report: `Docs/colab_run_20261130T220506Z.md`. Clone HEAD `a172c33`, GPU NVIDIA L4, torch 2.14.1+cu130.
+
+Gates: raw files and pair table pass; events v1 to v4 pass; pytest 127 passed (pass); B3 replay max diff 0.0; monotone checkpoints max diff 2.2e-08.
+
+Registered B5 trained (seed 0): human 19 epochs (best 9); ACC-min 58 epochs (best 48); ACC-max 91 epochs (best 81).
+
+Pass 1, v4 pooled test (84 pairs, 21 events):
+
+| predictor | Spearman | 95% interval | MAE |
+| --- | --- | --- | --- |
+| B1 type only | 0.611 | 0.531 to 0.674 | 0.264 |
+| B2 short gap | 0.443 | 0.316 to 0.567 | 0.208 |
+| B3 IDM | 0.697 | 0.584 to 0.796 | 0.111 |
+| B4 IDM + AR(1) (mean of D over noise seeds 0-19) | 0.097 | -0.045 to 0.231 | 0.121 |
+| B5 registered (unconstrained cf-stability MLP, seed 0) | 0.863 | 0.812 to 0.907 | 0.041 |
+| main model early (mean of 5 per-seed D_hat; primary, D3) | 0.832 | 0.742 to 0.900 | 0.051 |
+| main model early, seed 0 | 0.840 | 0.758 to 0.905 | 0.051 |
+| main model early, seed 1 | 0.827 | 0.738 to 0.895 | 0.052 |
+| main model early, seed 2 | 0.830 | 0.737 to 0.899 | 0.052 |
+| main model early, seed 3 | 0.824 | 0.738 to 0.894 | 0.052 |
+| main model early, seed 4 | 0.843 | 0.758 to 0.908 | 0.051 |
+
+Amendment 3 verdict: **not passed** (lower bound > 0: True; beats: {'B1': True, 'B2': True, 'B3': True, 'B4': True, 'B5reg': False}).
+
+v1 to v3 scores (reported alongside), within-type, closed-loop error, R4 and R5 (exploratory): see the full report and `Results/baselines_scores/`, `Results/closed_loop/`, `Results/exploratory/`.
