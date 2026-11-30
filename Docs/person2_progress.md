@@ -223,3 +223,75 @@ Next: run `Jobs/colab/train_baseline5.py` in Colab (needs a `GITHUB_TOKEN` secre
 - R4, R5, closed-loop error and the main model's objective and AR(1) start rule need written definitions (6.1).
 - Stored B5 verdict file and interval used bootstrap seed 42; the registered seed-0 scores are in `pass1_v4_recomputed.csv`.
 - Untracked and untouched: `Docs/model_spec.md`, `Src/phantomjam/ar1_noise.py` (empty), `test_monotone_mlp.py`, `Results/smoke_test/`. Stash `10eec88` left alone.
+
+## 7. Update, session 4 (1 Dec 2026, branch `person2/baselines`)
+
+### 7.1 Registered Baseline 5 launched (task 1)
+
+Started on CPU as a detached hidden process (seed 0, all three types, settings from `Configs/baselines.toml`), from the repo root in PowerShell:
+
+```
+$env:PYTHONPATH = "<repo>\Src"
+Start-Process .venv\Scripts\python.exe -ArgumentList "-u","-m","phantomjam.train_baseline5","--out","Results/models/baseline5_registered" -RedirectStandardOutput Results\models\baseline5_registered\train.log -RedirectStandardError Results\models\baseline5_registered\train.err.log -WindowStyle Hidden
+```
+
+`PYTHONPATH=Src` is needed because the venv has no editable install. Progress: `Get-Content Results\models\baseline5_registered\train.log -Tail 3` (one line per epoch). It writes `{type}_seed_0.pt/.csv` and `run_record_{type}.json` as each type ends; the `.log` files are git-ignored. Early epochs were slower than the 20 s timed in 6.5 because other jobs shared the CPU.
+
+### 7.2 D2 check: does the early run match the spec? (task 2)
+
+Evidence: `train.py`, `training_data.py`, `monotone_mlp.py` at `de1cacc` (since then only `train.py` changed, by an optional `model_factory` argument with unchanged default; `Configs/` unchanged since `de1cacc`), the 15 checkpoints and histories, and a rebuild of the datasets from the pair table.
+
+| Spec requirement | Early run | Result |
+| --- | --- | --- |
+| Training split only | all gradient-training rows have base split `train`; train, validation and test row sets are disjoint for every type (0 overlap) | match |
+| Normalisation from training data only | `input_mean` and `input_std` in all 15 checkpoints equal the statistics recomputed on the gradient-training rows (rtol 1e-6) | match |
+| Seeds 0 to 4 | checkpoints for seeds 0 to 4, every type | match |
+| Adam, lr 1e-3, batch 4096, 300 steps, patience 10, clip 10, weight decay 0, rollout 50 steps, 256 segments, weight 1 | read from `Configs/baselines.toml` by `train.py`; weight decay passed to Adam explicitly | match |
+| float32 | state-dict dtype float32 | match |
+| Early stopping on `2019-07-04_platoon8` | only for ACC-min. Platoon8 holds no human or ACC-max rows, so human early-stops on the last 15% of platoon3 and ACC-max on the last 15% of the training part of platoon4, 60 s buffer, both taken out of training | **mismatch with the old spec text; match with `Configs/baselines.toml`**. Spec section 2.2 corrected |
+| Max 100 epochs | ACC-min seeds 1 and 3 ran all 100 epochs (best epochs 91 and 95); the other 13 stopped early | note: those two may not have fully converged |
+| Device | checkpoints were saved from CUDA tensors; no run record names the device | note: a CPU rerun would differ at float precision |
+| Run record (config, commit, versions) | none; only `.pt` (with history) and `.csv` | gap in documentation, not in training |
+
+Row counts (train / validation / test): human 50,334 / 7,337 / 49,714; ACC-min 224,014 / 37,744 / 115,559; ACC-max 24,000 / 2,400 / 13,172. Reading: D2 holds with the early-stopping sets as registered for Baseline 5; the early run is the main model's drift.
+
+### 7.3 Spec (task 3)
+
+`git mv Docs/model_spec Docs/model_spec.md`; the untracked short draft is backed up at `%USERPROFILE%\Documents\phantomjam_local_backup\model_spec_untracked_draft.md`. Edits: section 2.2 (validation sets as registered); section 4 (two-stage objective, D1); section 5 (early run is the main model's drift, D2; new 5.1 Pass 1 seed-mean rule with the post-hoc disclosure, D3); section 6 (AR(1) fitted on drift residuals, R12 flag); section 8 (margin and peak-gain procedure, D4, IDM targets, C3 caveat); new section 13 "Changes from the design page". Status line still "Proposed". Commit `9e974f9`.
+
+### 7.4 Monotonicity test, 15 checkpoints (task 4)
+
+`Tests/test_monotone_checkpoints.py`: for each seed and type, autograd derivative signs on a 21 x 21 x 21 grid over that type's training range of (gap, dv, v) plus every training state; da/ds >= 0, da/ddv >= 0, da/dv <= 0 (tolerance 1e-12, double). 15 of 15 pass. Skipped when the pair table or checkpoints are absent.
+
+### 7.5 `margin.py` (task 5)
+
+`Src/phantomjam/margin.py`: margin, transfer gain, peak gain on 0 < w < sqrt(-2m); autograd derivatives for torch models, closed-form IDM; equilibrium root by Brent in the 5th to 95th percentile gap band; speed bins from `Configs/stats.toml` and `Results/stats/stats.json` (bins of at least 600 rows; v_e = mean speed of the type's rows in the bin). `Tests/test_margin.py` (6 tests): the IDM with v0 30, T 1.0, s0 2, b 1.5, delta 4 at gap 5.45 m and speed 3.454 m/s reproduces the derivative sets of Checks c3 and c5 (a = 1.0: m = -0.110, f_s 0.3666, f_v -0.3668, f_dv 0.5170; a = 2.5: m = +0.254), and gives peak gain 1.0392 at 0.316 rad/s with cut-off 0.468 rad/s. The IDM parameters were recovered from those derivative sets (`Checks/` does not state them); v0 barely matters. Autograd equals the closed form to 1e-9.
+
+Full suite: **104 passed** (83 before, plus 6 margin tests and 15 checkpoint tests).
+
+Early-run margin curves: `Results/main_model_early/margin_curves.csv` (170 rows). All with the C3 caveat (MSE training biases m toward stable, so the true m is probably more negative):
+
+- ACC-min (15 bins): m < 0 in every seed from 4 to 32 m/s; 0 to 2 m/s is stable (m +0.015 to +0.027); 2 to 4 m/s is mixed (-0.011 to +0.010). From 4 to 32 m/s m ranges -0.032 to -0.139, deepest at 6 to 10 m/s (about -0.10 to -0.14); peak gains 1.05 to 1.9, highest at 18 to 22 m/s. Seeds agree on the sign except in the 2 to 4 bin.
+- ACC-max (6 bins with an equilibrium, 14 to 26 m/s): m is -0.007 to -0.011 in every seed, peak gain about 1.13 to 1.15. Unstable, but only just. The 26 to 28 bin has no equilibrium in the band.
+- Human (bins 12 to 26 m/s with an equilibrium): m is -0.001 to -0.004, close to marginal; from 22 m/s up it is -0.001 to 0.000, and at 24 to 26 m/s three seeds give m about 0 on the stable side. Equilibrium gaps are 29 to 68 m, at the top of the band, where f_s is of order 1e-4. No equilibrium in the band for 0 to 2 and 26 to 30 m/s (all seeds), and for some seeds at 12 to 14 and 24 to 26. Peak gains up to 1.16.
+- No derivative sign constraint is active in any seed (smallest |f_s| 7e-5, |f_v| 6e-4, |f_dv| 0.10), but f_s for human and ACC-max is close to zero, so m there is small and sensitive.
+- 30 of the 170 type-seed-bin entries have no equilibrium in the band (rows with s_e = "no equilibrium in band"); the other 140 have one.
+
+### 7.6 Stage 2: AR(1) on drift residuals (task 6)
+
+`Src/phantomjam/fit_ar1_drift.py`: setting as in `stochastic_ar1.py` (state latent speed and xi, speed observation noise 0.02 m/s, xi started in its stationary law). The drift is evaluated at recorded gap, dv and speed in double precision over training chunks only; no chunk was dropped. The Kalman covariance recursion does not depend on the data, so it is computed once per (rho, sigma) and shared by all chunks; the result is asserted equal to `stochastic_ar1.kalman_loglikelihood` before fitting. Optimiser, starts and bounds (rho 0.94 to 0.998) are those of `fit_ar1_kalman`. Output: `Results/main_model_early/ar1_parameters.csv` (15 rows).
+
+| Type | rho (seed range) | sigma | stationary SD (m/s^2) | rho at bound | R12 |
+| --- | --- | --- | --- | --- | --- |
+| human | 0.9800 to 0.9801 | 0.0392 to 0.0393 | 0.197 to 0.198 | no | no |
+| ACC-min | 0.9858 to 0.9862 | 0.0365 to 0.0369 | 0.220 to 0.222 | no | no |
+| ACC-max | 0.9894 to 0.9896 | 0.0228 to 0.0230 | 0.158 to 0.160 | no | no (0.0005 under the 0.99 trigger) |
+
+Baseline 4 (IDM residuals) had rho 0.997 and stationary SD 0.42 to 0.84; the monotone drift leaves a smaller and less persistent residual.
+
+### 7.7 Still open
+
+- Registered Baseline 5 run in progress; replay and Pass 1 follow when it ends.
+- R4, R5, closed-loop error, the AR(1) start rule for a noise-on replay.
+- `Results/models/baseline5_cf_stability_mlp/` still carries the Baseline 5 name; `baseline5_pass1_verdict.json` in it is wrong (bootstrap seed 42, ensemble) and must not be cited.
+- `.gitignore` gained an allow rule for `Results/main_model_early/*.csv`.
