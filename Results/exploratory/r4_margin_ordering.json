@@ -1,0 +1,37 @@
+{
+ "main model early (seeds 0-4)": {
+  "cases": 30,
+  "min_below_max": 30,
+  "share": 1.0,
+  "speed_bins": [
+   "14-16",
+   "16-18",
+   "18-20",
+   "20-22",
+   "22-24",
+   "24-26"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "B5 registered (seed 0), READOUT ONLY": {
+  "cases": 5,
+  "min_below_max": 3,
+  "share": 0.6,
+  "speed_bins": [
+   "14-16",
+   "16-18",
+   "20-22",
+   "22-24",
+   "26-28"
+  ],
+  "seeds": [
+   0
+  ]
+ }
+}

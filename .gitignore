@@ -45,3 +45,17 @@ Thumbs.db
 !/Results/models/baseline5_cf_stability_mlp/
 !/Results/models/baseline5_cf_stability_mlp/*.csv
 !/Results/models/baseline5_cf_stability_mlp/*.parquet
+
+# Allow main model (early run) margin and AR(1) tables
+!/Results/main_model_early/
+!/Results/main_model_early/*.csv
+
+# Allow the outputs the Person 2 Colab job commits (Jobs/colab/person2_job.py, stage S8)
+!/Results/models/baseline5_registered/
+!/Results/models/baseline5_registered/*.csv
+!/Results/baselines_scores/
+!/Results/baselines_scores/*.csv
+!/Results/closed_loop/
+!/Results/closed_loop/*.csv
+!/Results/exploratory/
+!/Results/exploratory/*.csv

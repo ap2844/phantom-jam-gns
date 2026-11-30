@@ -1,0 +1,11 @@
+pair_set,quantity,estimate,lo,hi,n_pairs,n_events
+scored_with_D (primary reading),"median D, human",0.9769283341221484,0.9305976491143959,0.9983894214288288,26,7
+scored_with_D (primary reading),"median D, ACC-min",1.134223011726403,1.1220939923663518,1.1534587625566313,188,47
+scored_with_D (primary reading),"median D, ACC-max",1.047967185291672,0.9914933549251408,1.0995972672291336,20,5
+scored_with_D (primary reading),"median D difference, human minus ACC-min",-0.15729467760425453,-0.2030263934899704,-0.13098603671025483,214,54
+scored_with_D (primary reading),"median D difference, human minus ACC-max",-0.07103885116952369,-0.14024965596499328,-0.005921245239866826,46,12
+labelled_1.05 (sensitivity),"median D, human",0.9457760319701809,0.9457760319701809,0.9457760319701809,17,7
+labelled_1.05 (sensitivity),"median D, ACC-min",1.1565387936065261,1.1465909291095455,1.1662336473415813,155,46
+labelled_1.05 (sensitivity),"median D, ACC-max",1.0995972672291336,1.0995972672291336,1.0995972672291336,13,5
+labelled_1.05 (sensitivity),"median D difference, human minus ACC-min",-0.21076276163634522,-0.2204576153714004,-0.20081489713936462,172,53
+labelled_1.05 (sensitivity),"median D difference, human minus ACC-max",-0.15382123525895275,-0.15382123525895275,-0.15382123525895275,30,12
