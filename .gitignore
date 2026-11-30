@@ -45,3 +45,7 @@ Thumbs.db
 !/Results/models/baseline5_cf_stability_mlp/
 !/Results/models/baseline5_cf_stability_mlp/*.csv
 !/Results/models/baseline5_cf_stability_mlp/*.parquet
+
+# Allow main model (early run) margin and AR(1) tables
+!/Results/main_model_early/
+!/Results/main_model_early/*.csv
