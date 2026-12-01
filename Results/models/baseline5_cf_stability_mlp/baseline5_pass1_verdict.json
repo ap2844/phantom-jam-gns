@@ -1,0 +1,77 @@
+{
+  "judged_on": "overall",
+  "lower_bound_above_0": true,
+  "beats": {
+    "baseline1": true,
+    "baseline2": true,
+    "baseline3": true,
+    "baseline4": true
+  },
+  "passed": true,
+  "reason": null,
+  "within_type": {
+    "ACC-max": {
+      "judged": false,
+      "n_units": 2,
+      "n_pairs": 8,
+      "spearman": 0.9523809523809524,
+      "spearman_lo": 0.9523809523809524,
+      "spearman_hi": 1.0,
+      "mae": 0.05410841313334046,
+      "mae_lo": 0.043223811465024325,
+      "mae_hi": 0.06499301480165659,
+      "auroc_reported": false,
+      "auroc": null,
+      "auroc_lo": null,
+      "auroc_hi": null,
+      "baselines": {
+        "baseline1": "undefined",
+        "baseline2": 0.7857142857142858,
+        "baseline3": 0.8571428571428572,
+        "baseline4": 0.6428571428571429
+      }
+    },
+    "ACC-min": {
+      "judged": false,
+      "n_units": 15,
+      "n_pairs": 60,
+      "spearman": 0.6834676298971938,
+      "spearman_lo": 0.5075311727212687,
+      "spearman_hi": 0.8267059458683429,
+      "mae": 0.058001903351639655,
+      "mae_lo": 0.04961884498326016,
+      "mae_hi": 0.06562801314371262,
+      "auroc_reported": false,
+      "auroc": null,
+      "auroc_lo": null,
+      "auroc_hi": null,
+      "baselines": {
+        "baseline1": "undefined",
+        "baseline2": -0.0335093081411503,
+        "baseline3": 0.5388163378716311,
+        "baseline4": 0.2806335093081412
+      }
+    },
+    "human": {
+      "judged": false,
+      "n_units": 4,
+      "n_pairs": 16,
+      "spearman": 0.888235294117647,
+      "spearman_lo": 0.7857142857142858,
+      "spearman_hi": 1.0,
+      "mae": 0.025773174041870142,
+      "mae_lo": 0.017683140680582514,
+      "mae_hi": 0.0355051436262911,
+      "auroc_reported": false,
+      "auroc": null,
+      "auroc_lo": null,
+      "auroc_hi": null,
+      "baselines": {
+        "baseline1": "undefined",
+        "baseline2": 0.3058823529411765,
+        "baseline3": 0.976470588235294,
+        "baseline4": 0.7470588235294118
+      }
+    }
+  }
+}

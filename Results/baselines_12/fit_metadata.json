@@ -1,0 +1,22 @@
+{
+  "dataset": "Data\\processed\\astazero\\events_v4.parquet",
+  "fit_split": "train",
+  "evaluation_split": "test",
+  "baseline1": {
+    "type_growth_rates": {
+      "ACC-max": 0.75,
+      "ACC-min": 0.9782608695652174,
+      "human": 0.5
+    },
+    "pooled_growth_rate": 0.9339622641509434,
+    "formula": "D_hat = 0.5 + p"
+  },
+  "baseline2": {
+    "h_star": 1.2291556053440509,
+    "training_balanced_accuracy": 0.8275613275613276,
+    "training_pairs_used": 106,
+    "formula": "D_hat = h_star / h_prefall",
+    "minimum_follower_speed_mps": 2.0
+  },
+  "test_pairs": 84
+}

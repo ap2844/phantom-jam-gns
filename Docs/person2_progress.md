@@ -1,0 +1,98 @@
+# Person 2 progress tracker
+
+Audit date: 1 Dec 2026. Method: read-only audit of `origin/main` (checked out in a separate worktree), the local working copy, and the test suite. Nothing was trained, no data or code was changed. Status words: planned, implemented, executed, tested, validated. "Validated" means checked against an independent reference or the prereg; nothing here reaches it yet.
+
+## 1. Repo identity
+
+| Item | Value |
+| --- | --- |
+| Remote | `origin` = github.com/subhisabharwal/phantom-jam-gns (fetch and push) |
+| Branch | `main` |
+| Local HEAD at audit start | `e65026d` "Add baseline 1-4 results and evaluation outputs" |
+| `origin/main` | `c73df05` "Add AR1 stochastic acceleration module and tests" |
+| Local vs remote | Local `main` is **4 commits behind** `origin/main` (0 ahead). The local tracking ref was stale until `git fetch`. |
+| Uncommitted local state | `M Results/events_v4/summary.md`; untracked `Docs/model_spec.md`, `Results/smoke_test/`, `Src/phantomjam/{ar1_noise,baselines_12,stochastic_ar1,test_stochastic_ar1}.py`, `test_monotone_mlp.py`; one stash `10eec88` |
+
+| Commit | Exists | Ancestor of local HEAD (`e65026d`) | Ancestor of `origin/main` |
+| --- | --- | --- | --- |
+| `293d578` Person 1 freeze ("Person 2 start section, slide 15 count, X2 note") | yes | **yes** | yes |
+| `de1cacc` Baseline 5 trained models and histories | yes, after fetch (absent locally before) | **no** | yes |
+| `c73df05` AR(1) stochastic module and tests | yes, after fetch (absent locally before) | **no** | yes |
+
+Reading: the freeze `293d578` is an ancestor of both, so everything built so far sits on the frozen data and rules. `de1cacc` and `c73df05` are on the remote only; the local copy has not seen Baseline 5 or the committed AR(1) module until it is pulled. A plain `git pull` will stop on the untracked local `stochastic_ar1.py` and `test_stochastic_ar1.py` (the local `stochastic_ar1.py` has 201 lines, the committed one 216).
+
+Data present locally: `Data/processed/astazero/pairs.parquet` (539,147 x 16, 29,340,629 bytes) and `events_v4.parquet`.
+
+## 2. Status
+
+| Component | Present | Executed | Tested | Evidence |
+| --- | --- | --- | --- | --- |
+| Setup and tests | yes | executed | tested (83 of 85 pass; 2 pre-existing failures, see 3.6) | pytest run 1 Dec 2026 on `c73df05`, CPU, Python 3.12.10, pinned numpy 2.5.5 / pandas 3.1.1 / scipy 1.18.1, torch 2.15.0+cpu |
+| B1 type only | yes | executed | not tested (no unit test) | `Results/baselines_12/baseline1_*`; script `Src/phantomjam/baselines_12.py` is **untracked, not on origin** |
+| B2 short gap | yes | executed | not tested | `Results/baselines_12/baseline2_*`, `fit_metadata.json` (h* 1.229); same untracked script |
+| B3 IDM | yes | executed | not tested | `Src/phantomjam/idm.py`, `idm_replay.py`; `Results/models/baseline3_idm/` (params, D_hat, scores) |
+| B4 IDM + AR(1) | yes | executed | not tested | `Src/phantomjam/idm_ar1.py`, `idm_ar1_replay.py`; `Results/models/baseline4_idm_ar1/` |
+| B5 MLP training | yes, 15 checkpoints | executed | not tested | `Src/phantomjam/train.py`, `training_data.py`; `Results/models/baseline5_cf_stability_mlp/*.pt`, commit `de1cacc`. **Architecture does not match its config, see 3.1** |
+| D_hat replay, B1, B2 | yes (formula on h or type share) | executed | not tested | `D_hat` columns in `baseline{1,2}_predictions_test.csv`, 84 pairs |
+| D_hat replay, B3 | yes | executed | not tested | `baseline3_dhat_amendment3_test.csv`, 84 pairs, v4 rule R2 |
+| D_hat replay, B4 | yes | executed | not tested | `baseline4_dhat_amendment3_test.csv`, 84 pairs, per-seed columns |
+| D_hat replay, B5 | outputs only | executed | not tested | `baseline5_dhat_amendment3_test.csv`. **No replay code for the MLP is in the repo**, so it cannot be rerun from git |
+| Pass 1 Spearman, B1 | yes | executed (v4 only) | tested via `score_v2` tests | overall 0.611 [0.531, 0.674]; constant within type, so within-type Spearman is undefined |
+| Pass 1 Spearman, B2 | yes | executed (v4 only) | as above | overall 0.443 [0.316, 0.567] |
+| Pass 1 Spearman, B3 | yes | executed (v4 only) | as above | overall 0.697 [0.584, 0.796] |
+| Pass 1 Spearman, B4 | yes | executed (v4 only) | as above | overall 0.097 [-0.045, 0.231] (mean over seeds) |
+| Pass 1 Spearman, B5 | yes | executed (v4 only) | as above | overall 0.832 [0.749, 0.903] (5-seed ensemble mean); `baseline5_pass1_verdict.json` says passed |
+| `model_spec.md` | yes, two versions | n/a | n/a | implemented, not validated. Tracked `Docs/model_spec` (no extension, 15,875 bytes) and untracked `Docs/model_spec.md` (4,929 bytes) differ; the short one lists optimiser, rollout and seed policy as "not frozen" |
+| Margin readout and unit test (IDM m = -0.110, +0.254) | no | not executed | not tested | no margin code in `Src/`. The two values appear only in synthetic Checks (`c3`, `c5`). **planned** |
+| Monotone drift MLP | yes | executed (as the B5 networks) | tested, partly | `Src/phantomjam/monotone_mlp.py`; `test_monotone_mlp.py` passes but checks one randomly initialised network at 5 points, not every controller model or trained checkpoint, as the spec asks |
+| AR(1) integration | module only | not executed with a drift | module tested | `Src/phantomjam/stochastic_ar1.py` (sampler, Kalman likelihood, `stochastic_acceleration`), 4 unit tests on synthetic data; not called by `train.py` or any replay. **implemented, not integrated** |
+| Kalman likelihood | yes, two copies | executed for B4 (IDM residuals) | unit-tested only for the standalone copy | `idm_ar1.py` (used for B4, rho 0.997, sigma 0.05 to 0.06) and `stochastic_ar1.py` (not yet run on data) |
+| 60 s rollout | no | not executed | not tested | training rollout horizon is 50 steps (5 s). No 60 s code. **planned** |
+| Main-model training (5 seeds) | not separate | see 3.1 | not tested | the five-seed monotone-MLP runs exist but are filed as Baseline 5. No run with AR(1) or the Kalman objective. |
+| Pass 1 for the main model | no | not executed as a separate model | n/a | see 3.1 |
+| R5 human vs ACC | no | not executed | not tested | no definition of R5 or R4 in the repo (`Docs/`, `HANDOFF.md`, `Configs/`); needs the team's definition |
+| R4 headway ordering | no | not executed | not tested | as above |
+| Closed-loop error | no | not executed | not tested | not in repo |
+| Slides | no Person 2 slides | n/a | n/a | only Person 1's `Docs/viva/progress_deck.pptx` and `viva_21nov.pptx` |
+| HANDOFF for Person 3 | no | n/a | n/a | `HANDOFF.md` is Person 1's handoff to Person 2. Person 3's needs (weight decay as an explicit setting, 5 seeds, checkpoints) are in its last section |
+
+### Pass 1 numbers (v4, pooled AstaZero test, 84 pairs from 21 events)
+
+| Predictor | Spearman | 95% interval (events resampled) | MAE |
+| --- | --- | --- | --- |
+| B1 type only | 0.611 | 0.531 to 0.674 | 0.264 |
+| B2 short gap | 0.443 | 0.316 to 0.567 | 0.208 |
+| B3 IDM | 0.697 | 0.584 to 0.796 | 0.111 |
+| B4 IDM + AR(1) | 0.097 | -0.045 to 0.231 | 0.121 |
+| B5 "cf-stability MLP" (monotone, 5-seed mean) | 0.832 | 0.749 to 0.903 | 0.051 |
+
+Source: `*_scores_amendment3_test.csv` and `D_hat_ensemble_scores_amendment3_test.csv`. No AUROC (7 dying pairs, small-type rule not met, X1). I did not recompute any score; these are read from the committed files.
+
+## 3. Discrepancies between the reported work and the repo
+
+3.1 **Baseline 5 is not the cf-stability MLP.** `train.py` builds `MonotoneAccelerationMLP` (softplus-positive weights, input sign flip) for every Baseline 5 checkpoint, and the `.pt` files hold `layer*.raw_weight` parameters. `Configs/baselines.toml` defines Baseline 5 as an unconstrained 3-64-64-1 tanh MLP with no monotonicity. So either the checkpoints are the main model's drift (noise off) under a Baseline 5 name, or the baseline was trained wrongly. This matters for Pass 1: if B5 is the drift of the main model, "model beats B5" is a comparison of the model with itself. Needs a decision before any further training; it is not a change I made.
+3.2 **Five seeds and an ensemble, not one deterministic model.** Config has `seed = 0` and lists B5 as deterministic. `train.py` trains seeds 0 to 4 per type, and the reported D_hat is the mean over the five. Per-seed scores are committed (`D_hat_seed_*_scores_amendment3_test.csv`).
+3.3 **B4 was scored with Spearman, not accuracy/F1/AUROC.** The repo has Spearman, MAE and intervals for B1 to B5 on the v4 test set. I found no accuracy/F1 output. If a ChatGPT report said otherwise, it does not match these files.
+3.4 **Event-level D_hat and Spearman exist only for the v4 test set.** Nothing for v3, v2 or the registered analysis, which `HANDOFF.md` asks to be reported alongside. No scores on the secondary datasets.
+3.5 **The 84-pair test set is the v4 pooled test set.** Checked against `events_v4.parquet`: 84 scored pairs with D, 21 events, labels 63 grow / 7 die / 14 dead band. Every baseline's prediction file has exactly the same 84 (event, position) keys.
+3.6 **Two tests fail, before and after Person 2's work.** `test_v1_and_v2_outputs_unchanged_byte_for_byte` (`test_events_v3.py`) and `test_v1_v2_v3_unchanged_byte_for_byte` (`test_events_v4.py`) fail on a golden hash. They fail identically at the freeze `293d578` (78 of 80 pass there), with the pinned versions, on Windows. `HANDOFF.md` says 80 pass. Not investigated; likely a platform effect on the synthetic hash, but I have not shown that.
+3.7 **Code that produced results is missing from git.** B1 and B2 (`baselines_12.py`) are untracked; no script in the repo produces `baseline5_dhat_*.csv` or `baseline5_pass1_verdict.json`. These results cannot be regenerated from a clone.
+3.8 **Frozen result file modified locally.** `Results/events_v4/summary.md` has 18 lines deleted in the working copy (the v1 to v3 and other-campaign rows); the same deletion sits in the stash. It is not committed. A rebuild must restore it byte for byte (pickup check).
+3.9 **IDM parameters at bounds.** B3 ACC-min has `v0` at 45 and `b` at 5; human `s0` at 0.5 (`report_params_at_bound` is on, so this is reported, not an error). B4's rho is 0.997, close to the upper end of the 0.94 to 0.998 range the spec mentions.
+3.10 **Environment.** Pinned versions run only in a venv inside the project folder; a venv in the Windows temp folder is blocked by an Application Control policy on numpy's DLLs. The system Python (numpy 2.4.6, pandas 3.0.3) also runs the suite and gives the same two failures.
+3.11 **Two spec files.** `Docs/model_spec` (tracked, extensionless) and `Docs/model_spec.md` (untracked) disagree in detail; the project convention and `HANDOFF.md` name `Docs/model_spec.md`.
+
+## 4. Remaining work, in order
+
+1. Decide what Baseline 5 is (3.1). Either retrain it as the unconstrained cf-stability MLP per `baselines.toml` and keep the monotone networks as the main model's drift, or record a deviation in `Results/events_v4/deviations.md`.
+2. Pull `origin/main` into the local copy (resolve the two untracked-file clashes), commit the missing scripts (`baselines_12.py`, a B5 replay and scoring script), and restore `Results/events_v4/summary.md`.
+3. Settle one `Docs/model_spec.md` and freeze its open items (optimiser, rollout, seeds, weight decay as an explicit setting) before long runs.
+4. Margin readout `m = 1/2 f_v^2 - f_dv f_v - f_s` with a unit test that reproduces the IDM targets -0.110 and +0.254; margin never in the loss.
+5. Extend the monotone-MLP test to every controller model and to trained checkpoints.
+6. Integrate AR(1): Kalman-likelihood fit on drift residuals (observation noise 0.02 m/s), then the noise-on replay and a 60 s rollout.
+7. Train the main model, five seeds per type, with its own run record (config, seed, commit, history).
+8. Pass 1 for the main model with `score_v2` and `pass1_v2` on v4, and report v3, v2 and registered alongside.
+9. R4 and R5 once their definitions are written down; closed-loop error.
+10. Slides.
+11. HANDOFF for Person 3: checkpoints, seeds, config with weight decay explicit, the noise-off drift readout.
+12. Investigate the two golden-hash test failures.
