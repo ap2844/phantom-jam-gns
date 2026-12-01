@@ -1,0 +1,297 @@
+{
+ "campaign": "cats_platoon",
+ "method": "Speed-noise measurement and leader-only slowdown counts for a campaign (no event, dip, D or label).\n\nNoise, measured on steady-speed stretches of every car's recorded speed, at the file's own sampling\nrate (1 Hz files: the original 1 s samples only, not the 0.1 s interpolation):\n  steady stretch: at least 20 s where the speed stays within a 1 m/s range and above 5 m/s, no\n                  missing sample (stretches are cut into non-overlapping 20 s pieces);\n  sigma_diff:     1.4826 x MAD of the second differences / sqrt(6) (white noise; drift and slow\n                  oscillation cancel);\n  sigma_resid:    SD of the residual from a centred 5 s moving average (catches noise correlated\n                  over a few samples, but also includes real speed hunting).\n  The dataset's noise is the larger of the two medians over all stretches of all cars (fixed before\n  any floor was computed; a floor set too high only removes small dips).\nLeader-only: the platoon leader's slowdowns under event rule v2 (amendment 1, A1, via\nphantomjam.events_v2.classify) per file, with each one's leader depth (start level minus the leader's\nminimum over its A1 window).",
+ "summary": {
+  "steady_pieces": 25,
+  "sigma_diff_median": 0.027237101194877506,
+  "sigma_resid_median": 0.044321094018537295,
+  "sigma_diff_p90": 0.05023731998166423,
+  "sigma_resid_p90": 0.05903720230753645,
+  "noise_mps": 0.044321094018537295,
+  "raw_steps_s": [
+   1.0
+  ],
+  "by_step": {
+   "1.0": {
+    "files": 10,
+    "steady_pieces": 25,
+    "sigma_diff_median": 0.027237101194877506,
+    "sigma_resid_median": 0.044321094018537295,
+    "noise_mps": 0.044321094018537295
+   }
+  },
+  "leader_slowdowns_by_status": {
+   "truncated": 3,
+   "recovering": 9
+  },
+  "leader_depths_v2": [
+   2.0102000000000757,
+   2.1077200000002634,
+   2.1322000000005943,
+   2.735099999999875,
+   2.756199999999989,
+   4.0135599999999805,
+   4.575399999999789,
+   7.8433999999999955,
+   16.80100000000006
+  ]
+ },
+ "files": {
+  "platoon_1.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "2": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.018158067463251312,
+     "sigma_resid_median": 0.03835932090118408
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_2-4.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "2": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.009079033731629419,
+     "sigma_resid_median": 0.036090164865236966
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_5.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "2": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_6-10.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "2": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.018158067463252388,
+     "sigma_resid_median": 0.0358678128689209
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_11-15.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.0453951686581299,
+     "sigma_resid_median": 0.03821084626367517
+    },
+    "2": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.022697584329063873,
+     "sigma_resid_median": 0.04330561466746516
+    },
+    "3": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.012105378308832595,
+     "sigma_resid_median": 0.017549431372894955
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_16-17.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "2": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.016644895174646228,
+     "sigma_resid_median": 0.0405618886723101
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 220.2,
+     "status": "truncated"
+    }
+   ]
+  },
+  "platoon_18-20.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.051447857812547,
+     "sigma_resid_median": 0.05330088531159633
+    },
+    "2": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.018158067463251312,
+     "sigma_resid_median": 0.026806890438840707
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.009079033731626194,
+     "sigma_resid_median": 0.01840134166304137
+    }
+   },
+   "leader_slowdowns": []
+  },
+  "platoon_201.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.03934247950371064,
+     "sigma_resid_median": 0.04073844531197489
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.027237101194877506,
+     "sigma_resid_median": 0.055006817759256775
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 159.1,
+     "status": "recovering",
+     "leader_depth": 2.756199999999989
+    },
+    {
+     "t_fall": 176.3,
+     "status": "truncated"
+    }
+   ]
+  },
+  "platoon_202.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "3": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 117.0,
+     "status": "recovering",
+     "leader_depth": 7.8433999999999955
+    },
+    {
+     "t_fall": 226.0,
+     "status": "recovering",
+     "leader_depth": 2.735099999999875
+    }
+   ]
+  },
+  "platoon_203.csv": {
+   "raw_step_s": 1.0,
+   "cars": {
+    "1": {
+     "steady_pieces": 4,
+     "sigma_diff_median": 0.045395168658130966,
+     "sigma_resid_median": 0.053582220152774876
+    },
+    "3": {
+     "steady_pieces": 4,
+     "sigma_diff_median": 0.03026344577208552,
+     "sigma_resid_median": 0.0656457601991946
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 40.4,
+     "status": "recovering",
+     "leader_depth": 4.0135599999999805
+    },
+    {
+     "t_fall": 94.5,
+     "status": "recovering",
+     "leader_depth": 2.0102000000000757
+    },
+    {
+     "t_fall": 137.1,
+     "status": "recovering",
+     "leader_depth": 4.575399999999789
+    },
+    {
+     "t_fall": 186.0,
+     "status": "recovering",
+     "leader_depth": 2.1322000000005943
+    },
+    {
+     "t_fall": 208.0,
+     "status": "recovering",
+     "leader_depth": 16.80100000000006
+    },
+    {
+     "t_fall": 304.9,
+     "status": "recovering",
+     "leader_depth": 2.1077200000002634
+    },
+    {
+     "t_fall": 406.9,
+     "status": "truncated"
+    }
+   ]
+  }
+ }
+}

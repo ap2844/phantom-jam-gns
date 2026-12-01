@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantomjam"
+version = "0.1.0"
+description = "Learned car-following model, string-stability prediction and a training-noise audit on openACC AstaZero"
+requires-python = ">=3.11"  # tomllib is in the standard library from 3.11
+
+[tool.setuptools.packages.find]
+where = ["Src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["Src"]
+testpaths = ["Tests"]

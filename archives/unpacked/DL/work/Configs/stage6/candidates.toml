@@ -1,0 +1,51 @@
+# Stage 6 candidates: vehicle-conditioned car-following models. NOT RUN.
+# Same loss/optimiser as Stage-1 U-roll (acc + rollout, unconstrained tanh MLP, Adam, clip 10, selection on val_total).
+#
+# V-roll : 12 independent 3-64-64-1 nets, one per (controller type, follower vehicle); normalisation from that slot's train rows.
+#          Compute: 4 nets x 300 steps per "epoch" (= 4x the optimiser steps of a U-roll type fit per epoch; each net sees only its
+#          own vehicle's rows and rollout chunks). 15 type-seed units x 4 = 60 fits per seed set of 5 x 3 types.
+# V-emb  : one net per type, input [z_gap, z_dv, -z_v, onehot(vehicle)] -> 64 -> 64 -> 1 (4737 params vs 4481), all of the type's rows.
+#          Same compute as U-roll (300 steps/epoch).
+# V-ft   : start from the Stage-1 U-roll type net of the same seed (Results/stage1/runs/U-roll/<type>_seed<k>, read-only),
+#          fine-tune per (type, vehicle): <= 30 epochs, patience 5, lr 3e-4, parent's type-level normalisation kept,
+#          selection on the vehicle-filtered val_total; the parent itself (epoch 0) is a candidate checkpoint (include_parent).
+#          In CV the parent is the fold-trained Stage-4 U-roll net (Results/stage4/cv/runs/U-roll), not the full-data one.
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "V-roll"
+model = "v-roll"
+
+[[run]]
+id = "V-emb"
+model = "v-emb"
+
+[[run]]
+id = "V-ft"
+model = "v-ft"
+parent = "U-roll"
+lr = 3.0e-4
+max_epochs = 30
+patience = 5
+include_parent = true
+
+[cv]
+# U-roll CV-dev predictions are NOT refitted: Results/stage4/cv/predictions/U-roll_{seed<k>,ensemble}.csv are the baseline.
+configs = ["V-ft", "V-emb"]   # 2026-12-01 Opus: V-roll dropped from CV (failed test; ~10 h CV cost)

@@ -1,0 +1,48 @@
+{
+  "parameters": [
+    28.981590711572544,
+    2.41841043395868,
+    1.3643762616221482,
+    0.6966653713356613,
+    1.1043122693234908
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.6424165826438182,
+  "n_train_rows": 10163,
+  "n_chunks": 16,
+  "seconds": 0.9732460000086576,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 14,
+  "evaluations": 1125,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "human",
+  "key": [
+    "Audi(A6)",
+    null
+  ],
+  "cv_fold": "2019-07-04_platoon3",
+  "cv_kind": "event_block",
+  "cv_sub": "v2e003",
+  "held_out_event_ids": [
+    "2019-07-04_platoon3_v2e003"
+  ],
+  "validation_source": "time-block validation: 2019-07-04_platoon3",
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 7337
+}

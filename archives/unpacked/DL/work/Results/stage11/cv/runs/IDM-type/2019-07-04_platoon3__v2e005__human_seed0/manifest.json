@@ -1,0 +1,48 @@
+{
+  "parameters": [
+    29.03552332201742,
+    2.0473979042906634,
+    1.9594273018259818,
+    0.7291426983902591,
+    0.5472815864197108
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.5994326620087973,
+  "n_train_rows": 47934,
+  "n_chunks": 75,
+  "seconds": 2.3747316999942996,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 16,
+  "evaluations": 1275,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-type",
+  "controller": "human",
+  "key": [
+    null,
+    null
+  ],
+  "cv_fold": "2019-07-04_platoon3",
+  "cv_kind": "event_block",
+  "cv_sub": "v2e005",
+  "held_out_event_ids": [
+    "2019-07-04_platoon3_v2e005"
+  ],
+  "validation_source": "time-block validation: 2019-07-04_platoon3",
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 3137
+}

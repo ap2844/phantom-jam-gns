@@ -1,0 +1,26 @@
+{
+ "history_policy": {},
+ "lag_policy": [
+  {
+   "split": "test",
+   "events": 84,
+   "lag_prev": 84,
+   "lag_a_at_start": 0,
+   "lag_zero": 0
+  },
+  {
+   "split": "train",
+   "events": 136,
+   "lag_prev": 136,
+   "lag_a_at_start": 0,
+   "lag_zero": 0
+  },
+  {
+   "split": "val",
+   "events": 16,
+   "lag_prev": 16,
+   "lag_a_at_start": 0,
+   "lag_zero": 0
+  }
+ ]
+}

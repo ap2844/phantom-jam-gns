@@ -1,0 +1,207 @@
+{
+ "I1": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 1007.1
+    }
+   ]
+  },
+  "cv": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 3534.0
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 24.2
+    }
+   ]
+  }
+ },
+ "I2": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 658.4
+    }
+   ]
+  },
+  "cv": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 2331.8
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 11.5
+    }
+   ]
+  }
+ },
+ "I3": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 730.8
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 11.6
+    }
+   ]
+  }
+ },
+ "I4": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 3575.9
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 14.4
+    }
+   ]
+  }
+ },
+ "I5": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 5040.6
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 18.1
+    }
+   ]
+  }
+ },
+ "I6": {
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 241.9
+    }
+   ]
+  }
+ },
+ "I7": {
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 6.5
+    }
+   ]
+  }
+ },
+ "I8": {
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 1.9
+    }
+   ]
+  }
+ },
+ "I9": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 623.5
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 14,
+     "rc": 0,
+     "seconds": 4.6
+    }
+   ]
+  }
+ }
+}

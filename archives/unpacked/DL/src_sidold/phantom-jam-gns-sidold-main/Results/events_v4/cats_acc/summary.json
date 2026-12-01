@@ -1,0 +1,76 @@
+{
+ "campaign": "cats_acc",
+ "slowdowns": {
+  "recovering": 47,
+  "truncated": 32,
+  "non_recovering_held": 1
+ },
+ "events_after_merge": 26,
+ "events_by_status": {
+  "needs_dropped_sample": 9,
+  "truncated": 9,
+  "split_boundary": 8
+ },
+ "merged": {
+  "events_with_merge": 12,
+  "slowdowns_absorbed": 22,
+  "longest_window_s": 366.20000000000005,
+  "longest_window_event": "2020-04-26_test0501_33-40_v2e001"
+ },
+ "analysed_events": 0,
+ "pairs": 0,
+ "analysis": "amended analysis (3) (Docs/prereg_amendment_3.md (commit 79e9d06))",
+ "data_quality": {
+  "campaign": "cats_acc",
+  "n_files": 24,
+  "files_excluded_negative_r": 0,
+  "files_with_a_passing_pair": 24,
+  "pairs": 65,
+  "pairs_passing": 54,
+  "pairs_failing_r": 11,
+  "pairs_in_excluded_files": 0,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {},
+ "dip_rule": "R2",
+ "next_slowdown_boundary": true,
+ "floor_mps": 1.5,
+ "dataset_kind": "external (A10)",
+ "sensitivity_no_split": {
+  "events_by_status": {
+   "needs_dropped_sample": 9,
+   "truncated": 9,
+   "analysed": 8
+  },
+  "pairs": 11,
+  "with_D": 11,
+  "labels_105_by_type": {
+   "ACC-max": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "ACC-mid": {
+    "grows": 4,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "ACC-min": {
+    "grows": 2,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "ACC-unknown": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 2
+   },
+   "human": {
+    "grows": 1,
+    "dies": 1,
+    "dead_band": 0
+   }
+  }
+ }
+}

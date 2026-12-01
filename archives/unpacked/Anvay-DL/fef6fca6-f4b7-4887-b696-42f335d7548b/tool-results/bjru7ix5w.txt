@@ -1,0 +1,613 @@
+"""python -m phantomjam.stage6.evaluate --config Configs/stage6/candidates.toml [--out Results/stage6]
+                                       [--vs-stage1 U-roll ...] [--stage1-dir Results/stage1] [--stage4-cv-dir Results/stage4/cv]
+
+Canonical Stage-0 replay (vehicle-aware wrapper) of all events with the full-data nets of every config, scores per split
+(train / val / dev / test) with the Stage-0 score function, seed ensembles, strict paired event bootstrap vs the Stage-1
+per-pair predictions (dev and test) and, when CV fits exist, the leave-one-run-out CV-dev score ("cvdev") of every [cv] config with
+paired CV-dev bootstraps against the Stage-4 U-roll CV-dev predictions (reused, not refitted).
+Within-vehicle diagnostics (vehicle_diagnostics.csv, vehicle_summary.csv): per (controller, vehicle) mean D vs mean D_hat and
+within-vehicle Spearman, for every model and for the U-roll baselines. Incomplete configs / seeds are reported in the notes, never dropped silently.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import pandas as pd
+
+import phantomjam.stage0  # noqa: F401
+from phantomjam.stage0 import compare as cp
+from phantomjam.stage0.common import TYPES, jsonable
+from phantomjam.stage1.evaluate import KEY, SPLITS, _norm, ensemble, md_table
+from phantomjam.stage2.evaluate import load_stage1_preds
+from phantomjam.stage4 import folds as F
+from phantomjam.stage6 import cv as CV
+from phantomjam.stage6 import models as M
+from phantomjam.stage6.common import mean_within_spearman, replay_vehicle, vehicle_table
+from phantomjam.stage6.sweep import OUT, S1_OUT, load_config
+
+S4_CV = Path(__file__).resolve().parents[3] / "Results" / "stage4" / "cv"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="Configs/stage6/candidates.toml")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--stage1-dir", default=str(S1_OUT))
+    ap.add_argument("--stage4-cv-dir", default=str(S4_CV))
+    ap.add_argument("--vs-stage1", action="append", default=None, help="Stage-1 config (repeatable); default U-roll")
+    ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--n-boot-paired", type=int, default=1000)
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    out, s1dir, s4cv = Path(a.out), Path(a.stage1_dir), Path(a.stage4_cv_dir)
+    vs1 = a.vs_stage1 or ["U-roll"]
+    cfg = load_config(a.config)
+    notes: list = []
+    pairs, events, frame = F.load_inputs()
+    (out / "predictions").mkdir(parents=True, exist_ok=True)
+    (out / "cv" / "predictions").mkdir(parents=True, exist_ok=True)
+    meta = events[["event_id", "pair_id", "controller_type", "follower_vehicle", "D", "scored", "split"]]
+    sets = {name: events[events.split.isin(sp)] for name, sp in SPLITS.items()}
+    sets_cv = {"cvdev": sets["dev"]}
+
+    # ------------------------------------------------------------------ full-data predictions
+    preds, labels, seeds_of = {}, {}, {}
+    entries = {r["id"]: r for r in cfg["runs"]}
+    for r in cfg["runs"]:
+        for s in r["seeds"]:
+            parts = {c: M.load_controller(r, out, c, s) for c in TYPES}
+            miss = [c for c, o in parts.items() if o is None]
+            if miss:
+                notes.append(f"SKIPPED {r['id']} seed {s}: missing fits for {miss}")
+                continue
+            preds[(r["id"], s)] = _norm(replay_vehicle(M.build_system(r, parts), pairs, events))
+            labels[(r["id"], s)] = r["id"]
+            seeds_of.setdefault(r["id"], []).append(s)
+    ens = {}
+    for cid, ss in seeds_of.items():
+        ens[(cid, "ens")] = ensemble([preds[(cid, s)] for s in ss])
+        labels[(cid, "ens")] = f"{cid} seed-mean ensemble (n={len(ss)})"
+    allp = {**preds, **ens}
+    for k, p in allp.items():
+        name = f"{k[0]}_seed{k[1]}" if k[1] != "ens" else f"{k[0]}_ensemble"
+        meta.merge(p, on=KEY, how="left", validate="one_to_one").to_csv(out / "predictions" / f"{name}.csv", index=False)
+
+    # ------------------------------------------------------------------ CV-dev predictions
+    folds = F.build_folds(events, frame)
+    cvp, cv_seeds = {}, {}
+    cv_ids = cfg["cv"].get("configs", [])
+    for cid in cv_ids:
+        r = entries[cid]
+        for s in r["seeds"]:
+            p = CV.cv_predictions(r, s, out, folds, pairs, events, notes)
+            if p is not None:
+                cvp[(cid, s)] = _norm(p)
+                cv_seeds.setdefault(cid, []).append(s)
+        if cid in cv_seeds:
+            cvp[(cid, "ens")] = ensemble([cvp[(cid, s)] for s in cv_seeds[cid]])
+        else:
+            notes.append(f"CV config {cid}: no complete seed")
+    for k, p in cvp.items():
+        name = f"{k[0]}_seed{k[1]}" if k[1] != "ens" else f"{k[0]}_ensemble"
+        meta.merge(p, on=KEY, how="inner", validate="one_to_one").to_csv(out / "cv" / "predictions" / f"{name}.csv", index=False)
+
+    # ------------------------------------------------------------------ baselines (read-only)
+    base_full, base_cv = {}, {}
+    seed_keys = sorted({k[1] for k in allp}, key=str)
+    for nm in vs1:
+        for sk in seed_keys:
+            p = load_stage1_preds(s1dir, nm, sk)
+            if p is not None:
+                base_full[(nm, sk)] = p
+        if not any(k[0] == nm for k in base_full):
+            notes.append(f"Stage-1 comparator '{nm}': no prediction files in {s1dir / 'predictions'}")
+    cv_base_name = "U-roll"          # Stage-4 CV-dev U-roll predictions are the baseline (not refitted)
+    for sk in sorted({k[1] for k in cvp}, key=str):
+        p = load_stage1_preds(s4cv, cv_base_name, sk)
+        if p is not None:
+            base_cv[(cv_base_name, sk)] = p.merge(sets["dev"][KEY], on=KEY, how="inner")
+    if cvp and not base_cv:
+        notes.append(f"CV baseline {cv_base_name}: no prediction files in {s4cv / 'predictions'}")
+
+    # ------------------------------------------------------------------ scores
+    rows = []
+    for k, p in allp.items():
+        for sname, ev in sets.items():
+            extra = {"config_id": k[0], "seed": "ensemble" if k[1] == "ens" else k[1], "split": sname}
+            rows.extend(cp.table_rows(labels[k], p.merge(ev[KEY], on=KEY, how="inner"), ev, a.n_boot, extra))
+    for k, p in cvp.items():
+        extra = {"config_id": k[0], "seed": "ensemble" if k[1] == "ens" else k[1], "split": "cvdev"}
+        rows.extend(cp.table_rows(f"{k[0]} CV-dev (leave-one-run-out)", p.merge(sets["dev"][KEY], on=KEY, how="inner"),
+                                  sets["dev"], a.n_boot, extra))
+    summary = pd.DataFrame(rows)
+    summary.to_csv(out / "summary.csv", index=False)
+
+    # ------------------------------------------------------------------ vehicle diagnostics
+    vt = []
+    for k, p in allp.items():
+        for sname in ("dev", "test"):
+            vt.append(vehicle_table(p, sets[sname], labels[k]).assign(config_id=k[0], seed="ensemble" if k[1] == "ens" else k[1], split=sname))
+    for k, p in cvp.items():
+        vt.append(vehicle_table(p, sets["dev"], f"{k[0]} CV-dev").assign(config_id=k[0], seed="ensemble" if k[1] == "ens" else k[1], split="cvdev"))
+    for (nm, sk), p in base_full.items():
+        for sname in ("dev", "test"):
+            vt.append(vehicle_table(p, sets[sname], f"stage1:{nm}").assign(config_id=f"stage1:{nm}", seed="ensemble" if sk == "ens" else sk, split=sname))
+    for (nm, sk), p in base_cv.items():
+        vt.append(vehicle_table(p, sets["dev"], f"stage4 CV {nm}").assign(config_id=f"stage4cv:{nm}", seed="ensemble" if sk == "ens" else sk, split="cvdev"))
+    vdf = pd.concat(vt, ignore_index=True) if vt else pd.DataFrame()
+    vdf.to_csv(out / "vehicle_diagnostics.csv", index=False)
+    vsum = []
+    if len(vdf):
+        for (cfgid, seed, split), g in vdf.groupby(["config_id", "seed", "split"], sort=False):
+            vsum.append(mean_within_spearman(g).assign(config_id=cfgid, seed=seed, split=split))
+    vsum = pd.concat(vsum, ignore_index=True) if vsum else pd.DataFrame()
+    vsum.to_csv(out / "vehicle_summary.csv", index=False)
+
+    # ------------------------------------------------------------------ paired bootstraps
+    paired = []
+
+    def pb(model_cfg, sk, a_df, b_df, split, ev, comp_label, model_label):
+        ent = {"model": model_label, "model_config": model_cfg, "seed": "ensemble" if sk == "ens" else sk,
+               "comparator": comp_label, "split": split}
+        try:
+            req = cp.required_events(ev)[KEY]
+            res = cp.paired_bootstrap(ev, a_df.merge(req, on=KEY, how="inner"), b_df.merge(req, on=KEY, how="inner"),
+                                      model_label, comp_label, n_boot=a.n_boot_paired)
+            ent.update(groups=res["groups"], n_boot=res["n_boot"], bootstrap_seed=res["seed"], status="ok")
+        except cp.PairedKeyError as exc:
+            ent.update(status="UNAVAILABLE", reason=str(exc))
+        paired.append(ent)
+
+    for cid, ss in seeds_of.items():
+        for sk in ss + ["ens"]:
+            ma = preds[(cid, sk)] if sk != "ens" else ens[(cid, "ens")]
+            for split in ("dev", "test"):
+                for nm in vs1:
+                    if (nm, sk) in base_full:
+                        pb(cid, sk, ma, base_full[(nm, sk)], split, sets[split],
+                           f"stage1:{nm} " + ("ensemble" if sk == "ens" else f"seed{sk}"), labels[(cid, sk)])
+    for cid in cv_ids:
+        for sk in sorted(cv_seeds.get(cid, []), key=str) + (["ens"] if (cid, "ens") in cvp else []):
+            if (cv_base_name, sk) in base_cv:
+                pb(cid, sk, cvp[(cid, sk)], base_cv[(cv_base_name, sk)], "cvdev", sets["dev"],
+                   f"stage4 CV {cv_base_name} " + ("ensemble" if sk == "ens" else f"seed{sk}"), f"{cid} CV-dev")
+    (out / "paired_bootstrap.json").write_text(json.dumps(jsonable(paired), indent=1, allow_nan=False), encoding="utf-8")
+    prow = []
+    for e in paired:
+        for g, r in (e.get("groups") or {}).items():
+            prow.append({"model_config": e["model_config"], "seed": e["seed"], "comparator": e["comparator"],
+                         "split": e["split"], "group": g, "n_pairs": r["n_pairs"],
+                         "spearman_model": r["spearman_a"], "spearman_comp": r["spearman_b"],
+                         "spearman_diff": r["spearman_diff"], "spearman_diff_lo": r["spearman_diff_lo"],
+                         "spearman_diff_hi": r["spearman_diff_hi"], "mae_diff": r["mae_diff"],
+                         "mae_diff_lo": r["mae_diff_lo"], "mae_diff_hi": r["mae_diff_hi"]})
+    pdf = pd.DataFrame(prow)
+    pdf.to_csv(out / "paired_summary.csv", index=False)
+
+    # ------------------------------------------------------------------ markdown
+    L = ["# Stage 6 summary (vehicle-conditioned models)", "",
+         f"Config: `{a.config}`. Vehicle-aware canonical numpy replay (events_v4), Stage-0 score function, n_boot={a.n_boot} / "
+         f"{a.n_boot_paired} (paired). Splits: train, val, dev, test, `cvdev` = out-of-fold dev (stage-4 folds).", ""]
+    if notes:
+        L += ["## Notes", ""] + [f"- {n}" for n in notes] + [""]
+    ok = summary[summary.score_status.astype(str).eq("available")] if len(summary) else summary
+    for sname in ("dev", "cvdev", "test"):
+        if not len(ok) or not (ok.split == sname).any():
+            continue
+        L += [f"## Seed-mean of per-seed scores, split = {sname}", ""]
+        per = ok[(ok.split == sname) & (ok.seed.astype(str) != "ensemble")]
+        agg = (per.groupby(["config_id", "group"], sort=False)
+               .agg(n_seeds=("seed", "nunique"), spearman_mean=("spearman", "mean"), spearman_min=("spearman", "min"),
+                    spearman_max=("spearman", "max"), mae_mean=("mae", "mean")).reset_index())
+        e = ok[(ok.split == sname) & (ok.seed.astype(str) == "ensemble")][["config_id", "group", "spearman", "mae"]]
+        agg = agg.merge(e.rename(columns={"spearman": "ens_spearman", "mae": "ens_mae"}), on=["config_id", "group"], how="left")
+        for g in ("overall", "human", "ACC-min", "ACC-max"):
+            L += [f"### {g}", "", md_table(agg[agg.group == g], ["config_id", "n_seeds", "spearman_mean", "spearman_min",
+                                                               "spearman_max", "mae_mean", "ens_spearman", "ens_mae"],
+                                           {"mae_mean": "{:.4f}", "ens_mae": "{:.4f}"}), ""]
+    if len(vdf):
+        L += ["## Within-vehicle diagnostics (ensembles), ACC-min", ""]
+        sel = vdf[(vdf.seed.astype(str) == "ensemble") & (vdf.controller == "ACC-min")]
+        L += [md_table(sel, ["split", "config_id", "vehicle", "n_pairs", "mean_D", "mean_Dhat", "bias", "spearman_within"]), ""]
+        if len(vsum):
+            s2 = vsum[(vsum.seed.astype(str) == "ensemble")]
+            L += ["Mean within-vehicle Spearman (ensembles):", "",
+                  md_table(s2, ["split", "config_id", "controller", "mean_within_vehicle_spearman"]), ""]
+    L += ["## Paired bootstrap, pooled (model - comparator)", ""]
+    if len(pdf):
+        L += [md_table(pdf[pdf.group == "overall"],
+                       ["model_config", "seed", "comparator", "split", "n_pairs", "spearman_diff", "spearman_diff_lo",
+                        "spearman_diff_hi", "mae_diff", "mae_diff_lo", "mae_diff_hi"],
+                       {"mae_diff": "{:+.4f}", "mae_diff_lo": "{:+.4f}", "mae_diff_hi": "{:+.4f}"}), ""]
+    (out / "summary.md").write_text("\n".join(L), encoding="utf-8")
+    print(f"evaluate done in {time.time() - t0:.0f}s: {len(summary)} score rows, {len(paired)} paired comparisons; notes={len(notes)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+=====MODELS
+"""Loading fitted Stage-6 nets from run directories and assembling replay systems."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from phantomjam.stage0.common import TYPES
+from phantomjam.stage1.evaluate import load_net
+from phantomjam.stage1.nets import AccNet, BoundNet
+from phantomjam.stage6 import emb as E
+from phantomjam.stage6.common import VEHICLES, ClassSystem, EmbSystem
+from phantomjam.stage6.train import is_complete, run_dir, slot_name
+
+
+def load_emb(d: Path) -> E.BoundEmbSlot:
+    z = np.load(Path(d) / "params.npz")
+    net = E.EmbNet(z["input_mean"], z["input_std"], np.float32)
+    return E.BoundEmbSlot(net, {k: z[k].astype(np.float32) for k in E.KEYS})
+
+
+def load_mlp(d: Path) -> BoundNet:
+    return load_net(Path(d))
+
+
+def slot_dirs(entry: dict, root: Path, controller: str, seed: int, prefix: str = ""):
+    """{vehicle or None: run dir} for one (config, controller, seed)."""
+    if entry["model"] == "v-emb":
+        return {None: run_dir(root, entry["id"], prefix + slot_name(controller, None, seed))}
+    return {v: run_dir(root, entry["id"], prefix + slot_name(controller, v, seed)) for v in VEHICLES}
+
+
+def load_controller(entry: dict, root: Path, controller: str, seed: int, prefix: str = ""):
+    """Per-controller fitted object or None when any needed fit is missing.
+    v-emb -> BoundEmbSlot ; v-roll / v-ft -> {vehicle: BoundNet}."""
+    dirs = slot_dirs(entry, root, controller, seed, prefix)
+    if not all(is_complete(d) for d in dirs.values()):
+        return None
+    if entry["model"] == "v-emb":
+        return load_emb(dirs[None])
+    return {v: load_mlp(d) for v, d in dirs.items()}
+
+
+def build_system(entry: dict, parts: dict):
+    """parts {controller: object from load_controller} -> replay system taking c in 0..11."""
+    if entry["model"] == "v-emb":
+        return EmbSystem(dict(parts))
+    return ClassSystem({(c, v): f for c, per in parts.items() for v, f in per.items()})
+
+
+def type_shared_system(nets: dict) -> ClassSystem:
+    """12 slots all pointing at one net per type (== the plain stage-1 type system)."""
+    return ClassSystem({(c, v): nets[c] for c in nets for v in VEHICLES})
+=====COMMON
+"""Vehicle bookkeeping, per-(type, vehicle) data splits, the 12-slot replay system and the replay wrapper.
+
+Class index c = type_index * 4 + vehicle_index (0..11), type order = stage0 TYPES, vehicle order = VEHICLES.
+Nothing here modifies stage0: `replay_vehicle` calls stage0 `replay_events` with every event relabelled to the first
+controller type (so stage0 passes c == 0 for every row) and a model shim that ignores that c and uses a per-row class
+vector looked up from the events (same row order as stage0's batch: successfully extracted events in event order).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+import phantomjam.stage0  # noqa: F401
+from phantomjam.stage0.common import TYPES
+from phantomjam.stage0.replay_np import event_series, replay_events
+from phantomjam.stage1 import data as D
+
+VEHICLES = ("Audi(A6)", "BMW(X5)", "Mercedes(AClass)", "Tesla(Model3)")
+VEH_SHORT = {"Audi(A6)": "Audi", "BMW(X5)": "BMW", "Mercedes(AClass)": "Mercedes", "Tesla(Model3)": "Tesla"}
+N_VEH = len(VEHICLES)
+N_CLASSES = len(TYPES) * N_VEH
+
+
+def class_index(controller: str, vehicle: str) -> int:
+    return TYPES.index(str(controller)) * N_VEH + VEHICLES.index(str(vehicle))
+
+
+def vehicle_ids(frame: pd.DataFrame) -> np.ndarray:
+    """int64 vehicle index per row of a frame with `follower_vehicle` (raises on an unknown vehicle)."""
+    s = frame["follower_vehicle"].astype(str)
+    idx = s.map({v: i for i, v in enumerate(VEHICLES)})
+    if idx.isna().any():
+        raise ValueError(f"unknown follower_vehicle values: {sorted(set(s[idx.isna()]))}")
+    return idx.to_numpy(np.int64)
+
+
+# ------------------------------------------------------------------ per-(type, vehicle) data
+def vehicle_arrays(arr: D.ControllerArrays, vehicle: str, norm: str = "vehicle") -> D.ControllerArrays:
+    """Rows of `arr` (type-level train/val) belonging to one follower vehicle.
+
+    norm = "vehicle": mean/std from this vehicle's train rows (V-roll);  "type": keep the type-level mean/std (V-ft)."""
+    trf = arr.train_frame[arr.train_frame["follower_vehicle"].astype(str) == vehicle]
+    vaf = arr.val_frame[arr.val_frame["follower_vehicle"].astype(str) == vehicle]
+    if trf.empty or vaf.empty:
+        raise ValueError(f"{arr.name}/{vehicle}: empty train ({len(trf)}) or validation ({len(vaf)}) rows")
+    if norm == "vehicle":
+        x = trf[D.INPUT_COLUMNS].to_numpy(np.float64)
+        mean, std = x.mean(0), x.std(0)
+        if not (np.all(np.isfinite(mean)) and np.all(std > 1e-8)):
+            raise ValueError(f"bad input statistics for {arr.name}/{vehicle}")
+        mean, std = mean.astype(np.float32), std.astype(np.float32)
+    elif norm == "type":
+        mean, std = arr.mean, arr.std
+    else:
+        raise ValueError(norm)
+    return D.ControllerArrays(
+        name=f"{arr.name}/{VEH_SHORT[vehicle]}", mean=mean, std=std,
+        Xtr=trf[D.INPUT_COLUMNS].to_numpy(np.float32), ytr=trf["a"].to_numpy(np.float32),
+        Xv=vaf[D.INPUT_COLUMNS].to_numpy(np.float32), yv=vaf["a"].to_numpy(np.float32),
+        train_frame=trf, val_frame=vaf)
+
+
+def slot_counts(arrs: dict, seg_len: int = 81) -> pd.DataFrame:
+    """Row / chunk counts per (type, vehicle) from {type: ControllerArrays}."""
+    rows = []
+    for c, a in arrs.items():
+        for v in VEHICLES:
+            tr = a.train_frame[a.train_frame["follower_vehicle"].astype(str) == v]
+            va = a.val_frame[a.val_frame["follower_vehicle"].astype(str) == v]
+            rows.append({"controller": c, "vehicle": v, "train_rows": len(tr), "val_rows": len(va),
+                         "train_rollout_chunks": len(D.make_chunks(tr, seg_len)),
+                         "val_rollout_chunks": len(D.make_chunks(va, seg_len))})
+    return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ vehicle-aware chunks / segments (V-emb)
+def vehicle_chunks(frame: pd.DataFrame, seg_len: int = 81, dt: float = D.DT):
+    """Same chunks, same order as stage1 data.make_chunks, plus the vehicle index of each chunk."""
+    chunks, veh = [], []
+    for _, g in frame.groupby(["run_id", "chunk_id"], sort=False, observed=True):
+        g = g.sort_values("t")
+        if len(g) < seg_len:
+            continue
+        if not np.allclose(np.diff(g["t"].to_numpy(dtype=np.float32)), dt, atol=0.02):
+            continue
+        v = vehicle_ids(g)
+        if len(set(v.tolist())) != 1:
+            raise ValueError("rollout chunk with several follower vehicles")
+        chunks.append(g[D.ROLLOUT_COLUMNS].to_numpy(dtype=np.float32))
+        veh.append(int(v[0]))
+    return chunks, np.asarray(veh, np.int64)
+
+
+def fixed_segments_v(chunks, veh, seg_len: int = 81, count: int = 256):
+    """stage1 fixed_segments with the vehicle index of every kept segment -> ((m, seg_len, 5), (m,))."""
+    cand, cv = [], []
+    for chunk, v in zip(chunks, veh):
+        last_start = len(chunk) - seg_len
+        if last_start < 0:
+            continue
+        for start in np.linspace(0, last_start, num=min(4, last_start + 1), dtype=int):
+            cand.append(chunk[start:start + seg_len])
+            cv.append(v)
+    if not cand:
+        raise ValueError("No valid rollout segments in validation data")
+    if len(cand) > count:
+        idx = np.linspace(0, len(cand) - 1, count, dtype=int)
+        cand, cv = [cand[i] for i in idx], [cv[i] for i in idx]
+    return np.stack(cand), np.asarray(cv, np.int64)
+
+
+def sample_segments_v(chunks, veh, count, rng, seg_len=81, dtype=np.float32):
+    """stage1 sample_segments (identical rng call order) + vehicle index per segment."""
+    out = np.empty((4, seg_len, count), dtype=dtype)
+    vv = np.empty(count, np.int64)
+    for i in range(count):
+        j = rng.integers(0, len(chunks))
+        chunk = chunks[j]
+        start = rng.integers(0, len(chunk) - (seg_len - 1))
+        out[:, :, i] = chunk[start:start + seg_len, :4].T
+        vv[i] = veh[j]
+    return out, vv
+
+
+# ------------------------------------------------------------------ 12-slot system
+class ClassSystem:
+    """f(x[n,3], c[n] in 0..11) -> a[n]. slots: {(controller, vehicle): callable x[m,3] -> a[m]}.
+
+    Slots that are the SAME object (e.g. one type net shared by all four vehicles) are evaluated in one call over
+    all their rows, so a system whose 4 slots of a type all point to one net equals the stage-0 type system
+    bit-for-bit."""
+
+    def __init__(self, slots: dict):
+        self.slots = dict(slots)
+        groups = {}
+        for (ctl, veh), f in self.slots.items():
+            groups.setdefault(id(f), (f, []))[1].append(class_index(ctl, veh))
+        self._groups = [(f, np.asarray(sorted(cl))) for f, cl in groups.values()]
+
+    def __call__(self, x, c):
+        x = np.asarray(x, dtype=np.float32)
+        c = np.asarray(c)
+        out = np.full(len(x), np.nan, dtype=np.float32)
+        for f, cl in self._groups:
+            m = np.isin(c, cl)
+            if m.any():
+                out[m] = f(x[m])
+        return out
+
+
+class EmbSystem:
+    """Per-type V-emb nets: nets[type](x[m,3], veh[m]) ; c = type*4 + vehicle."""
+
+    def __init__(self, nets: dict):
+        self.nets = nets
+
+    def __call__(self, x, c):
+        x = np.asarray(x, dtype=np.float32)
+        c = np.asarray(c)
+        out = np.full(len(x), np.nan, dtype=np.float32)
+        for ctl, f in self.nets.items():
+            ti = TYPES.index(ctl)
+            m = (c // N_VEH) == ti
+            if m.any():
+                out[m] = f(x[m], (c[m] % N_VEH).astype(np.int64))
+        return out
+
+
+# ------------------------------------------------------------------ replay wrapper
+_CLASS_CACHE: dict = {}
+
+
+def event_classes(pairs, events: pd.DataFrame):
+    """(good, cls): positions of events whose recorded series can be extracted (stage0 batch order) and their
+    class indices (type*4 + vehicle). Cached per event-id tuple."""
+    events = events.reset_index(drop=True)
+    key = (tuple(events.event_id.astype(str)), tuple(events.pair_id.astype(str)), len(pairs))
+    if key not in _CLASS_CACHE:
+        good = []
+        for i, ev in events.iterrows():
+            try:
+                event_series(pairs, ev)
+                good.append(i)
+            except (ValueError, KeyError):
+                pass
+        cls = np.array([class_index(events.controller_type.iloc[i], events.follower_vehicle.iloc[i]) for i in good],
+                       dtype=np.int64)
+        _CLASS_CACHE[key] = (good, cls)
+    return _CLASS_CACHE[key]
+
+
+def replay_vehicle(system, pairs, events: pd.DataFrame, **kw):
+    """Stage-0 canonical replay with the follower vehicle known per event. `system(x, c)` receives c in 0..11."""
+    events = events.reset_index(drop=True)
+    good, cls = event_classes(pairs, events)
+    relabelled = events.copy()
+    relabelled["controller_type"] = TYPES[0]
+
+    def shim(x, c):
+        if len(x) != len(cls):
+            raise RuntimeError("replay batch size does not match the event class lookup")
+        return system(x, cls)
+
+    return replay_events(shim, pairs, relabelled, **kw)
+
+
+# ------------------------------------------------------------------ diagnostics
+def _spearman(a, b):
+    a, b = pd.Series(a), pd.Series(b)
+    if len(a) < 3 or a.nunique() < 2 or b.nunique() < 2:
+        return float("nan")
+    return float(np.corrcoef(a.rank().to_numpy(), b.rank().to_numpy())[0, 1])
+
+
+def vehicle_table(pred: pd.DataFrame, events: pd.DataFrame, label: str = "") -> pd.DataFrame:
+    """Per (controller, vehicle): n, mean D, mean D_hat (non-failed scored pairs with a valid D) and within-vehicle
+    Spearman(D_hat, D). `events` carries D, scored, controller_type, follower_vehicle (restricted to the split)."""
+    key = ["event_id", "pair_id"]
+    m = events[key + ["controller_type", "follower_vehicle", "D", "scored"]].merge(
+        pred[key + ["D_hat"]], on=key, how="inner")
+    m = m[m.scored.astype(bool) & m.D.notna()]
+    rows = []
+    for (c, v), g in m.groupby([m.controller_type.astype(str), m.follower_vehicle.astype(str)], sort=True):
+        ok = g[np.isfinite(g.D_hat.to_numpy(float))]
+        rows.append({"label": label, "controller": c, "vehicle": v, "n_pairs": len(g), "n_pred": len(ok),
+                     "mean_D": float(g.D.mean()), "mean_Dhat": float(ok.D_hat.mean()) if len(ok) else float("nan"),
+                     "bias": float(ok.D_hat.mean() - ok.D.mean()) if len(ok) else float("nan"),
+                     "spearman_within": _spearman(ok.D_hat, ok.D)})
+    return pd.DataFrame(rows)
+
+
+def mean_within_spearman(tab: pd.DataFrame) -> pd.DataFrame:
+    """Mean over vehicles of the within-vehicle Spearman, per controller and over all (controller, vehicle) cells."""
+    g = tab.groupby("controller").spearman_within.mean().rename("mean_within_vehicle_spearman").reset_index()
+    allrow = pd.DataFrame([{"controller": "all cells", "mean_within_vehicle_spearman": float(tab.spearman_within.mean())}])
+    return pd.concat([g, allrow], ignore_index=True)
+====TEST
+"""Stage 6 end-to-end smoke (tiny budgets, in-process, tmp dirs): full-data fits of V-roll / V-emb / V-ft, every CV fold fit,
+CV-dev scoring and evaluate (with paired bootstraps vs the stored Stage-1 / Stage-4 U-roll predictions). Nothing is written outside tmp_path."""
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+import phantomjam.stage0  # noqa: F401
+from phantomjam.stage4 import folds as F
+from phantomjam.stage6 import cv as CV
+from phantomjam.stage6 import evaluate as EV
+from phantomjam.stage6 import sweep as SW
+from phantomjam.stage6 import train as T
+
+WORK = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(not (WORK / "Results" / "stage4" / "cv" / "runs" / "U-roll").exists()
+                                or not (WORK / "Results" / "stage1" / "runs" / "U-roll").exists(),
+                                reason="Stage-1/4 U-roll results not present")
+
+TINY = """
+[defaults]
+max_epochs = 1
+patience = 1
+steps_per_epoch = 2
+rollout_segments = 16
+batch_size = 256
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0]
+[[run]]
+id = "V-roll"
+model = "v-roll"
+[[run]]
+id = "V-emb"
+model = "v-emb"
+[[run]]
+id = "V-ft"
+model = "v-ft"
+lr = 3.0e-4
+[cv]
+configs = ["V-emb", "V-roll", "V-ft"]
+"""
+
+
+@pytest.fixture(scope="module")
+def smoke(tmp_path_factory):
+    d = tmp_path_factory.mktemp("s6")
+    cfgp = d / "tiny.toml"
+    cfgp.write_text(TINY, encoding="utf-8")
+    cfg = SW.load_config(cfgp)
+    from phantomjam.stage1.data import pairs_sha256
+    sha = pairs_sha256()
+    tasks = SW.task_list(cfg["runs"])
+    assert len(tasks) == 3 * (4 + 1 + 4)
+    for r, c, v, s in tasks:
+        name, status, *_ = SW._work((r, c, v, s, str(d), sha, str(SW.S1_OUT)))
+        assert status == "ok", (name, status)
+    pairs, events, frame = F.load_inputs()
+    folds = F.build_folds(events, frame)
+    ctasks = CV.cv_tasks(cfg, folds)
+    for r, f, sub, v, s in ctasks:
+        name, status, *_ = CV._work((r, f, sub, v, s, str(d), sha, str(CV.S4_CV)))
+        assert status == "ok", (name, status)
+    EV.main(["--config", str(cfgp), "--out", str(d), "--n-boot", "20", "--n-boot-paired", "20"])
+    return d, cfg, ctasks
+
+
+def test_fits_complete_and_manifests(smoke):
+    d, cfg, ctasks = smoke
+    for r, c, v, s in SW.task_list(cfg["runs"]):
+        assert T.is_complete(T.run_dir(d, r["id"], T.slot_name(c, v, s)))
+    assert all(CV.task_dir(d, *t).exists() for t in ctasks)
+
+
+def test_evaluate_outputs(smoke):
+    d, _, _ = smoke
+    s = pd.read_csv(d / "summary.csv")
+    for cid in ("V-roll", "V-emb", "V-ft"):
+        assert set(s[s.config_id == cid].split) >= {"train", "val", "dev", "test", "cvdev"}
+        cvd = s[(s.config_id == cid) & (s.split == "cvdev") & (s.group == "overall") & (s.seed.astype(str) == "ensemble")]
+        assert len(cvd) == 1
+    vd = pd.read_csv(d / "vehicle_diagnostics.csv")
+    assert {"stage1:U-roll", "stage4cv:U-roll", "V-roll"} <= set(vd.config_id)
+    assert {"mean_D", "mean_Dhat", "spearman_within"} <= set(vd.columns)
+    assert len(vd[(vd.config_id == "V-roll") & (vd.split == "test") & (vd.seed.astype(str) == "ensemble")]) == 12
+    ps = pd.read_csv(d / "paired_summary.csv")
+    assert {"dev", "test", "cvdev"} <= set(ps.split)
+    assert (d / "summary.md").exists() and (d / "vehicle_summary.csv").exists()
+    notes_free = "SKIPPED" not in (d / "summary.md").read_text(encoding="utf-8")
+    assert notes_free

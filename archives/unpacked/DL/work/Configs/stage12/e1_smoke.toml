@@ -1,0 +1,47 @@
+[defaults]
+lr = 3.0e-4
+weight_decay = 0.0
+batch_size = 256
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 20
+warmup = 8
+rollout_segments = 8
+steps_per_epoch = 2
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 30
+patience = 5
+include_parent = true
+model = "v-ft"
+key = "follower"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0]
+# E1 causal-target check. C-U-roll = stage1 U-roll recipe (u-type, lr 1e-3, 100 ep, patience 10); C-V-ft = stage6 V-ft recipe fine-tuned from it.
+[[run]]
+id = "C-U-roll"
+model = "u-type"
+key = "type"
+a_source = "causal"
+lr = 1.0e-3
+max_epochs = 2
+patience = 10
+include_parent = false
+[[run]]
+id = "C-V-ft"
+model = "v-ft"
+a_source = "causal"
+parent = "C-U-roll"
+parent_src = "stage10"
+lr = 3.0e-4
+max_epochs = 2
+patience = 5
+include_parent = true
+
+[[item]]
+id = "E1"
+title = "causal-target check: C-U-roll / C-V-ft"
+runs = ["C-U-roll", "C-V-ft"]
+cv = true
+cv_max_folds = 1

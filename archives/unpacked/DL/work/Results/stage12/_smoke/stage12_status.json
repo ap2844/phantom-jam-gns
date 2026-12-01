@@ -1,0 +1,74 @@
+{
+ "E2": {
+  "run": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 18.1
+    }
+   ]
+  }
+ },
+ "I5": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 8.1
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 18.9
+    }
+   ]
+  }
+ },
+ "E1": {
+  "sweep": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 14.3
+    }
+   ]
+  },
+  "cv": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 14.6
+    }
+   ]
+  },
+  "evaluate": {
+   "status": "ok",
+   "attempts": [
+    {
+     "attempt": 1,
+     "workers": 3,
+     "rc": 0,
+     "seconds": 15.7
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+  "rebuild": {
+    "changed_by_frozen_modules": [
+      {
+        "path": "Results/events_v4/astazero/summary.json",
+        "identical_after_line_ending_normalisation": true,
+        "restored_byte_identical_to_sidold": true
+      },
+      {
+        "path": "Results/events_v4/astazero/summary.md",
+        "identical_after_line_ending_normalisation": true,
+        "restored_byte_identical_to_sidold": true
+      },
+      {
+        "path": "Results/events_v4/summary.md",
+        "identical_after_line_ending_normalisation": false,
+        "restored_byte_identical_to_sidold": true
+      },
+      {
+        "path": "Results/stats/drop_report.json",
+        "identical_after_line_ending_normalisation": true,
+        "restored_byte_identical_to_sidold": true
+      }
+    ],
+    "new_files": [],
+    "tree_identical_to_before": true
+  },
+  "verify": {
+    "pair_rows": 539147,
+    "pair_rows_expected": 539147,
+    "chunks": 867,
+    "chunks_expected": 867,
+    "pair_counts_match": true,
+    "frozen_counts": {
+      "events": 59,
+      "valid_pairs": 234,
+      "labels": {
+        "1.0": 171,
+        "nan": 49,
+        "0.0": 14
+      },
+      "test_events": 21,
+      "test_pairs": 84,
+      "test_labels": {
+        "1.0": 63,
+        "nan": 14,
+        "0.0": 7
+      }
+    },
+    "frozen_counts_asserted": true,
+    "events_v4_rows": 236,
+    "test_required_rows": 84,
+    "sha256_pairs_parquet": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+    "sha256_events_v4_parquet": "06da371f61ef378a4b176e6c99ffe9db8136623eda9c57e415613d551f52808f"
+  }
+}

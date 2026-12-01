@@ -1,0 +1,1090 @@
+{
+ "campaign": "cherasco",
+ "summary": {
+  "n_files": 11,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 2,
+  "files_with_at_least_3_followers": 0,
+  "gap_dv_r_pooled": 0.6225124558907673,
+  "gap_dv_r_min_pair": 0.3765411135882404,
+  "gap_dv_r_median_pair": 0.7614024804177635,
+  "gap_dv_share_abs_err_over_0.2": 0.4467471781948709,
+  "hf_share_median": 0.0011397987032641126,
+  "hours_platoon": 4.622083333333333,
+  "passes": false,
+  "fails": [
+   "fewer than 3 followers (at most 2)",
+   "gap-rate vs dv correlation 0.6225 < 0.99"
+  ]
+ },
+ "files": {
+  "Cher-JRC_240918_rec1_part1_highway.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 40600,
+   "t_start": 56041.8,
+   "t_end": 60101.7,
+   "duration_s": 4060.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 40600
+    },
+    "Driver2": {
+     "ACC": 38711,
+     "Human": 1889
+    },
+    "Driver3": {
+     "ACC": 39906,
+     "Human": 694
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0,
+     36.20585153864466
+    ],
+    "Speed2": [
+     0.0,
+     41.16085337103385
+    ],
+    "Speed3": [
+     0.0,
+     39.558393181309015
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -1.1495034108004365,
+     120.17513990700745
+    ],
+    "IVS2": [
+     -1.3048456969845221,
+     125.6403884304422
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 80,
+    "IVS2": 217
+   },
+   "ivs_over_120": {
+    "IVS1": 2,
+    "IVS2": 52
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 39642,
+     "r": 0.7488940315918899,
+     "rmse": 1.0259752256813455,
+     "share_abs_err_over_0.2": 0.6211341506483024,
+     "sx": -420.6181653882252,
+     "sy": -202.06487691380698,
+     "sxx": 83880.46607253473,
+     "syy": 82274.7035323405,
+     "sxy": 62213.50143250427
+    },
+    "pair3": {
+     "n": 39586,
+     "r": 0.5702454076012751,
+     "rmse": 1.226738053620224,
+     "share_abs_err_over_0.2": 0.583665942504926,
+     "sx": -365.25200321939576,
+     "sy": -543.0473821518003,
+     "sxx": 85055.67591718915,
+     "syy": 45359.0055365001,
+     "sxy": 35421.1271370513
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.006438823870735306,
+    "Speed2": 0.0007877776785244532,
+    "Speed3": 0.0008962398400257039
+   }
+  },
+  "Cher-JRC_240918_rec1_part2.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 8054,
+   "t_start": 60177.5,
+   "t_end": 60982.8,
+   "duration_s": 805.4000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 8054
+    },
+    "Driver2": {
+     "ACC": 7151,
+     "Human": 903
+    },
+    "Driver3": {
+     "ACC": 7873,
+     "Human": 181
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.107458446029738,
+     33.74468060242132
+    ],
+    "Speed2": [
+     0.12099999973733122,
+     34.39443870283058
+    ],
+    "Speed3": [
+     4.0012509737518345,
+     35.59829711475685
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     6.888534708029506,
+     74.41382975574255
+    ],
+    "IVS2": [
+     11.091047380379988,
+     92.42545350511257
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 8030,
+     "r": 0.6242752667544453,
+     "rmse": 1.1829850769607582,
+     "share_abs_err_over_0.2": 0.4734744707347447,
+     "sx": 18.99538632453681,
+     "sy": -243.45656205748338,
+     "sxx": 18172.77368385367,
+     "syy": 9209.56470468412,
+     "sxy": 8072.362619636816
+    },
+    "pair3": {
+     "n": 8054,
+     "r": 0.5551764251961598,
+     "rmse": 1.5819222247592217,
+     "share_abs_err_over_0.2": 0.47256021852495655,
+     "sx": -225.70481828546494,
+     "sy": 409.3394684732235,
+     "sxx": 29067.532815517137,
+     "syy": 9163.309395173683,
+     "sxy": 9037.942500616697
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.013123779992658796,
+    "Speed2": 0.0044172231906466145,
+    "Speed3": 0.0013833575665025213
+   }
+  },
+  "Cher-JRC_240918_rec2_part1.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 4864,
+   "t_start": 61790.5,
+   "t_end": 62276.8,
+   "duration_s": 486.40000000000003,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 4864
+    },
+    "Driver2": {
+     "ACC": 4647,
+     "Human": 217
+    },
+    "Driver3": {
+     "ACC": 4864
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     11.911372392275494,
+     33.456061498624194
+    ],
+    "Speed2": [
+     13.999448297822909,
+     32.75325028385287
+    ],
+    "Speed3": [
+     13.146796910313046,
+     33.71368486279851
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     20.676508736127147,
+     57.92444393053388
+    ],
+    "IVS2": [
+     16.088296795792267,
+     41.26516856054881
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4864,
+     "r": 0.9306144685856044,
+     "rmse": 0.573728135306529,
+     "share_abs_err_over_0.2": 0.6712582236842105,
+     "sx": -325.25043957050826,
+     "sy": -1343.7558396503598,
+     "sxx": 7824.035917486525,
+     "syy": 10514.041075348547,
+     "sxy": 8368.511713492244
+    },
+    "pair3": {
+     "n": 4864,
+     "r": 0.7438958614428803,
+     "rmse": 0.5323303696775371,
+     "share_abs_err_over_0.2": 0.6504934210526315,
+     "sx": 92.40932541329059,
+     "sy": 959.7605837413856,
+     "sxx": 2700.627468604701,
+     "syy": 2031.8781482186223,
+     "sxy": 1677.083294537813
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.00024291450822377011,
+    "Speed2": 0.00029971274357657455,
+    "Speed3": 5.8871978993295454e-05
+   }
+  },
+  "Cher-JRC_240918_rec2_part2_highway.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Hyundai(Ioniqhybrid)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 3,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 9208,
+   "t_start": 62392.3,
+   "t_end": 63313.0,
+   "duration_s": 920.8000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 9208
+    },
+    "Driver2": {
+     "Human": 5472,
+     "ACC": 3736
+    },
+    "Driver3": {
+     "ACC": 9208
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     4.163495300372513e-11,
+     27.83114718015266
+    ],
+    "Speed2": [
+     0.003939214109969409,
+     26.44219046430241
+    ],
+    "Speed3": [
+     5.5145421959008966e-11,
+     27.484957321972946
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -1.8127239631085,
+     56.92829076562673
+    ],
+    "IVS2": [
+     -3.3496477039316033,
+     82.75682468794449
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 621,
+    "IVS2": 351
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 6839,
+     "r": 0.9250031733745189,
+     "rmse": 0.7490207657603559,
+     "share_abs_err_over_0.2": 0.6948384266705658,
+     "sx": -449.7965679040031,
+     "sy": -962.0049646407208,
+     "sxx": 13978.346118820207,
+     "syy": 23085.715675147676,
+     "sxy": 16613.581605250125
+    },
+    "pair3": {
+     "n": 6606,
+     "r": 0.864550735356774,
+     "rmse": 0.7513885377113962,
+     "share_abs_err_over_0.2": 0.6854374810778081,
+     "sx": -257.33546190427734,
+     "sy": -234.52842527552633,
+     "sxx": 12562.99947677544,
+     "syy": 14531.854685396507,
+     "sxy": 11682.603702688728
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.000380986735136459,
+    "Speed2": 0.0007368940649435608,
+    "Speed3": 0.0006759135526385797
+   }
+  },
+  "JRC-Cher_3008_rec2_part1.csv": {
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 8431,
+   "t_start": 36839.0,
+   "t_end": 37682.0,
+   "duration_s": 843.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 8431
+    },
+    "Driver2": {
+     "ACC": 4222,
+     "Human": 4209
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     27.5519399958642,
+     32.95320067146777
+    ],
+    "Speed2": [
+     25.534913352207376,
+     32.84953063523309
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     13.970455816217004,
+     64.48382227580055
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 8431,
+     "r": 0.9262761675430145,
+     "rmse": 0.2634367748832147,
+     "share_abs_err_over_0.2": 0.22951014114577156,
+     "sx": 432.25862732943654,
+     "sy": 462.4875281348311,
+     "sxx": 4113.875676524434,
+     "syy": 3774.540593091676,
+     "sxy": 3651.65692700981
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.010581341241312759,
+    "Speed2": 3.2112272164121018e-06
+   }
+  },
+  "JRC-Cher_3008_rec2_part2.csv": {
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 22821,
+   "t_start": 37707.0,
+   "t_end": 39989.0,
+   "duration_s": 2282.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 22821
+    },
+    "Driver2": {
+     "ACC": 12087,
+     "Human": 10734
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.004709588308456722,
+     33.857552451911715
+    ],
+    "Speed2": [
+     0.00642893959517096,
+     34.32018208058389
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -1.6027794844042242,
+     202.1427640242497
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 61
+   },
+   "ivs_over_120": {
+    "IVS1": 17
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 21979,
+     "r": 0.3765411135882404,
+     "rmse": 1.8347000565576892,
+     "share_abs_err_over_0.2": 0.29055007052186177,
+     "sx": -1888.3901210676054,
+     "sy": -382.80783504828946,
+     "sxx": 86244.85067789655,
+     "syy": 12621.086214683048,
+     "sxy": 12440.94547855324
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.025043206471205,
+    "Speed2": 9.801150780171673e-06
+   }
+  },
+  "JRC-Cher_240918_rec1_part2_highway.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 34491,
+   "t_start": 37525.0,
+   "t_end": 40974.0,
+   "duration_s": 3449.1000000000004,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 34491
+    },
+    "Driver2": {
+     "ACC": 34145,
+     "Human": 346
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     6.524855013536751,
+     45.78299271393254
+    ],
+    "Speed2": [
+     6.586515893945137,
+     46.29429870515197
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -1.1233116541469796,
+     88.21971578046455
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 3
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 34491,
+     "r": 0.5112083356720226,
+     "rmse": 1.1965981795279355,
+     "share_abs_err_over_0.2": 0.18961468209098026,
+     "sx": -254.78515034593136,
+     "sy": 957.1931949014323,
+     "sxx": 66752.92191699235,
+     "syy": 19103.912198188576,
+     "sxy": 18235.49611395001
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.010674667774558971,
+    "Speed2": 0.0039017577389407177
+   }
+  },
+  "JRC-Cher_240918_rec2_highway.csv": {
+   "meta": {
+    "date": "2018-09-24",
+    "vehicle_order": [
+     "Fiat(500X)",
+     "Volvo(XC40)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 18519,
+   "t_start": 41230.7,
+   "t_end": 43082.5,
+   "duration_s": 1851.9,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 18519
+    },
+    "Driver2": {
+     "Human": 14300,
+     "ACC": 4219
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     3.952760603465421e-10,
+     33.3346223269919
+    ],
+    "Speed2": [
+     1.273130260494892e-11,
+     34.29068950254338
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -0.8458611100743039,
+     44.400463440744865
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 298
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 15080,
+     "r": 0.9606717260448477,
+     "rmse": 0.19905745514421555,
+     "share_abs_err_over_0.2": 0.22977453580901858,
+     "sx": -260.5720823939518,
+     "sy": -154.33972078408866,
+     "sxx": 7525.586609140864,
+     "syy": 7643.122012270664,
+     "sxy": 7285.590327524139
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.0005576984199950667,
+    "Speed2": 8.490608156026771e-05
+   }
+  },
+  "JRC-Cher_300818_rec1_part1_highway.csv": {
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 5359,
+   "t_start": 33229.0,
+   "t_end": 33764.8,
+   "duration_s": 535.9,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 5359
+    },
+    "Driver2": {
+     "ACC": 4813,
+     "Human": 546
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     13.292564016350536,
+     31.89825907919924
+    ],
+    "Speed2": [
+     12.010361177228123,
+     33.00342798058787
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.891308368672407,
+     41.274273948900756
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 5359,
+     "r": 0.7614024804177635,
+     "rmse": 0.7442897004560454,
+     "share_abs_err_over_0.2": 0.5896622504198544,
+     "sx": 278.86694285171507,
+     "sy": -904.8781076695909,
+     "sxx": 6056.199329275844,
+     "syy": 5358.19228632112,
+     "sxy": 4222.840807388319
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.09104701354100875,
+    "Speed2": 0.0021439587516467675
+   }
+  },
+  "JRC-Cher_300818_rec1_part2.csv": {
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1448,
+   "t_start": 33781.3,
+   "t_end": 33926.0,
+   "duration_s": 144.8,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 1448
+    },
+    "Driver2": {
+     "ACC": 1448
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     29.274020882809825,
+     33.06071103398879
+    ],
+    "Speed2": [
+     29.228685806362513,
+     32.57643242191163
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     23.09934093935,
+     39.57390999662529
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1448,
+     "r": 0.8659138306076791,
+     "rmse": 0.32745942990443444,
+     "share_abs_err_over_0.2": 0.5400552486187845,
+     "sx": 58.49415952312938,
+     "sy": -244.69691798887698,
+     "sxx": 348.009887969289,
+     "syy": 379.99201189313544,
+     "sxy": 286.3666628902761
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.1283705870476578,
+    "Speed2": 0.003194905832971674
+   }
+  },
+  "JRC-Cher_300818_rec1_part3.csv": {
+   "meta": {
+    "date": "2018-08-30",
+    "vehicle_order": [
+     "VW(Polo)",
+     "Hyundai(Ioniqhybrid)"
+    ],
+    "n_vehicles": 2,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 12600,
+   "t_start": 33954.1,
+   "t_end": 35214.0,
+   "duration_s": 1260.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver1": {
+     "Human": 12600
+    },
+    "Driver2": {
+     "Human": 9425,
+     "ACC": 3175
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.12077936297437886,
+     32.441597700483534
+    ],
+    "Speed2": [
+     0.5847956898781866,
+     33.62888173938028
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     -2.2132691539280778,
+     44.74200854999773
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 30
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 12584,
+     "r": 0.9518695676681307,
+     "rmse": 0.20706740776816954,
+     "share_abs_err_over_0.2": 0.31897647806738716,
+     "sx": -362.7487675347172,
+     "sy": -994.478329089452,
+     "sxx": 4976.107492520361,
+     "syy": 5481.799914206427,
+     "sxy": 4959.172177087347
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.10075347449537388,
+    "Speed2": 0.0006888476417431216
+   }
+  }
+ }
+}

@@ -1,0 +1,712 @@
+"""Per-controller GRU acceleration model with hand-written BPTT (PyTorch GRU conventions), plus a gap barrier option.
+
+Cell (PyTorch nn.GRU, gate order r, z, n; weight_ih (3H,3), weight_hh (3H,H), bias_ih (3H), bias_hh (3H)):
+    r  = sigmoid(Wir x + bir + Whr h + bhr)
+    z  = sigmoid(Wiz x + biz + Whz h + bhz)
+    n  = tanh   (Win x + bin + r * (Whn h + bhn))
+    h' = (1 - z) * n + z * h
+Head: a = Wo h' + bo (Linear H -> 1).   Input x = standardised [gap, dv, v] with the THIRD INPUT NEGATED (same
+per-controller transform as stage1 AccNet.transform).
+
+Parameter count: 3H*3 (Wih) + 3H*H (Whh) + 3H (bih) + 3H (bhh) + H (Wo) + 1 (bo) = 3H^2 + 16H + 1  (H=36: 4465).
+Init: every tensor U(-1/sqrt(H), 1/sqrt(H)) (PyTorch default for nn.GRU and for the head, whose fan_in is H);
+numpy Generator seeded from (seed, 0x6A17), draw order Wih, Whh, bih, bhh, Wo, bo.
+
+Training semantics (see stage2.train):
+  one-step acc loss: window of L recorded samples (current last), hidden state ZERO at window start, recorded inputs,
+      MSE of the LAST output vs recorded acceleration. Rows need L-1 contiguous recorded predecessors (min_run).
+  rollout: the hidden state is warm-started by running the GRU (from zero) over the L-1 RECORDED prehistory samples
+      preceding the rollout start; afterwards inputs are the simulated states. BPTT covers the prehistory too (the weights
+      shape the warm-up state), but there is no gradient into recorded inputs.
+  rollout loss = stage1 form 0.5*(mean speed err^2 + mean gap err^2) [+ gap_barrier_weight * barrier], see `barrier_terms`.
+Replay: BoundGRU implements init_state(pre) / step(state, x, c) of stage2.replay_state; state = hidden h (n, H).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from phantomjam.stage1.nets import sigmoid
+from phantomjam.stage2 import data as D2
+
+GKEYS = ("Wih", "Whh", "bih", "bhh", "Wo", "bo")
+TYPES3 = 3
+
+
+def gru_shapes(H: int) -> dict:
+    return {"Wih": (3 * H, 3), "Whh": (3 * H, H), "bih": (3 * H,), "bhh": (3 * H,), "Wo": (1, H), "bo": (1,)}
+
+
+def gru_n_params(H: int) -> int:
+    return 3 * H * H + 16 * H + 1
+
+
+# ---------------------------------------------------------------------------------------------- barrier helpers
+def barrier_terms(gaps: np.ndarray, smin, gs, dtype):
+    """gaps (nsc, n) simulated gaps at the scored steps. Returns (viol = relu(smin - gap), barrier = mean(viol^2)/gs^2)."""
+    viol = np.maximum(dtype.type(smin) - gaps, dtype.type(0))
+    return viol, float(np.mean(viol * viol) / (gs * gs))
+
+
+# ---------------------------------------------------------------------------------------------- GRU cell
+def cell_fwd(eff: dict, x, h, want_cache=False):
+    H = h.shape[1]
+    gi = x @ eff["WihT"] + eff["bih"]
+    gh = h @ eff["WhhT"] + eff["bhh"]
+    r = sigmoid(gi[:, :H] + gh[:, :H])
+    z = sigmoid(gi[:, H:2 * H] + gh[:, H:2 * H])
+    ghn = gh[:, 2 * H:]
+    nn = np.tanh(gi[:, 2 * H:] + r * ghn)
+    h2 = (1 - z) * nn + z * h
+    return (h2, (x, h, r, z, nn, ghn)) if want_cache else h2
+
+
+def cell_bwd(eff: dict, cache, dh2, geff: dict, need_dx=True):
+    """Backprop through one step; accumulates Wih/Whh/bih/bhh grads into geff. Returns (dx or None, dh_prev)."""
+    x, h, r, z, nn, ghn = cache
+    H = h.shape[1]
+    dnn_pre = dh2 * (1 - z) * (1 - nn * nn)
+    dz_pre = dh2 * (h - nn) * z * (1 - z)
+    dr_pre = dnn_pre * ghn * r * (1 - r)
+    dgi = np.concatenate([dr_pre, dz_pre, dnn_pre], axis=1)
+    dgh = np.concatenate([dr_pre, dz_pre, dnn_pre * r], axis=1)
+    geff["Wih"] += dgi.T @ x
+    geff["Whh"] += dgh.T @ h
+    geff["bih"] += dgi.sum(0)
+    geff["bhh"] += dgh.sum(0)
+    dh_prev = dh2 * z + dgh @ eff["Whh"]
+    dx = dgi @ eff["Wih"] if need_dx else None
+    return dx, dh_prev
+
+
+# ---------------------------------------------------------------------------------------------- model
+class GRUModel:
+    kind = "gru"
+    variant = "unconstrained"
+
+    def __init__(self, mean, std, dtype=np.float32, L=30, hidden=36, gap_barrier_weight=0.0, gap_barrier_smin=2.0, **_):
+        self.dtype, self.L, self.hidden = np.dtype(dtype), int(L), int(hidden)
+        if self.L < 1 or self.hidden < 1:
+            raise ValueError("L and hidden must be >= 1")
+        self.mean = np.asarray(mean, dtype=self.dtype).reshape(3)
+        self.std = np.asarray(std, dtype=self.dtype).reshape(3)
+        if not np.all(self.std > 0):
+            raise ValueError("non-positive input std")
+        self.shapes = gru_shapes(self.hidden)
+        self.prehist = self.min_run = self.L - 1
+        self.gap_barrier_weight, self.gap_barrier_smin = float(gap_barrier_weight), float(gap_barrier_smin)
+        self.last_terms = None
+
+    def n_params(self) -> int:
+        return int(sum(int(np.prod(s)) for s in self.shapes.values()))
+
+    def init_params(self, seed):
+        rng = np.random.default_rng(np.random.SeedSequence([int(seed), 0x6A17]))
+        bound = 1.0 / np.sqrt(self.hidden)
+        return {k: np.ascontiguousarray((2 * rng.random(self.shapes[k]) - 1) * bound, dtype=self.dtype) for k in GKEYS}
+
+    def effective(self, params):
+        e = dict(params)
+        e["WihT"], e["WhhT"] = np.ascontiguousarray(params["Wih"].T), np.ascontiguousarray(params["Whh"].T)
+        e["wo"] = np.ascontiguousarray(params["Wo"][0])
+        return e
+
+    def zeros_like_params(self):
+        return {k: np.zeros(self.shapes[k], dtype=self.dtype) for k in GKEYS}
+
+    def param_grads(self, params, geff):
+        return {k: geff[k] for k in GKEYS}
+
+    # ---- inputs
+    def transform(self, x):
+        z = (np.asarray(x, dtype=self.dtype) - self.mean) / self.std
+        z[..., 2] *= -1
+        return z
+
+    def zero_state(self, n):
+        return np.zeros((n, self.hidden), self.dtype)
+
+    # ---- one-step acc loss on windows
+    def draw_idx(self, prep, rng, bs):
+        valid = prep.valid_idx("train", self.min_run)
+        return valid[rng.integers(0, len(valid), size=bs)]
+
+    def acc_batch(self, prep, split, idx):
+        return D2.gather_windows(prep.X[split], idx, self.L), prep.y[split][idx]
+
+    def _run_window(self, eff, win, want_cache=False):
+        Z = self.transform(win)                                     # (n, L, 3)
+        h = self.zero_state(Z.shape[0])
+        caches = []
+        for t in range(Z.shape[1]):
+            if want_cache:
+                h, c = cell_fwd(eff, np.ascontiguousarray(Z[:, t]), h, True)
+                caches.append(c)
+            else:
+                h = cell_fwd(eff, np.ascontiguousarray(Z[:, t]), h)
+        a = h @ eff["wo"] + eff["bo"][0]
+        return (a, h, caches) if want_cache else a
+
+    def predict(self, eff, batch):
+        return self._run_window(eff, batch[0])
+
+    def acc_loss(self, eff, batch, geff=None, scale=1.0):
+        win, y = batch
+        if geff is None:
+            return float(np.mean((self._run_window(eff, win) - y) ** 2))
+        a, h, caches = self._run_window(eff, win, True)
+        diff = a - y
+        loss = float(np.mean(diff * diff))
+        da = diff * self.dtype.type(2.0 * scale / len(diff))
+        geff["Wo"] += (da @ h)[None, :]
+        geff["bo"] += da.sum()
+        dh = da[:, None] * eff["wo"]
+        for t in range(len(caches) - 1, -1, -1):
+            _, dh = cell_bwd(eff, caches[t], dh, geff, need_dx=False)
+        return loss
+
+    # ---- rollout
+    def rollout_loss(self, eff, seg, dt=0.1, horizon=80, warmup=30, geff=None, scale=1.0):
+        dtype, P = self.dtype, self.prehist
+        T = P + horizon + 1
+        if seg.shape[1] < T:
+            raise ValueError("segments shorter than (L-1)+horizon+1")
+        XT, VT, XL, VL = (np.ascontiguousarray(seg[i, :T], dtype=dtype) for i in range(4))
+        n = XT.shape[1]
+        dtf, zero = dtype.type(dt), dtype.type(0)
+        gs, ss = dtype.type(float(self.std[0])), dtype.type(float(self.std[2]))
+        TG = XL - XT
+        m0, m1, m2 = self.mean
+        s0, s1, s2 = self.std
+        wo, bo = eff["wo"], eff["bo"][0]
+        grad = geff is not None
+        nsc = horizon - warmup
+        wb, smin = self.gap_barrier_weight, self.gap_barrier_smin
+        # ---- warm-start over the recorded prehistory
+        h = self.zero_state(n)
+        pcache = []
+        for r in range(P):
+            xin = np.empty((n, 3), dtype)
+            xin[:, 0] = ((XL[r] - XT[r]) - m0) / s0
+            xin[:, 1] = ((VL[r] - VT[r]) - m1) / s1
+            xin[:, 2] = -((VT[r] - m2) / s2)
+            if grad:
+                h, c = cell_fwd(eff, xin, h, True)
+                pcache.append(c)
+            else:
+                h = cell_fwd(eff, xin, h)
+        if grad:
+            CACHE, HOUT = [], []
+            MASK = np.empty((horizon, n), dtype)
+        EV = np.empty((max(nsc, 0), n), dtype)
+        EG = np.empty((max(nsc, 0), n), dtype)
+        GAP = np.empty((max(nsc, 0), n), dtype)
+        x, v = XT[P].copy(), VT[P].copy()
+        for k in range(horizon):
+            r = P + k
+            xin = np.empty((n, 3), dtype)
+            xin[:, 0] = ((XL[r] - x) - m0) / s0
+            xin[:, 1] = ((VL[r] - v) - m1) / s1
+            xin[:, 2] = -((v - m2) / s2)
+            if grad:
+                h, c = cell_fwd(eff, xin, h, True)
+                CACHE.append(c)
+                HOUT.append(h)
+            else:
+                h = cell_fwd(eff, xin, h)
+            a = h @ wo + bo
+            pre = v + dtf * a
+            if grad:
+                MASK[k] = pre >= zero
+            v = np.maximum(pre, zero)
+            x = x + dtf * v
+            if k >= warmup:
+                EV[k - warmup] = (v - VT[r + 1]) / ss
+                EG[k - warmup] = ((XL[r + 1] - x) - TG[r + 1]) / gs
+                GAP[k - warmup] = XL[r + 1] - x
+        roll = float(dtype.type(0.5) * (np.mean(EV * EV) + np.mean(EG * EG)))
+        viol, bar = (barrier_terms(GAP, smin, gs, dtype) if wb != 0.0 else (None, 0.0))
+        loss = roll + wb * bar if wb != 0.0 else roll
+        self.last_terms = (roll, bar)
+        if not grad:
+            return loss
+        N = dtype.type(nsc * n)
+        cv = dtype.type(scale) / (ss * N)
+        cx = -dtype.type(scale) / (gs * N)
+        cb = dtype.type(2.0 * scale * wb) / (gs * gs * N) if wb != 0.0 else None
+        carry_x = np.zeros(n, dtype)
+        carry_v = np.zeros(n, dtype)
+        carry_h = np.zeros((n, self.hidden), dtype)
+        gWo = np.zeros(self.hidden, dtype)
+        gbo = dtype.type(0)
+        for k in range(horizon - 1, -1, -1):
+            gx, gv = carry_x, carry_v
+            if k >= warmup:
+                gx = gx + cx * EG[k - warmup]
+                if cb is not None:
+                    gx = gx + cb * viol[k - warmup]
+                gv = gv + cv * EV[k - warmup]
+            gv = gv + dtf * gx
+            gu = gv * MASK[k]
+            da = dtf * gu
+            gWo += da @ HOUT[k]
+            gbo += da.sum()
+            dh = carry_h + da[:, None] * wo
+            dz, carry_h = cell_bwd(eff, CACHE[k], dh, geff)
+            carry_x = gx - dz[:, 0] / s0
+            carry_v = gu - dz[:, 1] / s1 - dz[:, 2] / s2
+        geff["Wo"] += gWo[None, :]
+        geff["bo"] += gbo
+        for r in range(P - 1, -1, -1):                      # weights also shape the recorded-history warm-up
+            _, carry_h = cell_bwd(eff, pcache[r], carry_h, geff, need_dx=False)
+        return loss
+
+    def bound(self, params):
+        return BoundGRU(self, params)
+
+    def meta(self):
+        return {"model": "gru", "variant": "unconstrained", "history_len": self.L, "hidden": self.hidden,
+                "n_params": self.n_params(), "gap_barrier_weight": self.gap_barrier_weight,
+                "gap_barrier_smin": self.gap_barrier_smin}
+
+
+class BoundGRU:
+    """Stateful system component: state = hidden vector (n, H). init_state runs the GRU over the last L-1 recorded
+    prehistory samples (raw [gap, dv, v], oldest first; cold-start padding is applied upstream by build_prehistory)."""
+
+    def __init__(self, model: GRUModel, params: dict):
+        self.model, self.eff = model, model.effective(params)
+        self.dtype, self.hist_len = model.dtype, model.L - 1
+
+    def init_state(self, pre):
+        h = np.asarray(pre["hist"])
+        P = self.model.L - 1
+        if h.shape[1] < P:
+            raise ValueError("prehistory shorter than L-1")
+        h = h[:, h.shape[1] - P:, :]
+        Z = self.model.transform(h)
+        st = self.model.zero_state(Z.shape[0])
+        for t in range(P):
+            st = cell_fwd(self.eff, np.ascontiguousarray(Z[:, t]), st)
+        return st
+
+    def step(self, state, x, c=None):
+        z = self.model.transform(np.asarray(x, dtype=self.dtype))
+        h2 = cell_fwd(self.eff, z, state).astype(self.dtype, copy=False)
+        a = (h2 @ self.eff["wo"] + self.eff["bo"][0]).astype(self.dtype)
+        return a, h2
+
+
+=====REG
+"""Stage-3 registry injection into the (unedited) stage2 machinery.
+
+`install()` (idempotent, per process) does, at runtime and in memory only:
+  * stage2.train.build_model     -> build_model3  (adds model="gru"; gap_barrier_weight>0 for mlp/gru)
+  * stage2.train.DEFAULTS        += gap_barrier_weight=0.0, gap_barrier_smin=2.0 (in-place dict update)
+  * stage2.train.code_hashes     -> includes stage3/*.py hashes in every manifest
+  * stage2.sweep.MODELS          += "gru";  stage2.sweep.load_config validates via load_config3 (below)
+  * stage2.evaluate.model_from_npz -> model_from_npz3 (loads gru params.npz); evaluate.load_config, OUT
+  * stage2.evaluate.load_stage1_preds -> also resolves "s2:NAME" comparators from Results/stage2/predictions
+Spawned sweep workers call install() themselves (stage3.worker). Nothing on disk in stage2 changes.
+Barrier with lag/history models is not implemented (raises).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+STAGE3_DIR = Path(__file__).resolve().parent
+WORK = Path(__file__).resolve().parents[3]
+OUT = WORK / "Results" / "stage3"
+S2_OUT = WORK / "Results" / "stage2"
+DEFAULT_GRU_L = 30
+_STATE = {"s2_dir": S2_OUT}
+
+
+def build_model3(cfg: dict, mean, std, dtype=np.float32):
+    from phantomjam.stage2 import nets as N2
+    from phantomjam.stage3.barrier import BarrierMLPModel
+    from phantomjam.stage3.gru import GRUModel
+    kind = cfg.get("model", "mlp")
+    w, smin = float(cfg.get("gap_barrier_weight", 0.0)), float(cfg.get("gap_barrier_smin", 2.0))
+    if w < 0:
+        raise ValueError("gap_barrier_weight must be >= 0")
+    if kind == "gru":
+        if cfg.get("weights", "unconstrained") != "unconstrained":
+            raise ValueError("gru model is unconstrained only")
+        return GRUModel(mean, std, dtype, L=cfg.get("history_len", DEFAULT_GRU_L), hidden=cfg.get("hidden", 36),
+                        gap_barrier_weight=w, gap_barrier_smin=smin)
+    if w != 0.0:
+        if kind != "mlp":
+            raise NotImplementedError(f"gap barrier is implemented for mlp and gru only, not {kind}")
+        return BarrierMLPModel(cfg["weights"], mean, std, dtype, w, smin)
+    return N2.build_model(cfg, mean, std, dtype)           # w == 0: the unchanged stage2 objects (bit-identical)
+
+
+def model_from_npz3(z, dtype=np.float32):
+    from phantomjam.stage2 import nets as N2
+    from phantomjam.stage3.gru import GKEYS, GRUModel
+    kind = str(z["model"]) if "model" in z.files else "mlp"
+    if kind != "gru":
+        return N2.model_from_npz(z, dtype)
+    model = GRUModel(z["input_mean"], z["input_std"], dtype, L=int(z["history_len"]), hidden=int(z["hidden"]))
+    return model, {k: np.asarray(z[k], dtype=dtype) for k in GKEYS}
+
+
+def code_hashes3() -> dict:
+    from phantomjam.stage2 import train as T2
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(STAGE3_DIR.glob("*.py"))}
+    combined = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    return {"combined": combined, "files": files, "stage2": _orig_code_hashes()}
+
+
+_ORIG = {}
+
+
+def _orig_code_hashes():
+    return _ORIG["code_hashes"]()
+
+
+def load_config3(path) -> dict:
+    """stage2 load_config (with 'gru' allowed) + validation; a gru entry without history_len gets L=30."""
+    from phantomjam.stage1.sweep import load_config as raw_load
+    from phantomjam.stage2 import sweep as S2
+    raw, cfg = raw_load(path), _ORIG["load_config"](path)
+    for rr, r in zip(raw["runs"], cfg["runs"]):
+        if r["model"] == "gru":
+            if "history_len" not in rr:
+                r["history_len"] = DEFAULT_GRU_L
+            if r["weights"] != "unconstrained":
+                raise ValueError(f"{r['id']}: gru model is unconstrained")
+        if float(r["gap_barrier_weight"]) < 0:
+            raise ValueError(f"{r['id']}: gap_barrier_weight must be >= 0")
+        if float(r["gap_barrier_weight"]) > 0 and r["model"] not in ("mlp", "gru"):
+            raise ValueError(f"{r['id']}: gap barrier only for mlp/gru")
+    return cfg
+
+
+def _s2_pred_loader(orig):
+    def load(s1_dir, name, key):
+        if str(name).startswith("s2:"):
+            # orig reads <dir>/predictions/<name>_...csv: hand it the stage2 results root
+            return orig(Path(_STATE["s2_dir"]), name[3:], key)
+        return orig(s1_dir, name, key)
+    return load
+
+
+def install(s2_dir=None):
+    from phantomjam.stage2 import evaluate as E2, sweep as S2, train as T2
+    if s2_dir is not None:
+        _STATE["s2_dir"] = Path(s2_dir)
+    if _ORIG:
+        return
+    _ORIG.update(code_hashes=T2.code_hashes, load_config=S2.load_config, load_stage1_preds=E2.load_stage1_preds)
+    T2.build_model = build_model3
+    T2.DEFAULTS.setdefault("gap_barrier_weight", 0.0)
+    T2.DEFAULTS.setdefault("gap_barrier_smin", 2.0)
+    T2.code_hashes = code_hashes3
+    if "gru" not in S2.MODELS:
+        S2.MODELS = tuple(S2.MODELS) + ("gru",)
+    S2.load_config = load_config3                       # (S2 module global; evaluate holds its own reference below)
+    E2.load_config = load_config3
+    E2.model_from_npz = model_from_npz3
+    E2.load_stage1_preds = _s2_pred_loader(_ORIG["load_stage1_preds"])
+    E2.OUT = OUT
+
+=====BAR
+"""Gap barrier on the rollout loss for the plain MLP (the GRU has it built in, see gru.py).
+
+barrier = mean over scored steps (k >= warmup) and segments of relu(s_min - gap_sim)^2 / std_gap^2,
+gap_sim = x_lead - x of the SIMULATED follower after step k. Total rollout loss = stage1 rollout loss + w * barrier.
+It penalises simulated near-collisions only; gaps larger than s_min and genuine amplification are not penalised.
+w == 0 is NOT routed through this module (registry returns the unchanged stage2 MLPModel): bit-identical to stage2.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+from phantomjam.stage2.nets import MLPModel
+from phantomjam.stage3.gru import barrier_terms
+
+
+def mlp_rollout_barrier(net, eff, seg, dt, horizon, warmup, w, smin, geff=None, scale=1.0):
+    """Copy of stage1.losses.rollout_loss (same ops/order) plus the barrier. Returns (total, roll, barrier)."""
+    dtype = net.dtype
+    XT, VT, XL, VL = (np.ascontiguousarray(seg[i], dtype=dtype) for i in range(4))
+    if XT.shape[0] < horizon + 1:
+        raise ValueError("segments shorter than horizon+1")
+    n = XT.shape[1]
+    dtf, zero = dtype.type(dt), dtype.type(0)
+    gs, ss = dtype.type(float(net.std[0])), dtype.type(float(net.std[2]))
+    TG = XL - XT
+    m0, m1, m2 = net.mean
+    s0, s1, s2 = net.std
+    W1T, W2T, w3, b1, b2, b3 = eff["W1T"], eff["W2T"], eff["w3"], eff["b1"], eff["b2"], eff["b3"][0]
+    grad = geff is not None
+    nsc = horizon - warmup
+    if grad:
+        Z = np.empty((horizon, n, 3), dtype)
+        H1 = np.empty((horizon, n, 64), dtype)
+        H2 = np.empty((horizon, n, 64), dtype)
+        MASK = np.empty((horizon, n), dtype)
+    EV = np.empty((max(nsc, 0), n), dtype)
+    EG = np.empty((max(nsc, 0), n), dtype)
+    GAP = np.empty((max(nsc, 0), n), dtype)
+    x, v = XT[0].copy(), VT[0].copy()
+    for k in range(horizon):
+        z = np.empty((n, 3), dtype) if not grad else Z[k]
+        z[:, 0] = ((XL[k] - x) - m0) / s0
+        z[:, 1] = ((VL[k] - v) - m1) / s1
+        z[:, 2] = -((v - m2) / s2)
+        h1 = np.tanh(z @ W1T + b1)
+        h2 = np.tanh(h1 @ W2T + b2)
+        a = h2 @ w3 + b3
+        u = v + dtf * a
+        if grad:
+            H1[k], H2[k] = h1, h2
+            MASK[k] = u >= zero
+        v = np.maximum(u, zero)
+        x = x + dtf * v
+        if k >= warmup:
+            EV[k - warmup] = (v - VT[k + 1]) / ss
+            EG[k - warmup] = ((XL[k + 1] - x) - TG[k + 1]) / gs
+            GAP[k - warmup] = XL[k + 1] - x
+    roll = float(dtype.type(0.5) * (np.mean(EV * EV) + np.mean(EG * EG)))
+    viol, bar = barrier_terms(GAP, smin, gs, dtype)
+    total = roll + w * bar
+    if not grad:
+        return total, roll, bar
+    N = dtype.type(nsc * n)
+    cv = dtype.type(scale) / (ss * N)
+    cx = -dtype.type(scale) / (gs * N)
+    cb = dtype.type(2.0 * scale * w) / (gs * gs * N)
+    carry_x = np.zeros(n, dtype)
+    carry_v = np.zeros(n, dtype)
+    for k in range(horizon - 1, -1, -1):
+        gx, gv = carry_x, carry_v
+        if k >= warmup:
+            gx = gx + cx * EG[k - warmup] + cb * viol[k - warmup]
+            gv = gv + cv * EV[k - warmup]
+        gv = gv + dtf * gx
+        gu = gv * MASK[k]
+        da = dtf * gu
+        dx, dp1, dp2 = net.backward_x(eff, H1[k], H2[k], da)
+        net.accumulate_weight_grads(geff, Z[k], H1[k], H2[k], da, dp1, dp2)
+        carry_x = gx - dx[:, 0]
+        carry_v = gu - dx[:, 1] + dx[:, 2]
+    return total, roll, bar
+
+
+class BarrierMLPModel(MLPModel):
+    """Stage-2 MLPModel whose rollout loss carries the gap barrier (w > 0). acc loss/params/replay unchanged."""
+
+    def __init__(self, variant, mean, std, dtype=np.float32, gap_barrier_weight=1.0, gap_barrier_smin=2.0, **kw):
+        super().__init__(variant, mean, std, dtype)
+        self.gap_barrier_weight, self.gap_barrier_smin = float(gap_barrier_weight), float(gap_barrier_smin)
+        self.last_terms = None
+
+    def rollout_loss(self, eff, seg, dt=0.1, horizon=80, warmup=30, geff=None, scale=1.0):
+        total, roll, bar = mlp_rollout_barrier(self.net, eff, seg[:4], dt, horizon, warmup, self.gap_barrier_weight,
+                                               self.gap_barrier_smin, geff, scale)
+        self.last_terms = (roll, bar)
+        return total
+
+    def meta(self):
+        return {**super().meta(), "gap_barrier_weight": self.gap_barrier_weight, "gap_barrier_smin": self.gap_barrier_smin}
+
+
+====W
+"""Spawned-worker entry (picklable by reference): install the stage-3 registry, then run stage2's own worker."""
+
+
+def work(args):
+    from phantomjam.stage3.registry import install
+    install()
+    from phantomjam.stage2 import sweep as S2
+    return S2._work(args)
+
+"""python -m phantomjam.stage3.sweep --config Configs/stage3/candidates.toml --workers N [--only ID] [--dry-run]
+
+Same protocol as stage2.sweep (spawned workers, 1 BLAS thread each, resumable via manifest.json, per-run logs) with
+model="gru" and the gap-barrier keys available. Output root default: Results/stage3.
+"""
+import os
+
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_k] = "1"
+
+import argparse  # noqa: E402
+import multiprocessing as mp  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from phantomjam.stage1.sweep import task_list  # noqa: E402
+from phantomjam.stage3 import registry  # noqa: E402
+from phantomjam.stage3.worker import work  # noqa: E402
+
+OUT = registry.OUT
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="Configs/stage3/candidates.toml")
+    ap.add_argument("--workers", type=int, default=14)
+    ap.add_argument("--only", action="append", help="run id (repeatable)")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out", default=str(OUT))
+    a = ap.parse_args(argv)
+    registry.install()
+    from phantomjam.stage2 import train as T
+    cfg = registry.load_config3(a.config)
+    out = Path(a.out)
+    tasks = task_list(cfg["runs"], a.only)
+    todo = [t for t in tasks if not T.is_complete(T.run_dir(out, t[0]["id"], t[1], t[2]))]
+    print(f"{len(tasks)} fits in config, {len(tasks) - len(todo)} complete, {len(todo)} to run, workers={a.workers}")
+    for r, c, s in todo:
+        extra = {"gru": f"L={r['history_len']} H={r['hidden']}", "history": f"L={r['history_len']}",
+                 "lag": f"tau0={r['tau0']}"}.get(r["model"], "")
+        print(f"  {'DRY ' if a.dry_run else ''}{r['id']:<11} {c:<8} seed {s}  ({r['model']} {r['weights']} {extra}, "
+              f"rollout_weight={r['rollout_weight']}, barrier w={r['gap_barrier_weight']} smin={r['gap_barrier_smin']}, "
+              f"horizon={r['horizon']}/{r['warmup']}, max_epochs={r['max_epochs']}, patience={r['patience']})")
+    if a.dry_run or not todo:
+        return 0
+    from phantomjam.stage1.data import pairs_sha256
+    sha = pairs_sha256()
+
+    def cost(r):                                       # longest fits first, for load balance
+        base = {"mlp": 1.0, "lag": 1.2, "history": 1.3 if r["history_len"] <= 10 else 1.8,
+                "gru": 4.0 * max(1.0, r["history_len"] / 30.0) * max(1.0, r["hidden"] / 36.0)}[r["model"]]
+        return r["max_epochs"] * base * (r["horizon"] / 80.0 if r["rollout_weight"] else 0.2)
+    todo.sort(key=lambda t: -cost(t[0]))
+    jobs = [(r, c, s, str(out), sha) for r, c, s in todo]
+    ctx = mp.get_context("spawn")
+    t0 = time.time()
+    fails = 0
+    with ctx.Pool(min(a.workers, len(jobs))) as pool:
+        for i, (name, status, secs, ep, be, bv) in enumerate(pool.imap_unordered(work, jobs), 1):
+            fails += status != "ok"
+            print(f"[{i}/{len(jobs)} {time.time() - t0:7.0f}s] {name}: {status} {secs:.0f}s epochs={ep} best_epoch={be} best_val={bv:.5f}",
+                  flush=True)
+    print(f"finished in {time.time() - t0:.0f}s, failures={fails}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+"""python -m phantomjam.stage3.evaluate --config Configs/stage3/candidates.toml [--out Results/stage3]
+        [--vs-stage1 NAME ...] [--vs-stage2 NAME ...] [--stage1-dir Results/stage1] [--stage2-dir Results/stage2]
+
+Runs stage2.evaluate.main unchanged after install() (gru loading, stage3 config loader). `--vs-stage2 NAME` compares against
+<stage2-dir>/predictions/NAME_seed{s}.csv / NAME_ensemble.csv; internally the comparator is passed as "s2:NAME" and the
+output labels/notes are rewritten afterwards from "stage1:s2:NAME" to "stage2:NAME".
+"""
+import os
+
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
+
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from phantomjam.stage3 import registry  # noqa: E402
+
+
+def _pop_multi(argv, flag):
+    vals, rest, i = [], [], 0
+    while i < len(argv):
+        if argv[i] == flag and i + 1 < len(argv):
+            vals.append(argv[i + 1])
+            i += 2
+        elif argv[i].startswith(flag + "="):
+            vals.append(argv[i].split("=", 1)[1])
+            i += 1
+        else:
+            rest.append(argv[i])
+            i += 1
+    return vals, rest
+
+
+def _pop_one(argv, flag, default):
+    vals, rest = _pop_multi(argv, flag)
+    return (vals[-1] if vals else default), rest
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    vs2, argv = _pop_multi(argv, "--vs-stage2")
+    s2dir, argv = _pop_one(argv, "--stage2-dir", str(registry.S2_OUT))
+    registry.install(s2dir)
+    from phantomjam.stage2 import evaluate as E2
+    if "--config" not in argv and not any(x.startswith("--config=") for x in argv):
+        argv += ["--config", "Configs/stage3/candidates.toml"]
+    vs1, rest = _pop_multi(argv, "--vs-stage1")
+    names = (vs1 or ["U-roll"]) + ["s2:" + n for n in vs2]
+    for n in names:
+        rest += ["--vs-stage1", n]
+    out, _ = _pop_one(rest, "--out", str(registry.OUT))
+    rc = E2.main(rest)
+    if vs2:
+        for f in ("paired_bootstrap.json", "paired_summary.csv", "summary.md"):
+            p = Path(out) / f
+            if p.exists():
+                t = p.read_text(encoding="utf-8")
+                for n in vs2:
+                    t = t.replace(f"stage1:s2:{n}", f"stage2:{n}").replace(f"Stage-1 comparator 's2:{n}'",
+                                                                          f"Stage-2 comparator '{n}'")
+                p.write_text(t, encoding="utf-8")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+"""python -m phantomjam.stage3.timing [--id U-gru36] [--controller human] [--steps 300] -> Results/stage3/timing.json
+One training epoch (steps_per_epoch steps + validation), single process, 1 BLAS thread."""
+import os
+
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_k] = "1"
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import time  # noqa: E402
+
+from phantomjam.stage3 import registry  # noqa: E402
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="Configs/stage3/candidates.toml")
+    ap.add_argument("--id", action="append")
+    ap.add_argument("--controller", default="human")
+    ap.add_argument("--steps", type=int, default=300)
+    a = ap.parse_args(argv)
+    registry.install()
+    from phantomjam.stage1 import data as D
+    from phantomjam.stage2 import train as T
+    cfg = registry.load_config3(a.config)
+    arr = D.load_arrays()[a.controller]
+    res = {}
+    for r in cfg["runs"]:
+        if a.id and r["id"] not in a.id:
+            continue
+        t0 = time.perf_counter()
+        out = T.train_one(arr, {**r, "max_epochs": 1, "steps_per_epoch": a.steps}, 0)
+        res[r["id"]] = {"epoch_seconds": out["history"][0]["seconds"], "total_seconds": time.perf_counter() - t0,
+                        "steps": a.steps, "controller": a.controller, "val_total": out["history"][0]["val_total"],
+                        "n_params": int(sum(v.size for v in out["params"].values()))}
+        print(r["id"], res[r["id"]], flush=True)
+    registry.OUT.mkdir(parents=True, exist_ok=True)
+    p = registry.OUT / "timing.json"
+    old = json.loads(p.read_text()) if p.exists() else {}
+    old.update(res)
+    p.write_text(json.dumps(old, indent=1))
+
+
+if __name__ == "__main__":
+    main()
+

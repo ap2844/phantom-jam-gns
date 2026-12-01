@@ -1,0 +1,644 @@
+{
+ "campaign": "cats_platoon",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.57,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "platoon_1.csv": {
+   "run_id": "2020-07-02_platoon_1",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 1071,
+     "dropped_missing": 250,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 821,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 821
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 1071,
+     "dropped_missing": 230,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 841,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 841
+     }
+    }
+   }
+  },
+  "platoon_2-4.csv": {
+   "run_id": "2020-07-02_platoon_2-4",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 4121,
+     "dropped_missing": 1530,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2591,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2591
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 4121,
+     "dropped_missing": 1550,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2571,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2571
+     }
+    }
+   }
+  },
+  "platoon_5.csv": {
+   "run_id": "2020-07-02_platoon_5",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 1341,
+     "dropped_missing": 370,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 971,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 971
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 1341,
+     "dropped_missing": 390,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 951,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 951
+     }
+    }
+   }
+  },
+  "platoon_6-10.csv": {
+   "run_id": "2020-07-02_platoon_6-10",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 5141,
+     "dropped_missing": 690,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4451,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 4451
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 5141,
+     "dropped_missing": 710,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4431,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 4431
+     }
+    }
+   }
+  },
+  "platoon_11-15.csv": {
+   "run_id": "2020-07-02_platoon_11-15",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 4901,
+     "dropped_missing": 340,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4561,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 4561
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 4901,
+     "dropped_missing": 360,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4541,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 4541
+     }
+    }
+   }
+  },
+  "platoon_16-17.csv": {
+   "run_id": "2020-07-02_platoon_16-17",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 2421,
+     "dropped_missing": 680,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1741,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 1741
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 2421,
+     "dropped_missing": 760,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1661,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 1661
+     }
+    }
+   }
+  },
+  "platoon_18-20.csv": {
+   "run_id": "2020-07-02_platoon_18-20",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Black-Mid",
+     "leader_vehicle": "Leading",
+     "rows_total": 3151,
+     "dropped_missing": 300,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2851,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2851
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Red-Last",
+     "leader_vehicle": "Black-Mid",
+     "rows_total": 3151,
+     "dropped_missing": 320,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2831,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2831
+     }
+    }
+   }
+  },
+  "platoon_201.csv": {
+   "run_id": "2020-07-02_platoon_201",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "pairs": {}
+  },
+  "platoon_202.csv": {
+   "run_id": "2020-07-02_platoon_202",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "pairs": {}
+  },
+  "platoon_203.csv": {
+   "run_id": "2020-07-02_platoon_203",
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "pairs": {}
+  }
+ }
+}

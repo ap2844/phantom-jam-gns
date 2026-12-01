@@ -1,0 +1,1795 @@
+{
+  "stage3_members": [
+    "DL/work/Results/stage3/",
+    "DL/work/Results/stage3/gradcheck_log.json",
+    "DL/work/Results/stage3/timing.json",
+    "DL/work/Results/stage3/_tmp_s2/",
+    "DL/work/Results/stage3/_tmp_s2/predictions/",
+    "DL/work/Results/stage3/_tmp_s2/predictions/FOO_seed0.csv"
+  ],
+  "stage12_non_smoke_members": [
+    "DL/work/Results/stage12/",
+    "DL/work/Results/stage12/logs/",
+    "DL/work/Results/stage12/logs/stage12_driver.log",
+    "DL/work/Results/stage12/_cache/",
+    "DL/work/Results/stage12/_cache/a_causal_539147_1.0_2264.4.npy",
+    "DL/work/Results/stage12/_cache/a_causal_539147_1.0_2264.4.npy.info.json"
+  ],
+  "stage13_or_later_result_members": [],
+  "test_dev_shared_runs": [
+    "2019-07-04_platoon4"
+  ],
+  "cohorts": {
+    "dev": {
+      "pairs": 150,
+      "event_count": 38,
+      "runs_by_controller": {
+        "ACC-max": {
+          "2019-07-04_platoon4": 12
+        },
+        "ACC-min": {
+          "2019-07-04_platoon5": 16,
+          "2019-07-04_platoon6": 20,
+          "2019-07-04_platoon7": 16,
+          "2019-07-04_platoon8": 16,
+          "2019-07-05_platoon2": 60
+        },
+        "human": {
+          "2019-07-04_platoon3": 10
+        }
+      },
+      "metrics": {
+        "U-roll": {
+          "rho": 0.8308369260856039,
+          "mae": 0.05286196913329445,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.383215360363018,
+          "mean_speed_rmse": 0.39169714976914594,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.7412587412587414,
+              "mae": 0.04436875815579411,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 3.027171795694547,
+              "mean_speed_rmse": 0.4414444596710773
+            },
+            "ACC-min": {
+              "rho": 0.7997791155466031,
+              "mae": 0.0542825717680859,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.7605118712199757,
+              "mean_speed_rmse": 0.3628246073008417
+            },
+            "human": {
+              "rho": 0.7818181818181817,
+              "mae": 0.04487010858096417,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 9.58107229899613,
+              "mean_speed_rmse": 0.7015689214811228
+            }
+          }
+        },
+        "V-ft": {
+          "rho": 0.9530752477887907,
+          "mae": 0.025077608937433826,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 1.635385541672665,
+          "mean_speed_rmse": 0.27331945879410785,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.9860139860139862,
+              "mae": 0.01538637308858698,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.8603436822171986,
+              "mean_speed_rmse": 0.29640089267840847
+            },
+            "ACC-min": {
+              "rho": 0.9469533968137703,
+              "mae": 0.02479947795829799,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.2191078561149662,
+              "mean_speed_rmse": 0.24773261334709235
+            },
+            "human": {
+              "rho": 0.8787878787878788,
+              "mae": 0.040267168488988744,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 6.693790148157764,
+              "mean_speed_rmse": 0.5731333598547458
+            }
+          }
+        },
+        "cf-MLP-jac": {
+          "rho": 0.8303569047513222,
+          "mae": 0.05369594288580906,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.349608733402963,
+          "mean_speed_rmse": 0.39129736463288706,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.7062937062937064,
+              "mae": 0.05112635494680914,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 3.3197917880210723,
+              "mean_speed_rmse": 0.451563445786139
+            },
+            "ACC-min": {
+              "rho": 0.8132839681377037,
+              "mae": 0.05376310902260086,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.7767411857478468,
+              "mean_speed_rmse": 0.3644248943034664
+            },
+            "human": {
+              "rho": 0.7212121212121211,
+              "mae": 0.05591972186167381,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 8.518093677846725,
+              "mean_speed_rmse": 0.6629456874655693
+            }
+          }
+        },
+        "cf-V-ft": {
+          "rho": 0.9425325570025334,
+          "mae": 0.026638614626670096,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 1.801044612372334,
+          "mean_speed_rmse": 0.2918552709778765,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.9160839160839163,
+              "mae": 0.028151975933240397,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.11099900166521,
+              "mean_speed_rmse": 0.3067310073033766
+            },
+            "ACC-min": {
+              "rho": 0.9452595678447171,
+              "mae": 0.024345684667394805,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.2670522353500866,
+              "mean_speed_rmse": 0.262650672756132
+            },
+            "human": {
+              "rho": 0.8424242424242423,
+              "mae": 0.054172084537509456,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 8.264201771105652,
+              "mean_speed_rmse": 0.647823244625606
+            }
+          }
+        },
+        "IDM-veh": {
+          "rho": 0.6833885950486688,
+          "mae": 0.11853810598335597,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.7892664656373336,
+          "mean_speed_rmse": 0.4965557808198667,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.7972027972027973,
+              "mae": 0.05672776808883446,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.816120920674468,
+              "mean_speed_rmse": 0.4289915930453622
+            },
+            "ACC-min": {
+              "rho": 0.6497608038820729,
+              "mae": 0.12900107495458513,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.4828239648387953,
+              "mean_speed_rmse": 0.4948098963926844
+            },
+            "human": {
+              "rho": 0.5757575757575757,
+              "mae": 0.05878450862504838,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 6.679505129814055,
+              "mean_speed_rmse": 0.5999801268172053
+            }
+          }
+        },
+        "IDM-type": {
+          "rho": 0.6836908307035868,
+          "mae": 0.11628370086335245,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 3.272358495979931,
+          "mean_speed_rmse": 0.5084840024321573,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.3356643356643357,
+              "mae": 0.0908490378091104,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 6.525545713231378,
+              "mean_speed_rmse": 0.5619067392877989
+            },
+            "ACC-min": {
+              "rho": 0.6382816791796373,
+              "mae": 0.12083671646133351,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.4828920288979135,
+              "mean_speed_rmse": 0.4910381773147946
+            },
+            "human": {
+              "rho": 0.5151515151515151,
+              "mae": 0.08852669687428502,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 9.473704613928017,
+              "mean_speed_rmse": 0.6676832797076309
+            }
+          }
+        },
+        "U-ft": {
+          "rho": 0.8286892750788925,
+          "mae": 0.05279402877167216,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.3942800435810385,
+          "mean_speed_rmse": 0.39179559614175824,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "U-ft-x4": {
+          "rho": 0.8311462731676965,
+          "mae": 0.05285625558538367,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.3810039624775126,
+          "mean_speed_rmse": 0.39172440601050973,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "U-roll-T-HPC": {
+          "rho": 0.8229645762033868,
+          "mae": 0.053711641056468196,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.3592163891404714,
+          "mean_speed_rmse": 0.3878570588757883,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "V-ft-T-HPC": {
+          "rho": 0.9506644739766212,
+          "mae": 0.025152608526770964,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 1.6802851761782571,
+          "mean_speed_rmse": 0.2706330787314285,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "U-roll-T-local": {
+          "rho": 0.8238179474643318,
+          "mae": 0.05308937660704592,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.3637428687760793,
+          "mean_speed_rmse": 0.3905907549528818,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "V-ft-T-local": {
+          "rho": 0.9538646162051647,
+          "mae": 0.02550278052852362,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 1.6063836761774113,
+          "mean_speed_rmse": 0.2637107498012706,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "contrasts": {
+        "V-ft minus cf-V-ft": {
+          "spearman_diff": 0.010542690786257358,
+          "mae_diff": -0.0015610056892362708,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.0006614342127837904,
+              0.02201687357733299
+            ],
+            "mae_diff": [
+              -0.0031227695231876257,
+              8.603318360279984e-05
+            ]
+          }
+        },
+        "V-ft minus IDM-veh": {
+          "spearman_diff": 0.26968665274012193,
+          "mae_diff": -0.09346049704592213,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.1930718971869445,
+              0.346977746087779
+            ],
+            "mae_diff": [
+              -0.11147125919130696,
+              -0.0748824842857539
+            ]
+          }
+        },
+        "V-ft minus U-roll": {
+          "spearman_diff": 0.12223832170318683,
+          "mae_diff": -0.027784360195860613,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.06345625717577148,
+              0.19688882273225516
+            ],
+            "mae_diff": [
+              -0.038340015687319415,
+              -0.017675138681649483
+            ]
+          }
+        },
+        "V-ft minus U-ft": {
+          "spearman_diff": 0.12438597270989826,
+          "mae_diff": -0.027716419834238337,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.0649573243308008,
+              0.19760801533437397
+            ],
+            "mae_diff": [
+              -0.038299649367537936,
+              -0.01750771378825287
+            ]
+          }
+        },
+        "V-ft minus U-ft-x4": {
+          "spearman_diff": 0.1219289746210942,
+          "mae_diff": -0.02777864664794984,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.06335773950975551,
+              0.1960012165746913
+            ],
+            "mae_diff": [
+              -0.03831968187137876,
+              -0.01766942513373871
+            ]
+          }
+        },
+        "U-roll minus cf-MLP-jac": {
+          "spearman_diff": 0.00048002133428171057,
+          "mae_diff": -0.0008339737525146148,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.017631254884463265,
+              0.020720644866617764
+            ],
+            "mae_diff": [
+              -0.002411040747049791,
+              0.00088305592027957
+            ]
+          }
+        },
+        "U-roll minus IDM-type": {
+          "spearman_diff": 0.14714609538201706,
+          "mae_diff": -0.063421731730058,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.10154645992374862,
+              0.2049607496243876
+            ],
+            "mae_diff": [
+              -0.07349582584933854,
+              -0.05314149926730283
+            ]
+          }
+        },
+        "cf-V-ft minus cf-MLP-jac": {
+          "spearman_diff": 0.11217565225121118,
+          "mae_diff": -0.02705732825913896,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.06146582981970845,
+              0.17638616249255043
+            ],
+            "mae_diff": [
+              -0.03588554430940383,
+              -0.017772939780481355
+            ]
+          }
+        },
+        "IDM-veh minus IDM-type": {
+          "spearman_diff": -0.00030223565491804827,
+          "mae_diff": 0.0022544051200035307,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.043846748915037946,
+              0.04081274467134297
+            ],
+            "mae_diff": [
+              0.001123555096410336,
+              0.0032918176956789605
+            ]
+          }
+        }
+      }
+    },
+    "cv": {
+      "pairs": 150,
+      "event_count": 38,
+      "runs_by_controller": {
+        "ACC-max": {
+          "2019-07-04_platoon4": 12
+        },
+        "ACC-min": {
+          "2019-07-04_platoon5": 16,
+          "2019-07-04_platoon6": 20,
+          "2019-07-04_platoon7": 16,
+          "2019-07-04_platoon8": 16,
+          "2019-07-05_platoon2": 60
+        },
+        "human": {
+          "2019-07-04_platoon3": 10
+        }
+      },
+      "metrics": {
+        "U-roll": {
+          "rho": 0.7353837948353261,
+          "mae": 0.06341847377666057,
+          "collisions_in_prediction_file": 4,
+          "mean_gap_rmse": 3.1509691123256376,
+          "mean_speed_rmse": 0.45986694929755456,
+          "collision_counts_by_seed": [
+            1,
+            4,
+            0,
+            2,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.04195804195804196,
+              "mae": 0.12066848478966775,
+              "collisions_in_prediction_file": 4,
+              "mean_gap_rmse": 11.794298683137342,
+              "mean_speed_rmse": 1.0087930558197167
+            },
+            "ACC-min": {
+              "rho": 0.781536119758286,
+              "mae": 0.05917652001313873,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.8988504452406672,
+              "mean_speed_rmse": 0.3903241440842363
+            },
+            "human": {
+              "rho": 0.7575757575757575,
+              "mae": 0.04901546873413172,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 8.806092566039217,
+              "mean_speed_rmse": 0.6913035282014345
+            }
+          }
+        },
+        "V-ft": {
+          "rho": 0.8344708653717943,
+          "mae": 0.0459448523797643,
+          "collisions_in_prediction_file": 4,
+          "mean_gap_rmse": 2.690211813817328,
+          "mean_speed_rmse": 0.3819680959162748,
+          "collision_counts_by_seed": [
+            1,
+            4,
+            0,
+            2,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.10489510489510491,
+              "mae": 0.09906881001924256,
+              "collisions_in_prediction_file": 4,
+              "mean_gap_rmse": 10.05409862915258,
+              "mean_speed_rmse": 0.9010135463697954
+            },
+            "ACC-min": {
+              "rho": 0.8935405603369346,
+              "mae": 0.04046538780250854,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.5752411146817868,
+              "mean_speed_rmse": 0.31187727211988653
+            },
+            "human": {
+              "rho": 0.5151515151515151,
+              "mae": 0.052333249801264116,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 8.125172584349942,
+              "mean_speed_rmse": 0.6562760999658199
+            }
+          }
+        },
+        "cf-MLP-jac": {
+          "rho": 0.8277825681141384,
+          "mae": 0.0570958315730249,
+          "collisions_in_prediction_file": 3,
+          "mean_gap_rmse": 2.8962982907934043,
+          "mean_speed_rmse": 0.4472385071402533,
+          "collision_counts_by_seed": [
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.8811188811188813,
+              "mae": 0.05276546103477773,
+              "collisions_in_prediction_file": 3,
+              "mean_gap_rmse": 8.77214862620873,
+              "mean_speed_rmse": 0.8536900235565489
+            },
+            "ACC-min": {
+              "rho": 0.7959680003662332,
+              "mae": 0.05811183353053748,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.934683699809987,
+              "mean_speed_rmse": 0.39370602706379915
+            },
+            "human": {
+              "rho": 0.8181818181818182,
+              "mae": 0.049287451162760586,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 8.153944652882753,
+              "mean_speed_rmse": 0.6447124324193132
+            }
+          }
+        },
+        "cf-V-ft": {
+          "rho": 0.8896342059647095,
+          "mae": 0.042992668761398414,
+          "collisions_in_prediction_file": 3,
+          "mean_gap_rmse": 2.5816602174486496,
+          "mean_speed_rmse": 0.3849804597309163,
+          "collision_counts_by_seed": [
+            1,
+            3,
+            1,
+            1,
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.7832167832167832,
+              "mae": 0.0546729411898406,
+              "collisions_in_prediction_file": 3,
+              "mean_gap_rmse": 8.994707261267118,
+              "mean_speed_rmse": 0.8653477743391603
+            },
+            "ACC-min": {
+              "rho": 0.8983073155099798,
+              "mae": 0.04144012697344064,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.5727020588285292,
+              "mean_speed_rmse": 0.31982140318134833
+            },
+            "human": {
+              "rho": 0.8060606060606059,
+              "mae": 0.048848876733127246,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 7.800668195204028,
+              "mean_speed_rmse": 0.6425756060354938
+            }
+          }
+        },
+        "IDM-veh": {
+          "rho": 0.7025610027112317,
+          "mae": 0.11553955772071559,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 2.9545729964776464,
+          "mean_speed_rmse": 0.5027592328925027,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.8041958041958043,
+              "mae": 0.05773860940118064,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 3.4643738434420697,
+              "mean_speed_rmse": 0.45134679510976056
+            },
+            "ACC-min": {
+              "rho": 0.6658350119025819,
+              "mae": 0.12567231973500287,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.593901777024327,
+              "mean_speed_rmse": 0.49888558147316364
+            },
+            "human": {
+              "rho": 0.5878787878787878,
+              "mae": 0.055201341921280414,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 6.959403589122819,
+              "mean_speed_rmse": 0.6140368963993309
+            }
+          }
+        },
+        "IDM-type": {
+          "rho": 0.720190230676919,
+          "mae": 0.11574997089499997,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 3.533513440883321,
+          "mean_speed_rmse": 0.5197636010399953,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.5314685314685316,
+              "mae": 0.09090491447487692,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 7.5337401802897235,
+              "mean_speed_rmse": 0.6037667392772399
+            },
+            "ACC-min": {
+              "rho": 0.6839406702069218,
+              "mae": 0.1204637764743342,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.6861049548858396,
+              "mean_speed_rmse": 0.5004370531059052
+            },
+            "human": {
+              "rho": 0.49090909090909085,
+              "mae": 0.08522732718366936,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 9.580069974363402,
+              "mean_speed_rmse": 0.6663396487116552
+            }
+          }
+        },
+        "U-ft": {
+          "rho": 0.7324716654073514,
+          "mae": 0.0636138803746532,
+          "collisions_in_prediction_file": 4,
+          "mean_gap_rmse": 3.136922806807612,
+          "mean_speed_rmse": 0.45937895664169104,
+          "collision_counts_by_seed": [
+            1,
+            4,
+            1,
+            1,
+            0
+          ]
+        },
+        "U-ft-x4": {
+          "rho": 0.7304129072403219,
+          "mae": 0.06394592583275151,
+          "collisions_in_prediction_file": 4,
+          "mean_gap_rmse": 3.1424346822465434,
+          "mean_speed_rmse": 0.4592284972929815,
+          "collision_counts_by_seed": [
+            1,
+            4,
+            0,
+            2,
+            0
+          ]
+        }
+      },
+      "contrasts": {
+        "V-ft minus cf-V-ft": {
+          "spearman_diff": -0.05516334059291528,
+          "mae_diff": 0.002952183618365887,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.15050753025729194,
+              0.01329983413035866
+            ],
+            "mae_diff": [
+              -0.0029529581749974097,
+              0.011189490091697405
+            ]
+          }
+        },
+        "V-ft minus IDM-veh": {
+          "spearman_diff": 0.1319098626605626,
+          "mae_diff": -0.06959470534095127,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.005767215251723311,
+              0.25339393707922997
+            ],
+            "mae_diff": [
+              -0.08586265874542766,
+              -0.051812955114988894
+            ]
+          }
+        },
+        "V-ft minus U-roll": {
+          "spearman_diff": 0.09908707053646815,
+          "mae_diff": -0.017473621396896278,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.0514963081035224,
+              0.16687555638645354
+            ],
+            "mae_diff": [
+              -0.025190770889856884,
+              -0.010503269397311164
+            ]
+          }
+        },
+        "V-ft minus U-ft": {
+          "spearman_diff": 0.10199919996444284,
+          "mae_diff": -0.01766902799488888,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.05339280779422586,
+              0.16938089001104095
+            ],
+            "mae_diff": [
+              -0.02534544292883363,
+              -0.010616816638011183
+            ]
+          }
+        },
+        "V-ft minus U-ft-x4": {
+          "spearman_diff": 0.10405795813147234,
+          "mae_diff": -0.018001073452987206,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.05336895333248536,
+              0.17401152541240322
+            ],
+            "mae_diff": [
+              -0.025672079782768236,
+              -0.01088355205541269
+            ]
+          }
+        },
+        "U-roll minus cf-MLP-jac": {
+          "spearman_diff": -0.0923987732788123,
+          "mae_diff": 0.006322642203635673,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.23244763789027534,
+              0.005022917046482665
+            ],
+            "mae_diff": [
+              -0.0007112869242991765,
+              0.016643007726862093
+            ]
+          }
+        },
+        "U-roll minus IDM-type": {
+          "spearman_diff": 0.015193564158407113,
+          "mae_diff": -0.05233149711833939,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.15404327098900195,
+              0.13915751351896039
+            ],
+            "mae_diff": [
+              -0.06538132020738624,
+              -0.038078569931324004
+            ]
+          }
+        },
+        "cf-V-ft minus cf-MLP-jac": {
+          "spearman_diff": 0.06185163785057113,
+          "mae_diff": -0.014103162811626492,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.012555759824234044,
+              0.12213128308348292
+            ],
+            "mae_diff": [
+              -0.021254149545781427,
+              -0.007616869525536212
+            ]
+          }
+        },
+        "IDM-veh minus IDM-type": {
+          "spearman_diff": -0.017629227965687333,
+          "mae_diff": -0.00021041317428439844,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.0681948833266521,
+              0.02584217306789248
+            ],
+            "mae_diff": [
+              -0.0018394943250554054,
+              0.0015490367609630404
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "pairs": 84,
+      "event_count": 21,
+      "runs_by_controller": {
+        "ACC-max": {
+          "2019-07-04_platoon4": 8
+        },
+        "ACC-min": {
+          "2019-07-04_platoon9": 16,
+          "2019-07-05_platoon1": 44
+        },
+        "human": {
+          "2019-07-04_platoon10": 16
+        }
+      },
+      "metrics": {
+        "U-roll": {
+          "rho": 0.8933481826465526,
+          "mae": 0.039823776773146045,
+          "collisions_in_prediction_file": 2,
+          "mean_gap_rmse": 3.410485534512696,
+          "mean_speed_rmse": 0.4650134861972229,
+          "collision_counts_by_seed": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.8571428571428572,
+              "mae": 0.050389948577222815,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 3.1848873592450895,
+              "mean_speed_rmse": 0.4841235367492186
+            },
+            "ACC-min": {
+              "rho": 0.8104473464851348,
+              "mae": 0.04125999528509789,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.7295310557946366,
+              "mean_speed_rmse": 0.349944644602677
+            },
+            "human": {
+              "rho": 0.9029411764705882,
+              "mae": 0.029154871451288263,
+              "collisions_in_prediction_file": 2,
+              "mean_gap_rmse": 9.826863917339224,
+              "mean_speed_rmse": 0.8869666169007713
+            }
+          }
+        },
+        "V-ft": {
+          "rho": 0.9289460362458236,
+          "mae": 0.02656932511002321,
+          "collisions_in_prediction_file": 1,
+          "mean_gap_rmse": 2.7672084222589852,
+          "mean_speed_rmse": 0.39061487443402787,
+          "collision_counts_by_seed": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.9761904761904763,
+              "mae": 0.02296686091612181,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.7200307725344428,
+              "mean_speed_rmse": 0.3065088354833517
+            },
+            "ACC-min": {
+              "rho": 0.8710752986940817,
+              "mae": 0.02727311049046869,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.2678734821445965,
+              "mean_speed_rmse": 0.27210333188463853
+            },
+            "human": {
+              "rho": 0.9235294117647058,
+              "mae": 0.025731362030303365,
+              "collisions_in_prediction_file": 1,
+              "mean_gap_rmse": 8.913303272550216,
+              "mean_speed_rmse": 0.8770861784695763
+            }
+          }
+        },
+        "cf-MLP-jac": {
+          "rho": 0.8634403158853903,
+          "mae": 0.044417315190307706,
+          "collisions_in_prediction_file": 15,
+          "mean_gap_rmse": 5.3334755729029535,
+          "mean_speed_rmse": 0.49717934816027604,
+          "collision_counts_by_seed": [
+            4,
+            1,
+            1,
+            8,
+            15
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.4761904761904762,
+              "mae": 0.0765725063394201,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 3.666448181100632,
+              "mean_speed_rmse": 0.4853011341781524
+            },
+            "ACC-min": {
+              "rho": 0.8192275632120035,
+              "mae": 0.04203443606371925,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.7385582121637746,
+              "mean_speed_rmse": 0.35352184655153635
+            },
+            "human": {
+              "rho": 0.8794117647058824,
+              "mae": 0.03727551634045827,
+              "collisions_in_prediction_file": 15,
+              "mean_gap_rmse": 19.647929371576033,
+              "mean_speed_rmse": 1.0418340861841116
+            }
+          }
+        },
+        "cf-V-ft": {
+          "rho": 0.9277918396274172,
+          "mae": 0.029183560884940663,
+          "collisions_in_prediction_file": 16,
+          "mean_gap_rmse": 4.722355756641581,
+          "mean_speed_rmse": 0.4249622424595297,
+          "collision_counts_by_seed": [
+            4,
+            1,
+            2,
+            8,
+            15
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.9285714285714287,
+              "mae": 0.03342283386751878,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.180938845481055,
+              "mean_speed_rmse": 0.3058801171992826
+            },
+            "ACC-min": {
+              "rho": 0.8813003612114478,
+              "mae": 0.026480346395702944,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.3165848913636258,
+              "mean_speed_rmse": 0.2764535044993805
+            },
+            "human": {
+              "rho": 0.9,
+              "mae": 0.037200978728293095,
+              "collisions_in_prediction_file": 16,
+              "mean_gap_rmse": 18.764704957014168,
+              "mean_speed_rmse": 1.0414110724402112
+            }
+          }
+        },
+        "IDM-veh": {
+          "rho": 0.8145185785157436,
+          "mae": 0.11128203121572436,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 4.107973437854535,
+          "mean_speed_rmse": 0.5173425046163925,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.9523809523809524,
+              "mae": 0.0615520716463334,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.8293933805621325,
+              "mean_speed_rmse": 0.3956069159234132
+            },
+            "ACC-min": {
+              "rho": 0.7033064740205615,
+              "mae": 0.13069281624140963,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.322781838696625,
+              "mean_speed_rmse": 0.4784804390570925
+            },
+            "human": {
+              "rho": 0.8352941176470589,
+              "mae": 0.06335656715409999,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 11.441731963342898,
+              "mean_speed_rmse": 0.7239430448102565
+            }
+          }
+        },
+        "IDM-type": {
+          "rho": 0.7715095676824948,
+          "mae": 0.11265189825300771,
+          "collisions_in_prediction_file": 0,
+          "mean_gap_rmse": 4.818640953098928,
+          "mean_speed_rmse": 0.5434448538195699,
+          "collision_counts_by_seed": [
+            0
+          ],
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.09523809523809526,
+              "mae": 0.10963204932137198,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 6.50547590423509,
+              "mean_speed_rmse": 0.559186454847242
+            },
+            "ACC-min": {
+              "rho": 0.639844401222562,
+              "mae": 0.12280965056541385,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 2.357957764437062,
+              "mean_speed_rmse": 0.47335315636377817
+            },
+            "human": {
+              "rho": 0.7382352941176471,
+              "mae": 0.07607025154730256,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 13.202785435012842,
+              "mean_speed_rmse": 0.7984179187649527
+            }
+          }
+        },
+        "U-ft": {
+          "rho": 0.8927002126151666,
+          "mae": 0.040059911452564496,
+          "collisions_in_prediction_file": 2,
+          "mean_gap_rmse": 3.4133350468789225,
+          "mean_speed_rmse": 0.464840819732925,
+          "collision_counts_by_seed": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        "U-ft-x4": {
+          "rho": 0.8935506732813608,
+          "mae": 0.039840382939707354,
+          "collisions_in_prediction_file": 2,
+          "mean_gap_rmse": 3.4243633574948253,
+          "mean_speed_rmse": 0.4655383672529537,
+          "collision_counts_by_seed": [
+            0,
+            1,
+            0,
+            0,
+            2
+          ]
+        },
+        "U-roll-T-HPC": {
+          "rho": 0.8841348587627823,
+          "mae": 0.04198614077772606,
+          "collisions_in_prediction_file": 7,
+          "mean_gap_rmse": 3.7006559019933993,
+          "mean_speed_rmse": 0.455819428607647,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            4,
+            7
+          ]
+        },
+        "V-ft-T-HPC": {
+          "rho": 0.9145894502379266,
+          "mae": 0.030666064268516154,
+          "collisions_in_prediction_file": 4,
+          "mean_gap_rmse": 3.0682442760177717,
+          "mean_speed_rmse": 0.384156115112144,
+          "collision_counts_by_seed": [
+            0,
+            0,
+            0,
+            4,
+            1
+          ]
+        },
+        "U-roll-T-local": {
+          "rho": 0.8799028044952921,
+          "mae": 0.042406670953560294,
+          "collisions_in_prediction_file": 5,
+          "mean_gap_rmse": 4.174581065706736,
+          "mean_speed_rmse": 0.47054357053890705,
+          "collision_counts_by_seed": [
+            3,
+            4,
+            4,
+            3,
+            1
+          ]
+        },
+        "V-ft-T-local": {
+          "rho": 0.918133036347069,
+          "mae": 0.028954277573293403,
+          "collisions_in_prediction_file": 3,
+          "mean_gap_rmse": 3.125217373965083,
+          "mean_speed_rmse": 0.38706520472131817,
+          "collision_counts_by_seed": [
+            1,
+            2,
+            3,
+            1,
+            0
+          ]
+        },
+        "cf-stability": {
+          "rho": 0.8788498531942899,
+          "mae": 0.04836263458041042,
+          "collisions_in_prediction_file": 16,
+          "mean_gap_rmse": 10.658786746464287,
+          "mean_speed_rmse": 0.5676213495083333,
+          "by_controller": {
+            "ACC-max": {
+              "rho": 0.7142857142857144,
+              "mae": 0.0671464853738802,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 7.495592477775,
+              "mean_speed_rmse": 0.5250733658
+            },
+            "ACC-min": {
+              "rho": 0.8225618227285358,
+              "mae": 0.05037348918010422,
+              "collisions_in_prediction_file": 0,
+              "mean_gap_rmse": 1.741023318645,
+              "mean_speed_rmse": 0.35687666132000007
+            },
+            "human": {
+              "rho": 0.9411764705882352,
+              "mae": 0.03143000443482382,
+              "collisions_in_prediction_file": 16,
+              "mean_gap_rmse": 45.68199673513125,
+              "mean_speed_rmse": 1.3791879220687497
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "V-ft minus cf-stability": {
+          "spearman_diff": 0.05009618305153374,
+          "mae_diff": -0.02179330947038722,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              -0.01764705882352935,
+              -0.005698642404520456
+            ],
+            "2019-07-04_platoon4": [
+              0.26190476190476186,
+              -0.04417962445775839
+            ],
+            "2019-07-04_platoon9": [
+              0.002941176470588225,
+              -0.019585474904932648
+            ],
+            "2019-07-05_platoon1": [
+              0.07174066243833699,
+              -0.024378525520436577
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.25,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.125,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.9375,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.022471688174874865,
+              0.07183533158415407
+            ],
+            "mae_diff": [
+              -0.02887073740226204,
+              -0.014844319426067997
+            ]
+          }
+        },
+        "V-ft minus cf-V-ft": {
+          "spearman_diff": 0.0011541966184064334,
+          "mae_diff": -0.0026142357749174613,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.0235294117647058,
+              -0.01146961669798973
+            ],
+            "2019-07-04_platoon4": [
+              0.04761904761904756,
+              -0.010455972951396969
+            ],
+            "2019-07-04_platoon9": [
+              -0.04117647058823515,
+              0.0028789927459091647
+            ],
+            "2019-07-05_platoon1": [
+              0.0012684989429175841,
+              3.41354943499557e-05
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.875,
+            "mae_diff": 0.5
+          },
+          "p_greater": {
+            "spearman_diff": 0.4375,
+            "mae_diff": 0.8125
+          },
+          "p_less": {
+            "spearman_diff": 0.625,
+            "mae_diff": 0.25
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.01707938938616703,
+              0.015602324769144874
+            ],
+            "mae_diff": [
+              -0.004901472936915753,
+              -0.00035720853207653737
+            ]
+          }
+        },
+        "V-ft minus IDM-veh": {
+          "spearman_diff": 0.11442745773008,
+          "mae_diff": -0.08471270610570111,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.08823529411764697,
+              -0.037625205123796614
+            ],
+            "2019-07-04_platoon4": [
+              0.023809523809523836,
+              -0.038585210730211594
+            ],
+            "2019-07-04_platoon9": [
+              0.2823529411764706,
+              -0.09969745431547845
+            ],
+            "2019-07-05_platoon1": [
+              0.16504580690627202,
+              -0.1047732517274727
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.625,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.3125,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.75,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.06371616873798983,
+              0.1783198694470803
+            ],
+            "mae_diff": [
+              -0.09660653470641622,
+              -0.07326103024427962
+            ]
+          }
+        },
+        "V-ft minus U-roll": {
+          "spearman_diff": 0.035597853599271034,
+          "mae_diff": -0.013254451663122831,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.020588235294117574,
+              -0.003423509420984898
+            ],
+            "2019-07-04_platoon4": [
+              0.11904761904761907,
+              -0.027423087661101006
+            ],
+            "2019-07-04_platoon9": [
+              -0.005882352941176561,
+              -0.017698529800773896
+            ],
+            "2019-07-05_platoon1": [
+              0.07498238195912621,
+              -0.012637195701485663
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.25,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.125,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.9375,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.012549924444080221,
+              0.058706126535194136
+            ],
+            "mae_diff": [
+              -0.017747205594497637,
+              -0.008574806055553214
+            ]
+          }
+        },
+        "V-ft minus U-ft": {
+          "spearman_diff": 0.03624582363065698,
+          "mae_diff": -0.013490586342541286,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.020588235294117574,
+              -0.0035785058104983725
+            ],
+            "2019-07-04_platoon4": [
+              0.1428571428571428,
+              -0.029592509015967813
+            ],
+            "2019-07-04_platoon9": [
+              -0.005882352941176561,
+              -0.017698529800773896
+            ],
+            "2019-07-05_platoon1": [
+              0.07498238195912621,
+              -0.012637195701485663
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.125,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.0625,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 1.0,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.01284217491719623,
+              0.059823312732865536
+            ],
+            "mae_diff": [
+              -0.018016884332439084,
+              -0.008783927670059298
+            ]
+          }
+        },
+        "V-ft minus U-ft-x4": {
+          "spearman_diff": 0.03539536296446277,
+          "mae_diff": -0.01327105782968414,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.020588235294117574,
+              -0.0035106917954317585
+            ],
+            "2019-07-04_platoon4": [
+              0.11904761904761907,
+              -0.027423087661101006
+            ],
+            "2019-07-04_platoon9": [
+              -0.005882352941176561,
+              -0.017698529800773896
+            ],
+            "2019-07-05_platoon1": [
+              0.07498238195912621,
+              -0.012637195701485663
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.25,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.125,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.9375,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.012546848726727518,
+              0.058706126535194136
+            ],
+            "mae_diff": [
+              -0.017761860124666597,
+              -0.008575179217309001
+            ]
+          }
+        },
+        "U-roll minus cf-stability": {
+          "spearman_diff": 0.014498329452262704,
+          "mae_diff": -0.008538857807264384,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              -0.03823529411764692,
+              -0.0022751329835355577
+            ],
+            "2019-07-04_platoon4": [
+              0.1428571428571428,
+              -0.01675653679665738
+            ],
+            "2019-07-04_platoon9": [
+              0.008823529411764786,
+              -0.001886945104158752
+            ],
+            "2019-07-05_platoon1": [
+              -0.0032417195207892213,
+              -0.011741329818950914
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.875,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.4375,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.625,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.0064919888025992715,
+              0.029195446535275102
+            ],
+            "mae_diff": [
+              -0.01248146224221277,
+              -0.004686763192437956
+            ]
+          }
+        },
+        "U-roll minus cf-MLP-jac": {
+          "spearman_diff": 0.029907866761162305,
+          "mae_diff": -0.004593538417161662,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.0235294117647058,
+              -0.008120644889170005
+            ],
+            "2019-07-04_platoon4": [
+              0.380952380952381,
+              -0.026182557762197287
+            ],
+            "2019-07-04_platoon9": [
+              0.002941176470588336,
+              0.0013352791840623573
+            ],
+            "2019-07-05_platoon1": [
+              -0.0045102184637069165,
+              -0.0015416116741427046
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.875,
+            "mae_diff": 0.25
+          },
+          "p_greater": {
+            "spearman_diff": 0.4375,
+            "mae_diff": 0.9375
+          },
+          "p_less": {
+            "spearman_diff": 0.625,
+            "mae_diff": 0.125
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              -0.010096469692356199,
+              0.06789746959551173
+            ],
+            "mae_diff": [
+              -0.00782247185542113,
+              -0.0012910418885066703
+            ]
+          }
+        },
+        "U-roll minus IDM-type": {
+          "spearman_diff": 0.12183861496405779,
+          "mae_diff": -0.07282812147986166,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.16470588235294115,
+              -0.04691538009601429
+            ],
+            "2019-07-04_platoon4": [
+              0.761904761904762,
+              -0.059242100744149165
+            ],
+            "2019-07-04_platoon9": [
+              0.3764705882352942,
+              -0.07420569065126567
+            ],
+            "2019-07-05_platoon1": [
+              0.16462297392529945,
+              -0.0842201878726979
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.5,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.25,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 0.8125,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.05863659831455694,
+              0.20604101189080565
+            ],
+            "mae_diff": [
+              -0.08171536498475603,
+              -0.06324000981610761
+            ]
+          }
+        },
+        "cf-V-ft minus cf-MLP-jac": {
+          "spearman_diff": 0.0643515237420269,
+          "mae_diff": -0.015233754305367032,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.020588235294117574,
+              -7.453761216517224e-05
+            ],
+            "2019-07-04_platoon4": [
+              0.4523809523809525,
+              -0.043149672471901324
+            ],
+            "2019-07-04_platoon9": [
+              0.03823529411764692,
+              -0.019242243362620703
+            ],
+            "2019-07-05_platoon1": [
+              0.06920366455250171,
+              -0.014212942869978323
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.125,
+            "mae_diff": 0.125
+          },
+          "p_greater": {
+            "spearman_diff": 0.0625,
+            "mae_diff": 1.0
+          },
+          "p_less": {
+            "spearman_diff": 1.0,
+            "mae_diff": 0.0625
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.01900561705697116,
+              0.10986683023928269
+            ],
+            "mae_diff": [
+              -0.020038059094463885,
+              -0.010096399843761334
+            ]
+          }
+        },
+        "IDM-veh minus IDM-type": {
+          "spearman_diff": 0.04300901083324882,
+          "mae_diff": -0.001369867037283381,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              0.09705882352941175,
+              -0.012713684393202578
+            ],
+            "2019-07-04_platoon4": [
+              0.8571428571428572,
+              -0.04807997767503858
+            ],
+            "2019-07-04_platoon9": [
+              0.08823529411764708,
+              0.0077932338634388795
+            ],
+            "2019-07-05_platoon1": [
+              0.07455954897815364,
+              0.007915868153289178
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.375,
+            "mae_diff": 0.875
+          },
+          "p_greater": {
+            "spearman_diff": 0.1875,
+            "mae_diff": 0.625
+          },
+          "p_less": {
+            "spearman_diff": 0.875,
+            "mae_diff": 0.4375
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.011437499581975564,
+              0.07742567509708301
+            ],
+            "mae_diff": [
+              -0.002972006907214442,
+              0.00024742878928479974
+            ]
+          }
+        },
+        "V-ft-T-HPC minus cf-stability": {
+          "spearman_diff": 0.03573959704363672,
+          "mae_diff": -0.017696570311894283,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              -0.06176470588235272,
+              0.007259711672073656
+            ],
+            "2019-07-04_platoon4": [
+              0.16666666666666663,
+              -0.03342771533529908
+            ],
+            "2019-07-04_platoon9": [
+              -0.01764705882352935,
+              -0.016325634601595987
+            ],
+            "2019-07-05_platoon1": [
+              0.06328400281888658,
+              -0.024409895832826586
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.5,
+            "mae_diff": 0.25
+          },
+          "p_greater": {
+            "spearman_diff": 0.25,
+            "mae_diff": 0.9375
+          },
+          "p_less": {
+            "spearman_diff": 0.8125,
+            "mae_diff": 0.125
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.0037076062940901433,
+              0.05922911501267488
+            ],
+            "mae_diff": [
+              -0.024582068892590764,
+              -0.010568928498253251
+            ]
+          }
+        },
+        "V-ft-T-local minus cf-stability": {
+          "spearman_diff": 0.03928318315277912,
+          "mae_diff": -0.019408357007117023,
+          "run_effects": {
+            "2019-07-04_platoon10": [
+              -0.044117647058823595,
+              0.003978570794983156
+            ],
+            "2019-07-04_platoon4": [
+              0.11904761904761907,
+              -0.03984256210100248
+            ],
+            "2019-07-04_platoon9": [
+              0.01764705882352935,
+              -0.018991877630207377
+            ],
+            "2019-07-05_platoon1": [
+              0.06680761099365762,
+              -0.02434883141877779
+            ]
+          },
+          "p_two_sided": {
+            "spearman_diff": 0.5,
+            "mae_diff": 0.25
+          },
+          "p_greater": {
+            "spearman_diff": 0.25,
+            "mae_diff": 0.9375
+          },
+          "p_less": {
+            "spearman_diff": 0.8125,
+            "mae_diff": 0.125
+          },
+          "support_size": 16,
+          "event_bootstrap_95pct": {
+            "spearman_diff": [
+              0.006493766526073081,
+              0.060063661240425656
+            ],
+            "mae_diff": [
+              -0.026230676472133237,
+              -0.012023062749229704
+            ]
+          }
+        }
+      }
+    }
+  }
+}

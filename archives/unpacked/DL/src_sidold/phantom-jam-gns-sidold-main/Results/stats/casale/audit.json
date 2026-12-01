@@ -1,0 +1,751 @@
+{
+ "campaign": "casale",
+ "summary": {
+  "n_files": 9,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 1,
+  "files_with_at_least_3_followers": 0,
+  "gap_dv_r_pooled": 0.9992171010964651,
+  "gap_dv_r_min_pair": 0.9963000309766856,
+  "gap_dv_r_median_pair": 0.9987015102229189,
+  "gap_dv_share_abs_err_over_0.2": 0.013486284746073178,
+  "hf_share_median": 0.7218404975992021,
+  "hours_platoon": 1.2279722222222222,
+  "passes": false,
+  "fails": [
+   "fewer than 3 followers (at most 1)"
+  ]
+ },
+ "files": {
+  "part3.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 2530,
+   "t_start": 55287.1,
+   "t_end": 55540.0,
+   "duration_s": 253.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 2530
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.1718244376889674,
+     24.85692666410112
+    ],
+    "Speed2": [
+     0.012000000330415513,
+     26.82599999888588
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.46830860403754,
+     67.50766201283867
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2504,
+     "r": 0.9987015102229189,
+     "rmse": 0.07096891912908164,
+     "share_abs_err_over_0.2": 0.010782747603833865,
+     "sx": 203.16075863090887,
+     "sy": 220.27853218243746,
+     "sxx": 4762.089582624323,
+     "syy": 4810.956696798039,
+     "sxy": 4780.217332183279
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7486298035791601,
+    "Speed2": 0.7335412380574884
+   }
+  },
+  "part4.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1151,
+   "t_start": 56070.0,
+   "t_end": 56185.0,
+   "duration_s": 115.10000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1151
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     33.43220111110976,
+     38.26386333339567
+    ],
+    "Speed2": [
+     32.144,
+     40.947999999923894
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     38.19640890702291,
+     80.20746414338697
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1151,
+     "r": 0.999337638742386,
+     "rmse": 0.057291474764598824,
+     "share_abs_err_over_0.2": 0.005212858384013901,
+     "sx": -104.61899899108077,
+     "sy": -89.9051455562199,
+     "sxx": 2642.435816891255,
+     "syy": 2669.4962509337092,
+     "sxy": 2654.077062734538
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7910769985571854,
+    "Speed2": 0.541958938987786
+   }
+  },
+  "part5.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1051,
+   "t_start": 56257.0,
+   "t_end": 56362.0,
+   "duration_s": 105.10000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1051
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     28.315536666217078,
+     39.00054777780184
+    ],
+    "Speed2": [
+     27.69299999978775,
+     39.31500000008784
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     30.917818213127237,
+     53.11517192911472
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1051,
+     "r": 0.9963000309766856,
+     "rmse": 0.06035929407798584,
+     "share_abs_err_over_0.2": 0.008563273073263558,
+     "sx": -125.59464297590935,
+     "sy": -112.22636486125906,
+     "sxx": 494.0637522817939,
+     "syy": 502.76594561142304,
+     "sxy": 496.50032402408146
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7447752018177354,
+    "Speed2": 0.7197597183078855
+   }
+  },
+  "part6.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 15061,
+   "t_start": 56388.0,
+   "t_end": 57894.0,
+   "duration_s": 1506.1000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 15061
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     14.711567798837384,
+     38.51851333476458
+    ],
+    "Speed2": [
+     16.486999997096483,
+     40.87500000429753
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     17.04165787879056,
+     92.32972202394501
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 15061,
+     "r": 0.9979822230833393,
+     "rmse": 0.05362929629496143,
+     "share_abs_err_over_0.2": 0.00916273819799482,
+     "sx": -223.1115821811903,
+     "sy": -201.35142952017546,
+     "sxx": 10595.62196487633,
+     "syy": 10709.709175992208,
+     "sxy": 10631.00708868273
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7239212768905188,
+    "Speed2": 0.7569149263448227
+   }
+  },
+  "part7.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 15230,
+   "t_start": 58067.1,
+   "t_end": 59590.0,
+   "duration_s": 1523.0,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 15230
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     21.20797222222221,
+     40.10351666649833
+    ],
+    "Speed2": [
+     20.758999999995712,
+     41.20799999913714
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     19.407659549941453,
+     137.7210617207462
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 166
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 15230,
+     "r": 0.9996934597487266,
+     "rmse": 0.061759084458697926,
+     "share_abs_err_over_0.2": 0.009061063690085358,
+     "sx": 33.8278000269098,
+     "sy": 65.57926213850182,
+     "sxx": 94128.38086985133,
+     "syy": 94420.61997887562,
+     "sxy": 94245.45540929565
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.41651047905316885,
+    "Speed2": 0.5715663078809298
+   }
+  },
+  "part8.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1001,
+   "t_start": 59630.0,
+   "t_end": 59730.0,
+   "duration_s": 100.10000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1001
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     25.12855333333333,
+     38.84415666671936
+    ],
+    "Speed2": [
+     24.403,
+     41.169000000043
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     30.27267452922571,
+     98.38264595664482
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1001,
+     "r": 0.9992459525980809,
+     "rmse": 0.09345225499549248,
+     "share_abs_err_over_0.2": 0.014985014985014986,
+     "sx": 258.95192690216686,
+     "sy": 291.2533133376943,
+     "sxx": 5168.383864751388,
+     "syy": 5164.740999026329,
+     "sxy": 5162.191403245004
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7463631167735164,
+    "Speed2": 0.8082462968507566
+   }
+  },
+  "part9.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 1551,
+   "t_start": 59775.0,
+   "t_end": 59930.0,
+   "duration_s": 155.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 1551
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     29.485897777809853,
+     38.3091344446209
+    ],
+    "Speed2": [
+     28.73399999994913,
+     38.09000000010981
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     26.553393379828677,
+     67.57530050453529
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1551,
+     "r": 0.9994184248092057,
+     "rmse": 0.05752011166531954,
+     "share_abs_err_over_0.2": 0.005802707930367505,
+     "sx": 79.33277682938913,
+     "sy": 86.34357779161569,
+     "sxx": 4389.719955861924,
+     "syy": 4387.195324411419,
+     "sxy": 4385.891849339406
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5365143477031268,
+    "Speed2": 0.6242000559612753
+   }
+  },
+  "part10.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3371,
+   "t_start": 59948.0,
+   "t_end": 60285.0,
+   "duration_s": 337.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 3371
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     24.094520000289375,
+     38.315307777660216
+    ],
+    "Speed2": [
+     23.899000001525092,
+     39.954000000411455
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     23.51356413770431,
+     81.77866119951095
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3371,
+     "r": 0.9973811361064783,
+     "rmse": 0.09527192293985794,
+     "share_abs_err_over_0.2": 0.022248590922574904,
+     "sx": 82.87112377100496,
+     "sy": 109.76181004650066,
+     "sxx": 5796.459842028564,
+     "syy": 5726.646486568856,
+     "sxy": 5746.25432020745
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.6970738456293984,
+    "Speed2": 0.8108648942619082
+   }
+  },
+  "part11.csv": {
+   "meta": {
+    "date": "2020-10-27",
+    "vehicle_order": [
+     "Rexton",
+     "Hyundai"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "n_cars_with_speed": 2,
+   "rows": 3261,
+   "t_start": 60519.0,
+   "t_end": 60845.0,
+   "duration_s": 326.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000582077,
+   "nan_counts": {},
+   "driver_values": {
+    "Driver2": {
+     "ACC": 3261
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.000514444421548973,
+     27.32728888651149
+    ],
+    "Speed2": [
+     0.0009999998110277485,
+     26.561000000960426
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     1.4633189379637006,
+     48.47344671963148
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2754,
+     "r": 0.9969876289141043,
+     "rmse": 0.1322063754141091,
+     "share_abs_err_over_0.2": 0.06245461147421932,
+     "sx": -278.92557780544587,
+     "sy": -233.5757553798981,
+     "sxx": 7901.908797850061,
+     "syy": 7818.848592992832,
+     "sxy": 7836.310765532358
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5653195741351924,
+    "Speed2": 0.5809806474643602
+   }
+  }
+ }
+}

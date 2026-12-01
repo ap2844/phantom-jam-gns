@@ -1,0 +1,8 @@
+{
+ "centred_selfcheck_max_abs_diff": 1.1168843627729075e-13,
+ "rows_in_expanding_window": 400,
+ "window": 11,
+ "order": 2,
+ "mean_abs_diff_causal_vs_centred": 0.024090570280492538,
+ "corr_causal_centred": 0.9963023769207557
+}

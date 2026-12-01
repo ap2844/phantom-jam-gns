@@ -1,0 +1,94 @@
+{
+  "config_id": "V-ft-lik",
+  "controller": "ACC-max",
+  "key": [
+    "Audi(A6)",
+    null
+  ],
+  "seed": 2,
+  "config": {
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 4096,
+    "grad_clip": 10.0,
+    "acc_weight": 1.0,
+    "rollout_weight": 1.0,
+    "horizon": 80,
+    "warmup": 30,
+    "rollout_segments": 256,
+    "steps_per_epoch": 300,
+    "max_epochs": 30,
+    "patience": 5,
+    "dtype": "float32",
+    "weights": "unconstrained",
+    "model": "v-ft",
+    "parent": "U-roll",
+    "include_parent": true,
+    "act": "tanh",
+    "out_c": null,
+    "out_r": null,
+    "pull_lambda": 0.0,
+    "noise_arm": "",
+    "noise_eta": 0.05,
+    "noise_alpha": 1.0,
+    "lik": true,
+    "lik_window": 41,
+    "lik_windows_per_step": 128,
+    "fixed_budget": false,
+    "controllers": [
+      "human",
+      "ACC-min",
+      "ACC-max"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "key": "follower",
+    "parent_src": "stage1",
+    "id": "V-ft-lik"
+  },
+  "code_sha256": {
+    "combined": "6992ac5c759ebdf370a2e6afd61c3ae1e6e830f7a0f847d19f1ac7d161500f24",
+    "files": {
+      "__init__.py": "b6e214ac752f6002cdd3f56103d815959a170f9c4f3ffc6fc173ca1d345ec32e",
+      "analyses.py": "e18e70affc5cd2269fdb3210bd233dbf37c796e2873d8d7b14fbd325ff1f02b1",
+      "evalcore.py": "15d9586227cce8f4fb4209fe5a276294a7a31970bbb194a2712ed94754eccc53",
+      "evaluate.py": "2dcecf6fb238c766a6e6181863682a5dcf81997bffb1f25495713375c59f986f",
+      "gnet.py": "64882aa86bb66337239b8070efabfff65a8f5bb64587d0a2c1ab56347dd6bdbb",
+      "margins.py": "293beaa6ad4da86d93042c94f75d22843c9a567f56a1b0d3b445aaa1562061b6",
+      "queue.py": "def1f3cbe7797d469f31fda4280e928d3801d17530e05851efd23a9ad73e5742",
+      "summarize.py": "958861c3c0d6031042ae9b7152835379cc84f1786a48e01c45e9f5453f631ae8",
+      "sweep.py": "4f4962361fb26878a2868e623364ade3efb3b0cd1f0cc94e3754cdee3a233ddc",
+      "train.py": "0001fd465d5d1248c9bb13b9f73d79e93a9f00a6ccc9f7df114f0bf4718efac5"
+    }
+  },
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "wall_time_s": 47.97858905792236,
+  "epochs_run": 5,
+  "best_epoch": 0,
+  "best_val_loss": -0.003681587107299807,
+  "stopped_early": true,
+  "numpy_version": "2.5.4",
+  "blas_threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "n_params": 4481,
+  "train_rows": 6000,
+  "val_rows": 600,
+  "ar1": {
+    "rho": 0.9740162044273301,
+    "sigma": 0.029201919476097654,
+    "rho_init": 0.99,
+    "sigma_init": 0.039141627464079
+  },
+  "saturation": null,
+  "parent_dir": "C:\\Users\\Anvay 4\\Downloads\\DL\\work\\Results\\stage1\\runs\\U-roll\\ACC-max_seed2",
+  "slot_seed": 1002,
+  "fallback_parent": false
+}

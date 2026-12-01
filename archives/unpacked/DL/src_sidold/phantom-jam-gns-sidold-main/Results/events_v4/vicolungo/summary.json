@@ -1,0 +1,38 @@
+{
+ "campaign": "vicolungo",
+ "slowdowns": {
+  "recovering": 5,
+  "truncated": 2,
+  "non_recovering_no_hold": 2
+ },
+ "events_after_merge": 3,
+ "events_by_status": {
+  "needs_dropped_sample": 3
+ },
+ "merged": {
+  "events_with_merge": 2,
+  "slowdowns_absorbed": 2,
+  "longest_window_s": 144.20000000000002,
+  "longest_window_event": "2019-02-28_JRC-VC_280219_part4_highway_v2e002"
+ },
+ "analysed_events": 0,
+ "pairs": 0,
+ "analysis": "amended analysis (3) (Docs/prereg_amendment_3.md (commit 79e9d06))",
+ "data_quality": {
+  "campaign": "vicolungo",
+  "n_files": 12,
+  "files_excluded_negative_r": 4,
+  "files_with_a_passing_pair": 2,
+  "pairs": 48,
+  "pairs_passing": 4,
+  "pairs_failing_r": 28,
+  "pairs_in_excluded_files": 16,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {},
+ "dip_rule": "R2",
+ "next_slowdown_boundary": true,
+ "floor_mps": 0.75,
+ "dataset_kind": "openACC"
+}

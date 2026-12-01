@@ -1,0 +1,6 @@
+# Option 3: leave one follower vehicle out. Audi(A8) always leads, so there are four folds.
+# BMW(X5) is always at position 3, so its fold is also a held-out-position fold.
+# The held-out vehicle's leader and follower still appear in train at the same times.
+name = "lovo"
+kind = "lovo"
+holdout_vehicle = "Tesla(Model3)"   # default fold; splits.lovo_folds() iterates over all four

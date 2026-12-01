@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-11-27T08:06:27.608862+00:00",
+  "checkpoint": "source/tests/report and completed training artifacts saved; scheduled jobs continue",
+  "pilot_models_saved": 60,
+  "fixed_budget_complete": 0,
+  "active_jobs": "     JOBID      STATE            NAME               NODELIST(REASON)\n     17837    PENDING      phantom-cf            (QOSMaxGRESPerUser)\n     17839    PENDING   phantom-final                   (Dependency)\n     17838    PENDING   phantom-audit                   (Dependency)\n     17834    RUNNING   phantom-audit                           cn02\n",
+  "jobs": {
+    "original_grid": 17834,
+    "cf_baseline": 17837,
+    "equal_budget_grid": 17838,
+    "finalizer": 17839
+  },
+  "secondary": "UGA download blocked by cluster DNS for drive.google.com; no substitute data",
+  "resume": "Read STATE.md; squeue -u $USER; after jobs finish python -m phantomjam.finalize --historical and python -m phantomjam.report --out-dir outputs"
+}

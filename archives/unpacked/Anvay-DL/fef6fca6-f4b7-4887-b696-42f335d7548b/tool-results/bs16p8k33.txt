@@ -1,0 +1,729 @@
+"""python -m phantomjam.stage1.evaluate --config Configs/stage1/ablation.toml [--out Results/stage1]
+
+Builds per-(config, seed) systems {human, ACC-min, ACC-max}, runs the Stage-0 canonical replay on ALL
+train/val/test events (events_v4), scores per split (train, val, dev = train+val pooled, test) with the Stage-0
+score function, and runs the Stage-0 strict paired event bootstrap of every config's seed ensemble and each seed
+against (a) Subhi's monotone checkpoints (same seeds / same seed set), (b) the U-roll reproduction when it exists,
+(c) the cf-stability baseline when Inputs/cf_baseline_predictions.json exists (test only).
+A system whose controller nets are missing is skipped with a note, unless the config names a `fallback_config`:
+then the missing controllers' nets of the same seed are taken from that config and the system is labelled.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import phantomjam.stage0  # noqa: F401
+from phantomjam.stage0 import compare as cp, s1_data
+from phantomjam.stage0.common import CKPT_DIR, INPUTS, TYPES, jsonable
+from phantomjam.stage0.nets import MonotoneNet, SubhiSystem
+from phantomjam.stage0.ptload import load_pt
+from phantomjam.stage0.replay_np import replay_events
+from phantomjam.stage1.nets import AccNet, BoundNet
+from phantomjam.stage1.sweep import load_config
+from phantomjam.stage1.train import is_complete, run_dir
+
+OUT = Path(__file__).resolve().parents[3] / "Results" / "stage1"
+KEY = ["event_id", "pair_id"]
+SPLITS = {"train": ["train"], "val": ["val"], "dev": ["train", "val"], "test": ["test"]}
+SUBHI = "subhi_monotone"
+
+
+def _norm(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    if "failed" not in df:
+        df["failed"] = ~np.isfinite(df["D_hat"].to_numpy(float))
+    if "failure_reason" not in df:
+        df["failure_reason"] = np.where(df["failed"], "non-finite or missing prediction", "")
+    return df
+
+
+def ensemble(preds: list) -> pd.DataFrame:
+    base = preds[0][KEY].copy()
+    base["D_hat"] = np.stack([p.D_hat.to_numpy(float) for p in preds]).mean(0)   # NaN propagates
+    for col in ("failed", "non_positive_gap", "still_falling"):
+        base[col] = np.stack([p[col].to_numpy(bool) for p in preds]).any(0)
+    base["failure_reason"] = ["; ".join(sorted({p.failure_reason.iloc[i] for p in preds} - {""}))
+                              for i in range(len(base))]
+    for col in ("speed_rmse", "gap_rmse"):
+        base[col] = np.stack([p[col].to_numpy(float) for p in preds]).mean(0)
+    return base
+
+
+def load_net(d: Path) -> BoundNet:
+    z = np.load(d / "params.npz")
+    variant = str(z["variant"])
+    net = AccNet(variant, z["input_mean"], z["input_std"], np.float32)
+    return BoundNet(net, {k: z[k].astype(np.float32) for k in ("W1", "b1", "W2", "b2", "W3", "b3")})
+
+
+def build_systems(cfg: dict, root: Path, notes: list) -> dict:
+    """{(config_id, seed): (label, SubhiSystem)}"""
+    runs = {r["id"]: r for r in cfg["runs"]}
+    systems = {}
+    for r in cfg["runs"]:
+        for s in r["seeds"]:
+            nets, src, fb_used = {}, {}, []
+            for c in TYPES:
+                d = run_dir(root, r["id"], c, s)
+                if is_complete(d):
+                    nets[c], src[c] = load_net(d), r["id"]
+                    continue
+                fb = r.get("fallback_config")
+                fd = run_dir(root, fb, c, s) if fb else None
+                if fb and fb in runs and is_complete(fd):
+                    nets[c], src[c] = load_net(fd), fb
+                    fb_used.append(c)
+            if set(nets) != set(TYPES):
+                notes.append(f"SKIPPED {r['id']} seed {s}: missing controller nets {sorted(set(TYPES) - set(nets))}")
+                continue
+            if all(v == r["id"] for v in src.values()):
+                label = r["id"]
+            else:
+                own = sorted(c for c in TYPES if src[c] == r["id"])
+                label = f"{r['id']} ({'+'.join(own) or 'none'} only; {'/'.join(fb_used)} nets from {r['fallback_config']})"
+                notes.append(f"{r['id']} seed {s}: composite system, own nets for {own}, "
+                             f"{fb_used} borrowed from {r['fallback_config']}")
+            if not any(v == r["id"] for v in src.values()):
+                notes.append(f"SKIPPED {r['id']} seed {s}: no own nets")
+                continue
+            systems[(r["id"], s)] = (label, SubhiSystem(nets))
+    return systems
+
+
+def subhi_systems(seeds, notes: list) -> dict:
+    out = {}
+    for s in seeds:
+        try:
+            nets = {c: MonotoneNet(load_pt(CKPT_DIR / f"{c}_seed_{s}.pt")["model_state_dict"]) for c in TYPES}
+        except FileNotFoundError:
+            notes.append(f"Subhi checkpoint seed {s} not found; comparisons for that seed skipped")
+            continue
+        out[s] = SubhiSystem(nets)
+    return out
+
+
+def md_table(df: pd.DataFrame, cols, fmt=None) -> str:
+    fmt = fmt or {}
+    L = ["| " + " | ".join(cols) + " |", "| " + " | ".join("---" for _ in cols) + " |"]
+    for _, r in df.iterrows():
+        cells = []
+        for c in cols:
+            v = r[c]
+            if isinstance(v, (float, np.floating)):
+                cells.append("" if not np.isfinite(v) else fmt.get(c, "{:.3f}").format(v))
+            else:
+                cells.append("" if v is None else str(v))
+        L.append("| " + " | ".join(cells) + " |")
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="Configs/stage1/ablation.toml")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--n-boot", type=int, default=1000)
+    ap.add_argument("--n-boot-paired", type=int, default=1000)
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    out = Path(a.out)
+    cfg = load_config(a.config)
+    notes: list = []
+    pairs = pd.read_parquet(s1_data.PAIRS)
+    events = pd.read_parquet(s1_data.EVENTS).reset_index(drop=True)
+    (out / "predictions").mkdir(parents=True, exist_ok=True)
+    meta = events[["event_id", "pair_id", "controller_type", "D", "scored", "split"]]
+
+    systems = build_systems(cfg, out, notes)
+    seeds_all = sorted({s for (_, s) in systems})
+    sub = subhi_systems(sorted(set(seeds_all) | {0, 1, 2, 3, 4}), notes)
+
+    preds = {}                                   # (config_id, seed) -> pred frame ; seed None = ensemble
+    labels = {}
+    for s, sysm in sub.items():
+        preds[(SUBHI, s)] = _norm(replay_events(sysm, pairs, events))
+        labels[(SUBHI, s)] = "Subhi monotone checkpoint (canonical replay)"
+    for (cid, s), (label, sysm) in systems.items():
+        preds[(cid, s)] = _norm(replay_events(sysm, pairs, events))
+        labels[(cid, s)] = label
+    cfg_ids = [r["id"] for r in cfg["runs"] if any(k[0] == r["id"] for k in systems)]
+    seeds_of = {cid: sorted(s for (c, s) in systems if c == cid) for cid in cfg_ids}
+    # ensembles; the Subhi ensemble is built per seed set so that comparisons use identical seeds
+    ens = {}
+    for cid in cfg_ids:
+        ens[(cid, "ens")] = ensemble([preds[(cid, s)] for s in seeds_of[cid]])
+        labels[(cid, "ens")] = f"{labels[(cid, seeds_of[cid][0])].split(' (')[0]} seed-mean ensemble (n={len(seeds_of[cid])})"
+        have = [s for s in seeds_of[cid] if (SUBHI, s) in preds]
+        if have:
+            ens[(SUBHI, "ens", cid)] = ensemble([preds[(SUBHI, s)] for s in have])
+    sub_all = [s for s in sorted(sub)]
+    if sub_all:
+        ens[(SUBHI, "ens")] = ensemble([preds[(SUBHI, s)] for s in sub_all])
+        labels[(SUBHI, "ens")] = f"Subhi monotone seed-mean ensemble (n={len(sub_all)})"
+    for k, p in {**preds, **{kk: v for kk, v in ens.items() if len(kk) == 2}}.items():
+        name = f"{k[0]}_seed{k[1]}" if k[1] != "ens" else f"{k[0]}_ensemble"
+        meta.merge(p, on=KEY, how="left", validate="one_to_one").to_csv(out / "predictions" / f"{name}.csv", index=False)
+
+    # ------------------------------------------------------------------ scores
+    rows = []
+    sets = {name: events[events.split.isin(sp)] for name, sp in SPLITS.items()}
+    for k, p in {**preds, **{kk: v for kk, v in ens.items() if len(kk) == 2}}.items():
+        for sname, ev in sets.items():
+            sp = p.merge(ev[KEY], on=KEY, how="inner")
+            extra = {"config_id": k[0], "seed": "ensemble" if k[1] == "ens" else k[1], "split": sname}
+            for r in cp.table_rows(labels[k], sp, ev, a.n_boot, extra):
+                rows.append(r)
+    summary = pd.DataFrame(rows)
+    summary.to_csv(out / "summary.csv", index=False)
+
+    # ------------------------------------------------------------------ paired bootstraps
+    cf, cfinfo = None, {"status": "BLOCKED"}
+    try:
+        from phantomjam.stage0 import comparators as cm
+        cf, cfinfo = cm.load_cf_baseline(sets["test"])
+    except Exception as exc:                          # missing file is the normal case
+        notes.append(f"cf baseline not loaded: {exc}")
+    paired = []
+
+    def pb(model_key, comp_key, a_df, b_df, split, comp_label):
+        ev = sets[split]
+        ent = {"model": labels.get(model_key, str(model_key)), "model_config": model_key[0],
+               "seed": "ensemble" if model_key[1] == "ens" else model_key[1], "comparator": comp_label, "split": split}
+        try:
+            req = cp.required_events(ev)[KEY]       # strict_join rejects keys outside the required set
+            fa = a_df.merge(req, on=KEY, how="inner")
+            fb = b_df.merge(req, on=KEY, how="inner")
+            res = cp.paired_bootstrap(ev, fa, fb, ent["model"], comp_label, n_boot=a.n_boot_paired)
+            ent.update(groups=res["groups"], n_boot=res["n_boot"], bootstrap_seed=res["seed"])   # do not clobber `seed`
+            ent["status"] = "ok"
+        except cp.PairedKeyError as exc:
+            ent.update(status="UNAVAILABLE", reason=str(exc))
+        paired.append(ent)
+
+    uroll = "U-roll" if "U-roll" in cfg_ids else None
+    for cid in cfg_ids:
+        for sk in seeds_of[cid] + ["ens"]:
+            mk = (cid, sk)
+            ma = preds[mk] if sk != "ens" else ens[mk]
+            for split in ("dev", "test"):
+                # vs Subhi monotone (same seed / same seed set)
+                if sk != "ens" and (SUBHI, sk) in preds:
+                    pb(mk, None, ma, preds[(SUBHI, sk)], split, f"{SUBHI} seed{sk}")
+                elif sk == "ens" and (SUBHI, "ens", cid) in ens:
+                    pb(mk, None, ma, ens[(SUBHI, "ens", cid)], split, f"{SUBHI} ensemble (same seeds)")
+                # vs U-roll (same seed / ensemble)
+                if uroll and cid != uroll:
+                    ub = (uroll, sk)
+                    if sk == "ens" and ub in ens:
+                        pb(mk, None, ma, ens[ub], split, "U-roll ensemble")
+                    elif sk != "ens" and ub in preds:
+                        pb(mk, None, ma, preds[ub], split, f"U-roll seed{sk}")
+            if cf is not None:
+                pb(mk, None, ma, _norm(cf), "test", "cf_stability_mlp_unconstrained (supplied)")
+    if cf is None:
+        notes.append(f"cf baseline comparison BLOCKED: {cfinfo.get('needed_file', 'Inputs/cf_baseline_predictions.json')} "
+                     "not present")
+    (out / "paired_bootstrap.json").write_text(json.dumps(jsonable(paired), indent=1, allow_nan=False), encoding="utf-8")
+    prow = []
+    for e in paired:
+        for g, r in (e.get("groups") or {}).items():
+            prow.append({"model_config": e["model_config"], "seed": e["seed"], "comparator": e["comparator"],
+                         "split": e["split"], "group": g, "n_pairs": r["n_pairs"],
+                         "spearman_model": r["spearman_a"], "spearman_comp": r["spearman_b"],
+                         "spearman_diff": r["spearman_diff"], "spearman_diff_lo": r["spearman_diff_lo"],
+                         "spearman_diff_hi": r["spearman_diff_hi"], "mae_diff": r["mae_diff"],
+                         "mae_diff_lo": r["mae_diff_lo"], "mae_diff_hi": r["mae_diff_hi"]})
+    pdf = pd.DataFrame(prow)
+    pdf.to_csv(out / "paired_summary.csv", index=False)
+
+    # ------------------------------------------------------------------ markdown
+    L = ["# Stage 1 summary", "",
+         f"Config: `{a.config}`. Canonical numpy replay (events_v4), Stage-0 score function, n_boot={a.n_boot} "
+         f"(CIs) / {a.n_boot_paired} (paired). Splits: train, val, dev = train+val pooled (model-selection score), test (all reported).",
+         "dev/train/val events are in-sample for the acceleration objective; the closed-loop D is not a training target.", ""]
+    if notes:
+        L += ["## Notes", ""] + [f"- {n}" for n in notes] + [""]
+    ok = summary[summary.score_status.astype(str).eq("available")]
+    for sname in ("dev", "test"):
+        L += [f"## Seed-mean of per-seed scores, split = {sname}", ""]
+        per = ok[(ok.split == sname) & (ok.seed.astype(str) != "ensemble")]
+        agg = (per.groupby(["config_id", "group"], sort=False)
+               .agg(n_seeds=("seed", "nunique"), spearman_mean=("spearman", "mean"), spearman_min=("spearman", "min"),
+                    spearman_max=("spearman", "max"), mae_mean=("mae", "mean")).reset_index())
+        e = ok[(ok.split == sname) & (ok.seed.astype(str) == "ensemble")][["config_id", "group", "spearman", "mae"]]
+        agg = agg.merge(e.rename(columns={"spearman": "ens_spearman", "mae": "ens_mae"}), on=["config_id", "group"], how="left")
+        for g in ("overall", "human", "ACC-min", "ACC-max"):
+            L += [f"### {g}", "", md_table(agg[agg.group == g], ["config_id", "n_seeds", "spearman_mean", "spearman_min",
+                                                               "spearman_max", "mae_mean", "ens_spearman", "ens_mae"],
+                                           {"mae_mean": "{:.4f}", "ens_mae": "{:.4f}"}), ""]
+    L += ["## Paired bootstrap, pooled (model - comparator)", ""]
+    if len(pdf):
+        sel = pdf[pdf.group == "overall"]
+        L += [md_table(sel, ["model_config", "seed", "comparator", "split", "n_pairs", "spearman_diff", "spearman_diff_lo",
+                             "spearman_diff_hi", "mae_diff", "mae_diff_lo", "mae_diff_hi"],
+                       {"mae_diff": "{:+.4f}", "mae_diff_lo": "{:+.4f}", "mae_diff_hi": "{:+.4f}"}), ""]
+    L += ["Per-controller paired results: `paired_summary.csv`, `paired_bootstrap.json`. Per-pair predictions: `predictions/`.", ""]
+    (out / "summary.md").write_text("\n".join(L), encoding="utf-8")
+    print(f"evaluate done in {time.time() - t0:.0f}s: {len(summary)} score rows, {len(paired)} paired comparisons; "
+          f"notes={len(notes)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+"""Torch-free port of Subhi's data split (src_main training_data.py) and validation objective
+(src_main train.py: make_rollout_chunks, fixed_validation_segments, rollout_loss, validation_losses).
+
+Logic is copied statement-for-statement; only torch tensors are replaced by float32 numpy arrays.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from phantomjam.config import load_config
+from phantomjam.splits import assign_split
+
+INPUT_COLUMNS = ["gap", "dv", "v"]
+CONTROLLER_TYPES = ["human", "ACC-min", "ACC-max"]
+EARLY_STOPPING_RUNS = {"human": "2019-07-04_platoon3", "ACC-max": "2019-07-04_platoon4"}
+EARLY_STOPPING_FRACTION = 0.15
+EARLY_STOPPING_BUFFER_S = 60.0
+ROLLOUT_COLUMNS = ["x", "v", "x_lead", "v_lead", "t"]
+DT = 0.1  # Configs/data.toml sampling.dt
+
+
+@dataclass
+class ControllerData:
+    controller_type: str
+    train: pd.DataFrame
+    validation: pd.DataFrame
+    test: pd.DataFrame
+    excluded: pd.DataFrame
+    buffer: pd.DataFrame
+    input_mean: np.ndarray
+    input_std: np.ndarray
+    validation_source: str
+
+
+def carve_early_stopping_block(frame, controller_type, run_id, fraction=EARLY_STOPPING_FRACTION,
+                               buffer_s=EARLY_STOPPING_BUFFER_S):
+    eligible = frame[(frame["controller_type"] == controller_type) & (frame["run_id"] == run_id)
+                     & (frame["_base_split"] == "train")].copy()
+    if eligible.empty:
+        raise ValueError(f"No training rows found for {controller_type} in {run_id}")
+    spans = eligible.groupby(["run_id", "chunk_id"], observed=True)["t"].agg(start="min", end="max")
+    t0, t1 = spans["start"].min(), spans["end"].max()
+    cutoff = t0 + (1.0 - fraction) * (t1 - t0)
+    early_keys = set(spans.index[spans["start"] >= cutoff])
+    buffer_keys = set(spans.index[(spans["start"] < cutoff) & (spans["end"] > cutoff - buffer_s)])
+    rows = frame[(frame["controller_type"] == controller_type) & (frame["run_id"] == run_id)
+                 & (frame["_base_split"] == "train")]
+    keys = pd.MultiIndex.from_arrays([rows["run_id"].astype(str), rows["chunk_id"].astype(str)])
+    early_keys = {(str(a), str(b)) for a, b in early_keys}
+    buffer_keys = {(str(a), str(b)) for a, b in buffer_keys}
+    early = frame.loc[rows.index[keys.isin(early_keys)]].copy()
+    buf = frame.loc[rows.index[keys.isin(buffer_keys)]].copy()
+    return early, buf
+
+
+def prepare_controller_data(frame, controller_type) -> ControllerData:
+    controller = frame[frame["controller_type"] == controller_type].copy()
+    if controller.empty:
+        raise ValueError(f"No rows found for {controller_type}")
+    early = pd.DataFrame(columns=controller.columns)
+    buffer = pd.DataFrame(columns=controller.columns)
+    if controller_type == "ACC-min":
+        validation = controller[controller["_base_split"] == "val"].copy()
+        source = "configured validation split"
+    else:
+        run_id = EARLY_STOPPING_RUNS[controller_type]
+        early, buffer = carve_early_stopping_block(controller, controller_type, run_id)
+        validation = early.copy()
+        source = f"time-block validation: {run_id}"
+    train = controller[controller["_base_split"] == "train"].copy()
+    train = train.drop(index=early.index.union(buffer.index))
+    test = controller[controller["_base_split"] == "test"].copy()
+    excluded = controller[controller["_base_split"] == "excluded"].copy()
+    if train.empty:
+        raise ValueError(f"Training set is empty for {controller_type}")
+    x_train = train[INPUT_COLUMNS].to_numpy(dtype=np.float64)
+    mean, std = x_train.mean(axis=0), x_train.std(axis=0)
+    if not (np.all(np.isfinite(mean)) and np.all(np.isfinite(std)) and np.all(std > 1e-8)):
+        raise ValueError(f"bad input statistics for {controller_type}")
+    return ControllerData(controller_type, train, validation, test, excluded, buffer,
+                          mean.astype(np.float32), std.astype(np.float32), source)
+
+
+def prepare_all(pairs: pd.DataFrame, split_labels: pd.Series) -> dict:
+    if len(pairs) != len(split_labels):
+        raise ValueError("Split labels and pair table have different lengths")
+    frame = pairs.copy()
+    frame["_base_split"] = split_labels.reindex(frame.index)
+    if frame["_base_split"].isna().any():
+        raise ValueError("Some rows have no assigned base split")
+    return {c: prepare_controller_data(frame, c) for c in CONTROLLER_TYPES}
+
+
+def build_datasets(pairs: pd.DataFrame) -> dict:
+    cfg = load_config("Configs/splits/by_run_time_blocks.toml")
+    return prepare_all(pairs, assign_split(pairs, cfg))
+
+
+# ------------------------------------------------------------ rollout validation objective
+def make_rollout_chunks(frame: pd.DataFrame, dt: float = DT, order: str = "appearance") -> list:
+    """Subhi: groupby(["run_id","chunk_id"], sort=False); >=81 rows; regular dt grid (atol .02)."""
+    chunks = []
+    gb = frame.groupby(["run_id", "chunk_id"], sort=(order == "sorted"), observed=True)
+    for _, group in gb:
+        group = group.sort_values("t")
+        if len(group) < 81:
+            continue
+        times = group["t"].to_numpy(dtype=np.float32)
+        if not np.allclose(np.diff(times), dt, atol=0.02):
+            continue
+        chunks.append(group[ROLLOUT_COLUMNS].to_numpy(dtype=np.float32))
+    return chunks
+
+
+def fixed_validation_segments(chunks, count=256):
+    candidates = []
+    for chunk in chunks:
+        last_start = len(chunk) - 81
+        if last_start < 0:
+            continue
+        starts = np.linspace(0, last_start, num=min(4, last_start + 1), dtype=int)
+        for start in starts:
+            candidates.append(chunk[start:start + 81])
+    if not candidates:
+        raise ValueError("No valid rollout segments in validation data")
+    if len(candidates) > count:
+        idx = np.linspace(0, len(candidates) - 1, count, dtype=int)
+        candidates = [candidates[i] for i in idx]
+    return np.stack(candidates)
+
+
+def rollout_loss(net, segments, input_std, dt=DT, warmup_steps=30) -> float:
+    """0.5*(speed_loss+gap_loss), 80 transitions, scored after `warmup_steps`; float32 throughout."""
+    data = np.asarray(segments, dtype=np.float32)
+    x_true, v_true, x_lead, v_lead = data[:, :, 0], data[:, :, 1], data[:, :, 2], data[:, :, 3]
+    x_pred, v_pred = x_true[:, 0].copy(), v_true[:, 0].copy()
+    dtf = np.float32(dt)
+    gap_scale, speed_scale = np.float32(float(input_std[0])), np.float32(float(input_std[2]))
+    speed_err, gap_err = [], []
+    for step in range(80):
+        gap = x_lead[:, step] - x_pred
+        dv = v_lead[:, step] - v_pred
+        a = net(np.stack([gap, dv, v_pred], axis=1))
+        v_pred = np.maximum(v_pred + a * dtf, np.float32(0.0)).astype(np.float32)
+        x_pred = (x_pred + v_pred * dtf).astype(np.float32)
+        if step >= warmup_steps:
+            true_gap = x_lead[:, step + 1] - x_true[:, step + 1]
+            pred_gap = x_lead[:, step + 1] - x_pred
+            speed_err.append(((v_pred - v_true[:, step + 1]) / speed_scale) ** 2)
+            gap_err.append(((pred_gap - true_gap) / gap_scale) ** 2)
+    speed_loss = np.stack(speed_err).mean(dtype=np.float32)
+    gap_loss = np.stack(gap_err).mean(dtype=np.float32)
+    return float(np.float32(0.5) * (speed_loss + gap_loss))
+
+
+def validation_losses(net, dataset: ControllerData, input_std, rollout_count=256, order="appearance",
+                      dtype=np.float32):
+    """(acc_val, rollout_val): acc MSE over ALL validation rows, rollout over fixed segments."""
+    x = dataset.validation[INPUT_COLUMNS].to_numpy(dtype=np.float32)
+    y = dataset.validation["a"].to_numpy(dtype=np.float32)
+    pred = np.concatenate([net(x[s:s + 8192]) for s in range(0, len(x), 8192)])
+    acc = float(np.mean((pred.astype(np.float32) - y) ** 2, dtype=np.float32))
+    segs = fixed_validation_segments(make_rollout_chunks(dataset.validation, DT, order), count=rollout_count)
+    return acc, rollout_loss(net, segs, input_std), int(len(segs)), int(len(x))
+"""S1: rebuild (optional) and verify the frozen data tables without changing any rule.
+
+rebuild(): runs phantomjam.load_openacc.main and phantomjam.events_v4.main(['--campaign','astazero']) under
+a guard. Both modules write into committed `Results/...` paths (and, on Windows, with CRLF line endings,
+and the all-campaign overview `Results/events_v4/summary.md` is regenerated from only the campaigns whose
+parquets exist). The guard hashes every file under `work/Results` (outside `Results/stage0`) before the run,
+keeps the regenerated versions of any changed file in `Results/stage0/s1_regenerated/`, restores the
+originals from `src_sidold` (byte copy) and reports the differences, including a line-ending-normalised
+comparison. Nothing is ever left modified.
+"""
+from __future__ import annotations
+
+import hashlib
+import shutil
+
+import pandas as pd
+
+from phantomjam.learn_data import validate_frozen_counts
+from phantomjam.stage0.common import OUT, SID, WORK, sha256
+
+PAIRS = WORK / "Data/processed/astazero/pairs.parquet"
+EVENTS = WORK / "Data/processed/astazero/events_v4.parquet"
+EXPECTED_ROWS, EXPECTED_CHUNKS = 539_147, 867
+
+
+def _snapshot() -> dict:
+    return {p.relative_to(WORK).as_posix(): sha256(p) for p in (WORK / "Results").rglob("*")
+            if p.is_file() and "stage0" not in p.relative_to(WORK / "Results").parts[:1]}
+
+
+def _lf(path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def rebuild() -> dict:
+    from phantomjam import events_v4, load_openacc
+    before = _snapshot()
+    load_openacc.main([])
+    events_v4.main(["--campaign", "astazero"])
+    after = _snapshot()
+    changed = sorted(k for k in before if after.get(k) != before[k])
+    new = sorted(k for k in after if k not in before)
+    rep = {"changed_by_frozen_modules": [], "new_files": new}
+    keep = OUT / "s1_regenerated"
+    keep.mkdir(parents=True, exist_ok=True)
+    for rel in changed:
+        p, orig = WORK / rel, SID / rel
+        keep_name = rel.replace("/", "__")
+        shutil.copy2(p, keep / keep_name)
+        entry = {"path": rel, "identical_after_line_ending_normalisation": _lf(p) == _lf(orig)}
+        shutil.copy2(orig, p)                    # restore the committed bytes
+        entry["restored_byte_identical_to_sidold"] = sha256(p) == sha256(orig) == before[rel]
+        rep["changed_by_frozen_modules"].append(entry)
+    for rel in new:                              # nothing new is expected; remove and record if it happens
+        (WORK / rel).unlink()
+    rep["tree_identical_to_before"] = _snapshot() == before
+    return rep
+
+
+def verify() -> dict:
+    pairs = pd.read_parquet(PAIRS)
+    events = pd.read_parquet(EVENTS)
+    counts = validate_frozen_counts(events)          # asserts the frozen numbers
+    return {
+        "pair_rows": int(len(pairs)), "pair_rows_expected": EXPECTED_ROWS,
+        "chunks": int(pairs["chunk_id"].nunique()), "chunks_expected": EXPECTED_CHUNKS,
+        "pair_counts_match": bool(len(pairs) == EXPECTED_ROWS and pairs["chunk_id"].nunique() == EXPECTED_CHUNKS),
+        "frozen_counts": counts, "frozen_counts_asserted": True,
+        "events_v4_rows": int(len(events)),
+        "test_required_rows": int((events[events.split == "test"].scored.astype(bool)
+                                   & events[events.split == "test"].D.notna()).sum()),
+        "sha256_pairs_parquet": sha256(PAIRS), "sha256_events_v4_parquet": sha256(EVENTS),
+    }
+"""Scoring (assess.score_available semantics, torch-free) and strict paired event bootstrap.
+
+Required set = rows of the test events with scored == True and D notna (84 of 84 in v4).
+A missing or non-finite required prediction makes the pooled score UNAVAILABLE; a clearly labelled
+complete-case sensitivity is reported next to it, never instead of it.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from phantomjam.evaluate import event_structure, resample_rows, score_v2, spearman
+
+KEY = ["event_id", "pair_id"]
+STRATA = ("vehicle", "setting")
+
+
+class PairedKeyError(ValueError):
+    """Raised when a paired comparison would need to drop or invent rows."""
+
+
+def required_events(events: pd.DataFrame) -> pd.DataFrame:
+    return events[events.scored.astype(bool) & events.D.notna()].copy()
+
+
+# ------------------------------------------------------------------ completeness
+def completeness(pred: pd.DataFrame, events: pd.DataFrame) -> dict:
+    """Counts over the required set; groups: overall + each controller type."""
+    req = required_events(events)
+    j = req.merge(pred, on=KEY, how="left", validate="one_to_one", suffixes=("", "_p"))
+    out = {}
+    groups = [("overall", j)] + [(str(g), b) for g, b in j.groupby("controller_type", observed=True)]
+    for name, b in groups:
+        d = b["D_hat"].to_numpy(float) if "D_hat" in b else np.full(len(b), np.nan)
+        missing_row = b["failed"].isna() if "failed" in b else pd.Series(True, index=b.index)
+        failed = b["failed"].fillna(True).astype(bool) if "failed" in b else missing_row
+        reasons = b.loc[failed & b.get("failure_reason", pd.Series("", index=b.index)).astype(str).ne(""),
+                        "failure_reason"].value_counts().to_dict() if "failure_reason" in b else {}
+        out[name] = {
+            "n_required": int(len(b)), "n_finite": int(np.isfinite(d).sum()),
+            "n_missing_row": int(missing_row.sum()), "n_failed": int(failed.sum()),
+            "failure_reasons": {str(k): int(v) for k, v in reasons.items()},
+            "n_nonfinite": int((~np.isfinite(d)).sum()),
+            "n_non_positive_gap": int(b["non_positive_gap"].fillna(False).astype(bool).sum()) if "non_positive_gap" in b else None,
+            "n_still_falling": int(b["still_falling"].fillna(False).astype(bool).sum()) if "still_falling" in b else None,
+            "mean_speed_rmse": float(b["speed_rmse"].mean()) if "speed_rmse" in b else None,
+            "mean_gap_rmse": float(b["gap_rmse"].mean()) if "gap_rmse" in b else None,
+        }
+    return out
+
+
+# ------------------------------------------------------------------ scoring
+def score_available(pred: pd.DataFrame, events: pd.DataFrame, n_boot: int = 1000):
+    """assess.score_available semantics. Returns (summary, table|None)."""
+    target = required_events(events)
+    joined = target.merge(pred[KEY + ["D_hat"]], on=KEY, how="left", validate="one_to_one")
+    missing = int((~np.isfinite(joined.D_hat.to_numpy(float))).sum())
+    if missing:
+        return {"available": False, "n_required": len(target), "n_missing_or_nonfinite": missing,
+                "reason": "Required predictions failed; no complete-case score substituted"}, None
+    tab = score_v2(pred, events, n_boot=n_boot)
+    return {"available": True, "n_required": len(target), "n_missing_or_nonfinite": 0}, tab
+
+
+def complete_case_score(pred: pd.DataFrame, events: pd.DataFrame, n_boot: int = 1000):
+    """SENSITIVITY ONLY: score restricted to required rows with a finite D_hat."""
+    target = required_events(events)
+    j = target.merge(pred[KEY + ["D_hat"]], on=KEY, how="left", validate="one_to_one")
+    ok = j[np.isfinite(j.D_hat.to_numpy(float))]
+    if len(ok) < 3:
+        return None
+    ev2 = events.merge(ok[KEY], on=KEY, how="inner")
+    return score_v2(pred, ev2, n_boot=n_boot)
+
+
+def table_rows(label: str, pred: pd.DataFrame, events: pd.DataFrame, n_boot: int = 1000,
+               extra: dict | None = None) -> list[dict]:
+    """Rows (pooled + per controller) for the comparison table of one predictor."""
+    comp = completeness(pred, events)
+    summary, tab = score_available(pred, events, n_boot)
+    cc = None if summary["available"] else complete_case_score(pred, events, n_boot)
+    rows = []
+    for grp, c in comp.items():
+        r = {"model": label, "group": grp, **(extra or {}),
+             "score_status": "available" if summary["available"] else "UNAVAILABLE (incomplete required set)",
+             **{k: c[k] for k in ("n_required", "n_finite", "n_failed", "n_nonfinite", "n_non_positive_gap",
+                                  "n_still_falling", "mean_speed_rmse", "mean_gap_rmse")},
+             "failure_reasons": "; ".join(f"{k} x{v}" for k, v in c["failure_reasons"].items())}
+        for src, pre in ((tab, ""), (cc, "complete_case_")):
+            if src is not None and grp in src.index:
+                s = src.loc[grp]
+                for k in ("n_units", "n_pairs", "spearman", "spearman_lo", "spearman_hi", "mae", "mae_lo",
+                          "mae_hi"):
+                    r[pre + k] = float(s[k])
+            else:
+                for k in ("spearman", "spearman_lo", "spearman_hi", "mae", "mae_lo", "mae_hi"):
+                    r[pre + k] = np.nan
+        rows.append(r)
+    return rows
+
+
+# ------------------------------------------------------------------ strict paired bootstrap
+def strict_join(events: pd.DataFrame, a: pd.DataFrame, b: pd.DataFrame, a_name: str, b_name: str) -> pd.DataFrame:
+    """Required rows with both predictions. Fails loudly on duplicates, key-set mismatch or non-finite."""
+    req = required_events(events).reset_index(drop=True)
+    for nm, p in ((a_name, a), (b_name, b)):
+        if p.duplicated(KEY).any():
+            raise PairedKeyError(f"{nm}: duplicate (event_id, pair_id) rows")
+        miss = req.merge(p[KEY].assign(_h=1), on=KEY, how="left")["_h"].isna().sum()
+        if miss:
+            raise PairedKeyError(f"{nm}: {int(miss)} of {len(req)} required keys missing")
+        extra = len(p.merge(req[KEY], on=KEY, how="left", indicator=True).query("_merge=='left_only'"))
+        if extra:
+            raise PairedKeyError(f"{nm}: {extra} keys outside the required set (key-set mismatch)")
+    e = req.merge(a[KEY + ["D_hat"]].rename(columns={"D_hat": "a"}), on=KEY, how="left", validate="one_to_one")
+    e = e.merge(b[KEY + ["D_hat"]].rename(columns={"D_hat": "b"}), on=KEY, how="left", validate="one_to_one")
+    for col, nm in (("a", a_name), ("b", b_name)):
+        bad = int((~np.isfinite(e[col].to_numpy(float))).sum())
+        if bad:
+            raise PairedKeyError(f"{nm}: {bad} non-finite required predictions")
+    return e
+
+
+def paired_bootstrap(events: pd.DataFrame, a: pd.DataFrame, b: pd.DataFrame, a_name: str, b_name: str,
+                     n_boot: int = 1000, seed: int = 0, ci: float = 0.95) -> dict:
+    """Paired event bootstrap of Spearman and MAE differences (a - b), overall and per controller type.
+
+    Whole events are resampled within vehicle x setting strata (evaluate.event_structure /
+    resample_rows); the same resampled rows score both predictors. Raises PairedKeyError (never
+    drops rows) when the key sets differ or any prediction is non-finite.
+    """
+    e = strict_join(events, a, b, a_name, b_name)
+    lo_q, hi_q = (1 - ci) / 2, 1 - (1 - ci) / 2
+    out = {"a": a_name, "b": b_name, "difference": "a - b", "n_boot": n_boot, "seed": seed, "groups": {}}
+    blocks = [("overall", e)] + [(str(g), x.reset_index(drop=True))
+                                 for g, x in e.groupby("controller_type", sort=True, observed=True)]
+    rng = np.random.default_rng(seed)
+    for name, blk in blocks:
+        y, pa, pb = blk.D.to_numpy(float), blk.a.to_numpy(float), blk.b.to_numpy(float)
+        rows, strata = event_structure(blk, STRATA)
+        ds, dm = [], []
+        for _ in range(n_boot):
+            ix, _ = resample_rows(rows, strata, rng)
+            ds.append(spearman(pa[ix], y[ix]) - spearman(pb[ix], y[ix]))
+            dm.append(float(np.mean(np.abs(pa[ix] - y[ix])) - np.mean(np.abs(pb[ix] - y[ix]))))
+        res = {"n_events": int(blk.event_id.nunique()), "n_pairs": int(len(blk)),
+               "spearman_a": spearman(pa, y), "spearman_b": spearman(pb, y),
+               "mae_a": float(np.mean(np.abs(pa - y))), "mae_b": float(np.mean(np.abs(pb - y)))}
+        res["spearman_diff"] = res["spearman_a"] - res["spearman_b"]
+        res["mae_diff"] = res["mae_a"] - res["mae_b"]
+        for k, vals in (("spearman_diff", np.array(ds)), ("mae_diff", np.array(dm))):
+            ok = vals[np.isfinite(vals)]
+            res[f"{k}_lo"] = float(np.quantile(ok, lo_q)) if ok.size else float("nan")
+            res[f"{k}_hi"] = float(np.quantile(ok, hi_q)) if ok.size else float("nan")
+            res[f"{k}_n_boot_valid"] = int(ok.size)
+            res[f"{k}_frac_boot_gt0"] = float((ok > 0).mean()) if ok.size else float("nan")
+        out["groups"][name] = res
+    return out
+# Stage 1a single-factor ablation (STAGE1_PLAN.md). 50 network fits.
+# rollout_weight is the OUTER weight of the rollout loss (Subhi Configs/baselines.toml: 1.0); the 0.5 of
+# STAGE1_PLAN ("acc + 0.5*rollout") is the factor inside the rollout loss, 0.5*(speed_mse + gap_mse).
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+horizon = 80            # transitions (81 samples)
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+
+[[run]]
+id = "M-roll"
+weights = "monotone"
+rollout_weight = 1.0
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-roll"
+weights = "unconstrained"
+rollout_weight = 1.0
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-acc"
+weights = "unconstrained"
+rollout_weight = 0.0      # acceleration MSE only; selection on acc validation MSE
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "M-roll-200"
+weights = "monotone"
+rollout_weight = 1.0
+max_epochs = 200
+patience = 20
+controllers = ["ACC-min"]
+seeds = [0, 1, 2, 3, 4]
+fallback_config = "M-roll"   # evaluate.py: human / ACC-max nets of the same seed are taken from M-roll

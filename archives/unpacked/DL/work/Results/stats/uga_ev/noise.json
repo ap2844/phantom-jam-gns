@@ -1,0 +1,554 @@
+{
+ "campaign": "uga_ev",
+ "method": "Speed-noise measurement and leader-only slowdown counts for a campaign (no event, dip, D or label).\n\nNoise, measured on steady-speed stretches of every car's recorded speed, at the file's own sampling\nrate (1 Hz files: the original 1 s samples only, not the 0.1 s interpolation):\n  steady stretch: at least 20 s where the speed stays within a 1 m/s range and above 5 m/s, no\n                  missing sample (stretches are cut into non-overlapping 20 s pieces);\n  sigma_diff:     1.4826 x MAD of the second differences / sqrt(6) (white noise; drift and slow\n                  oscillation cancel);\n  sigma_resid:    SD of the residual from a centred 5 s moving average (catches noise correlated\n                  over a few samples, but also includes real speed hunting).\n  The dataset's noise is the larger of the two medians over all stretches of all cars (fixed before\n  any floor was computed; a floor set too high only removes small dips).\nLeader-only: the platoon leader's slowdowns under event rule v2 (amendment 1, A1, via\nphantomjam.events_v2.classify) per file, with each one's leader depth (start level minus the leader's\nminimum over its A1 window).",
+ "summary": {
+  "steady_pieces": 214,
+  "sigma_diff_median": 0.02781210666454715,
+  "sigma_resid_median": 0.037683900311444446,
+  "sigma_diff_p90": 0.04002340703358412,
+  "sigma_resid_p90": 0.06019744755673112,
+  "noise_mps": 0.037683900311444446,
+  "raw_steps_s": [
+   0.1
+  ],
+  "by_step": {
+   "0.1": {
+    "files": 10,
+    "steady_pieces": 214,
+    "sigma_diff_median": 0.02781210666454715,
+    "sigma_resid_median": 0.037683900311444446,
+    "noise_mps": 0.037683900311444446
+   }
+  },
+  "leader_slowdowns_by_status": {
+   "recovering": 26,
+   "non_recovering_held": 10,
+   "truncated": 10,
+   "non_recovering_no_hold": 1
+  },
+  "leader_depths_v2": [
+   2.010641999999997,
+   2.0918680000001224,
+   2.277814000000024,
+   2.3073000000000796,
+   2.340115999999906,
+   2.469677999999888,
+   2.952238000000005,
+   4.343340000000177,
+   4.351512000000488,
+   4.440361999999968,
+   4.446031999999965,
+   4.496691999999761,
+   4.553733999999828,
+   4.583532000000037,
+   4.594621999999806,
+   4.6315660000009,
+   4.810909999999986,
+   4.901800000000058,
+   4.9078360000000245,
+   5.057709999999201,
+   5.09733600000007,
+   5.158056000000286,
+   5.327274000000177,
+   5.363455999999982,
+   5.427730000000308,
+   5.879158000000748,
+   5.913194000000821,
+   10.915068000000003,
+   10.94080999999978,
+   10.979411999999737,
+   11.036572000000138,
+   11.096889999999984,
+   11.215794,
+   11.219851999999648,
+   11.325137999999873,
+   11.43697600000013
+  ]
+ },
+ "files": {
+  "exp01.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 11,
+     "sigma_diff_median": 0.026873939845612784,
+     "sigma_resid_median": 0.028703904228426103
+    },
+    "2": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.031110822253707336,
+     "sigma_resid_median": 0.046010506614002654
+    },
+    "3": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.044502397007854355,
+     "sigma_resid_median": 0.050411859602554676
+    },
+    "4": {
+     "steady_pieces": 4,
+     "sigma_diff_median": 0.02775157977300312,
+     "sigma_resid_median": 0.04412477038830637
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 74.5,
+     "status": "recovering",
+     "leader_depth": 2.277814000000024
+    },
+    {
+     "t_fall": 142.3,
+     "status": "recovering",
+     "leader_depth": 4.583532000000037
+    },
+    {
+     "t_fall": 222.3,
+     "status": "non_recovering_held",
+     "leader_depth": 10.915068000000003
+    },
+    {
+     "t_fall": 349.9,
+     "status": "recovering",
+     "leader_depth": 4.6315660000009
+    },
+    {
+     "t_fall": 425.9,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp02.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 11,
+     "sigma_diff_median": 0.023575224256455012,
+     "sigma_resid_median": 0.023867517496921214
+    },
+    "2": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.030293709217857536,
+     "sigma_resid_median": 0.0335900530728779
+    },
+    "3": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.03189767184377921,
+     "sigma_resid_median": 0.033337928105712344
+    },
+    "4": {
+     "steady_pieces": 5,
+     "sigma_diff_median": 0.026904203291385338,
+     "sigma_resid_median": 0.03836682529253505
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 125.7,
+     "status": "recovering",
+     "leader_depth": 4.440361999999968
+    },
+    {
+     "t_fall": 193.5,
+     "status": "non_recovering_held",
+     "leader_depth": 11.036572000000138
+    },
+    {
+     "t_fall": 305.9,
+     "status": "recovering",
+     "leader_depth": 4.594621999999806
+    },
+    {
+     "t_fall": 424.8,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp03.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 13,
+     "sigma_diff_median": 0.022697584329063335,
+     "sigma_resid_median": 0.02662237847843927
+    },
+    "2": {
+     "steady_pieces": 8,
+     "sigma_diff_median": 0.03324439518063739,
+     "sigma_resid_median": 0.043705522187315826
+    },
+    "3": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.042035926177427824,
+     "sigma_resid_median": 0.055375180615241014
+    },
+    "4": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.03362268825278732,
+     "sigma_resid_median": 0.04951406080549851
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 59.3,
+     "status": "recovering",
+     "leader_depth": 2.340115999999906
+    },
+    {
+     "t_fall": 131.5,
+     "status": "recovering",
+     "leader_depth": 4.496691999999761
+    },
+    {
+     "t_fall": 210.6,
+     "status": "non_recovering_held",
+     "leader_depth": 11.215794
+    },
+    {
+     "t_fall": 338.3,
+     "status": "non_recovering_held",
+     "leader_depth": 5.913194000000821
+    },
+    {
+     "t_fall": 429.5,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp04.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 11,
+     "sigma_diff_median": 0.025179186882376144,
+     "sigma_resid_median": 0.030391683276652766
+    },
+    "2": {
+     "steady_pieces": 5,
+     "sigma_diff_median": 0.03610429080609959,
+     "sigma_resid_median": 0.04442092122862598
+    },
+    "3": {
+     "steady_pieces": 5,
+     "sigma_diff_median": 0.040310909768419445,
+     "sigma_resid_median": 0.046733792254591365
+    },
+    "4": {
+     "steady_pieces": 5,
+     "sigma_diff_median": 0.02781210666454688,
+     "sigma_resid_median": 0.04095489899567703
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 20.5,
+     "status": "recovering",
+     "leader_depth": 2.010641999999997
+    },
+    {
+     "t_fall": 59.2,
+     "status": "recovering",
+     "leader_depth": 2.469677999999888
+    },
+    {
+     "t_fall": 117.2,
+     "status": "recovering",
+     "leader_depth": 4.901800000000058
+    },
+    {
+     "t_fall": 185.7,
+     "status": "non_recovering_held",
+     "leader_depth": 11.096889999999984
+    },
+    {
+     "t_fall": 298.3,
+     "status": "recovering",
+     "leader_depth": 4.446031999999965
+    },
+    {
+     "t_fall": 410.3,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp06.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 10,
+     "sigma_diff_median": 0.026026563363995267,
+     "sigma_resid_median": 0.03609675019903513
+    },
+    "2": {
+     "steady_pieces": 6,
+     "sigma_diff_median": 0.03574112945683594,
+     "sigma_resid_median": 0.04522670079567152
+    },
+    "3": {
+     "steady_pieces": 3,
+     "sigma_diff_median": 0.04533464176658479,
+     "sigma_resid_median": 0.045454946368157924
+    },
+    "4": {
+     "steady_pieces": 3,
+     "sigma_diff_median": 0.029416069290470158,
+     "sigma_resid_median": 0.046884903912396046
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 65.9,
+     "status": "recovering",
+     "leader_depth": 2.0918680000001224
+    },
+    {
+     "t_fall": 128.3,
+     "status": "recovering",
+     "leader_depth": 4.810909999999986
+    },
+    {
+     "t_fall": 196.4,
+     "status": "non_recovering_held",
+     "leader_depth": 10.979411999999737
+    },
+    {
+     "t_fall": 308.2,
+     "status": "recovering",
+     "leader_depth": 5.879158000000748
+    },
+    {
+     "t_fall": 379.1,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp08.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 8,
+     "sigma_diff_median": 0.025602875123185168,
+     "sigma_resid_median": 0.029732106091651084
+    },
+    "2": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.028629219700395604,
+     "sigma_resid_median": 0.0395076471316129
+    },
+    "3": {
+     "steady_pieces": 4,
+     "sigma_diff_median": 0.03950892845545888,
+     "sigma_resid_median": 0.05306283196569837
+    },
+    "4": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.027781843218774867,
+     "sigma_resid_median": 0.05092223371235706
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 56.9,
+     "status": "recovering",
+     "leader_depth": 2.952238000000005
+    },
+    {
+     "t_fall": 121.4,
+     "status": "recovering",
+     "leader_depth": 5.158056000000286
+    },
+    {
+     "t_fall": 189.0,
+     "status": "non_recovering_held",
+     "leader_depth": 11.219851999999648
+    },
+    {
+     "t_fall": 301.1,
+     "status": "recovering",
+     "leader_depth": 4.553733999999828
+    },
+    {
+     "t_fall": 375.0,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp09.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 16,
+     "sigma_diff_median": 0.022319291256913946,
+     "sigma_resid_median": 0.02604347668732781
+    },
+    "2": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.03279044349405501,
+     "sigma_resid_median": 0.08837574879536284
+    },
+    "3": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.04025038287687487,
+     "sigma_resid_median": 0.07110812499341232
+    },
+    "4": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.023605487702225956,
+     "sigma_resid_median": 0.054328711866599495
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 69.3,
+     "status": "recovering",
+     "leader_depth": 2.3073000000000796
+    },
+    {
+     "t_fall": 138.4,
+     "status": "recovering",
+     "leader_depth": 4.9078360000000245
+    },
+    {
+     "t_fall": 217.9,
+     "status": "non_recovering_held",
+     "leader_depth": 11.325137999999873
+    },
+    {
+     "t_fall": 348.2,
+     "status": "recovering",
+     "leader_depth": 4.343340000000177
+    },
+    {
+     "t_fall": 470.8,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp10.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 7,
+     "sigma_diff_median": 0.021880471293216762,
+     "sigma_resid_median": 0.029259576720018585
+    },
+    "2": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.03065687056712253,
+     "sigma_resid_median": 0.08341862728336637
+    },
+    "3": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    },
+    "4": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.032775311771170344,
+     "sigma_resid_median": 0.05611474026006253
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 119.3,
+     "status": "recovering",
+     "leader_depth": 5.327274000000177
+    },
+    {
+     "t_fall": 187.8,
+     "status": "non_recovering_no_hold"
+    },
+    {
+     "t_fall": 299.6,
+     "status": "recovering",
+     "leader_depth": 5.057709999999201
+    },
+    {
+     "t_fall": 377.1,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp11.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 11,
+     "sigma_diff_median": 0.026026563363994733,
+     "sigma_resid_median": 0.04241757832914922
+    },
+    "2": {
+     "steady_pieces": 3,
+     "sigma_diff_median": 0.037042457625032076,
+     "sigma_resid_median": 0.07839862987410967
+    },
+    "3": {
+     "steady_pieces": 0,
+     "sigma_diff_median": null,
+     "sigma_resid_median": null
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 163.0,
+     "status": "recovering",
+     "leader_depth": 5.09733600000007
+    },
+    {
+     "t_fall": 244.2,
+     "status": "non_recovering_held",
+     "leader_depth": 11.43697600000013
+    },
+    {
+     "t_fall": 375.2,
+     "status": "recovering",
+     "leader_depth": 4.351512000000488
+    },
+    {
+     "t_fall": 456.4,
+     "status": "truncated"
+    }
+   ]
+  },
+  "exp12.csv": {
+   "raw_step_s": 0.1,
+   "cars": {
+    "1": {
+     "steady_pieces": 8,
+     "sigma_diff_median": 0.019777161812058987,
+     "sigma_resid_median": 0.03194286584128732
+    },
+    "2": {
+     "steady_pieces": 1,
+     "sigma_diff_median": 0.028629219700394525,
+     "sigma_resid_median": 0.05756027422096381
+    },
+    "3": {
+     "steady_pieces": 2,
+     "sigma_diff_median": 0.04704452645270958,
+     "sigma_resid_median": 0.05680247387874502
+    }
+   },
+   "leader_slowdowns": [
+    {
+     "t_fall": 128.2,
+     "status": "recovering",
+     "leader_depth": 5.363455999999982
+    },
+    {
+     "t_fall": 196.7,
+     "status": "non_recovering_held",
+     "leader_depth": 10.94080999999978
+    },
+    {
+     "t_fall": 308.7,
+     "status": "recovering",
+     "leader_depth": 5.427730000000308
+    },
+    {
+     "t_fall": 371.5,
+     "status": "truncated"
+    }
+   ]
+  }
+ }
+}

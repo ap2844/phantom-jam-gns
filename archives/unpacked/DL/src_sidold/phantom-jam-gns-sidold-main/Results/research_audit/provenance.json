@@ -1,0 +1,10 @@
+{
+  "generated_utc": "2026-11-27T11:02:43.552774+00:00",
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "sources": {
+    "fixed": "Results/runs_fixed_budget",
+    "pilot": "Results/runs"
+  },
+  "rule": "Pass 2 counts only fixed_budget runs with epochs_completed == epochs_requested"
+}

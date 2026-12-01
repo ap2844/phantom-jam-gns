@@ -1,0 +1,431 @@
+{
+ "campaign": "zalazone",
+ "slowdowns": {
+  "recovering": 53,
+  "truncated": 21,
+  "non_recovering_held": 8
+ },
+ "events_after_merge": 52,
+ "events_by_status": {
+  "needs_dropped_sample": 46,
+  "truncated": 5,
+  "analysed": 1
+ },
+ "merged": {
+  "events_with_merge": 5,
+  "slowdowns_absorbed": 9,
+  "longest_window_s": 132.20000000000002,
+  "longest_window_event": "2019-10-09_handling_part24_v2e002"
+ },
+ "analysed_events": 1,
+ "pairs": 4,
+ "no_label": {
+  "leader_dip_below_floor": 1
+ },
+ "no_label_by_position": [
+  {
+   "no_label_reason": "leader_dip_below_floor",
+   "position": 9,
+   "n": 1
+  }
+ ],
+ "with_D": 3,
+ "not_scored_prefall_below_2": 0,
+ "foll_not_recovered": 0,
+ "foll_min_in_last_5s": 0,
+ "events_by_type_split": [
+  {
+   "controller_type": "ACC-max",
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "pairs_by_type_position_split": [
+  {
+   "controller_type": "ACC-max",
+   "position": 4,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 5,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 9,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 10,
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "labels": {
+  "1.05": {
+   "overall": {
+    "dead_band": 1,
+    "grows": 1,
+    "dies": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 4,
+     "cls": "dead_band",
+     "n": 1
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 1
+    },
+    {
+     "position": 10,
+     "cls": "dies",
+     "n": 1
+    }
+   ]
+  },
+  "1.02": {
+   "overall": {
+    "grows": 2,
+    "dies": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 2
+    }
+   ],
+   "by_position": [
+    {
+     "position": 4,
+     "cls": "grows",
+     "n": 1
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 1
+    },
+    {
+     "position": 10,
+     "cls": "dies",
+     "n": 1
+    }
+   ]
+  },
+  "1.0": {
+   "overall": {
+    "grows": 2,
+    "dies": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 2
+    }
+   ],
+   "by_position": [
+    {
+     "position": 4,
+     "cls": "grows",
+     "n": 1
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 1
+    },
+    {
+     "position": 10,
+     "cls": "dies",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "small_type_rule_test": {
+  "ACC-max": {
+   "grow_pairs": 1,
+   "die_pairs": 1,
+   "grow_events": 1,
+   "die_events": 1,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "analysis": "amended analysis (2) (Docs/prereg_amendment_2.md (commit 8c0e52e))",
+ "data_quality": {
+  "campaign": "zalazone",
+  "n_files": 73,
+  "files_excluded_negative_r": 1,
+  "files_with_a_passing_pair": 48,
+  "pairs": 520,
+  "pairs_passing": 136,
+  "pairs_failing_r": 377,
+  "pairs_in_excluded_files": 7,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {
+  "v1_recovering": 1
+ },
+ "mixed_type_events": 0,
+ "scoring_units": 1,
+ "by_type_setting": [
+  {
+   "family": "ACC",
+   "setting": "max",
+   "split": "test",
+   "controller_types": "ACC-max",
+   "units": 1,
+   "events": 1,
+   "pairs": 4,
+   "with_D": 3,
+   "scored": 3,
+   "1.05": {
+    "grows": 1,
+    "dies": 1,
+    "dead_band": 1
+   },
+   "1.02": {
+    "grows": 2,
+    "dies": 1,
+    "dead_band": 0
+   },
+   "1.0": {
+    "grows": 2,
+    "dies": 1,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 1,
+    "dies": 1,
+    "dead_band": 1
+   },
+   "foll_min_in_last_5s": 0
+  }
+ ],
+ "pairs_by_window_rule": {
+  "v1_recovering": 4
+ },
+ "dip_rule": "follower_driven",
+ "floor_mps": 0.75,
+ "labels_type_setting": {
+  "all": [
+   {
+    "family": "ACC",
+    "setting": "max",
+    "events": 1,
+    "pairs_with_D": 3,
+    "scored": 3,
+    "1.05": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "1.02": {
+     "grows": 2,
+     "dies": 1,
+     "dead_band": 0
+    },
+    "1.0": {
+     "grows": 2,
+     "dies": 1,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "foll_min_in_last_5s": 0
+   }
+  ],
+  "test": [
+   {
+    "family": "ACC",
+    "setting": "max",
+    "events": 1,
+    "pairs_with_D": 3,
+    "scored": 3,
+    "1.05": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "1.02": {
+     "grows": 2,
+     "dies": 1,
+     "dead_band": 0
+    },
+    "1.0": {
+     "grows": 2,
+     "dies": 1,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "foll_min_in_last_5s": 0
+   }
+  ]
+ },
+ "small_type_rule_test_pooled": {
+  "grow_pairs": 1,
+  "die_pairs": 1,
+  "grow_events": 1,
+  "die_events": 1,
+  "judged": false,
+  "wide_interval": false
+ },
+ "small_type_rule_test_pooled_excl_last5": {
+  "grow_pairs": 1,
+  "die_pairs": 1,
+  "grow_events": 1,
+  "die_events": 1,
+  "judged": false,
+  "wide_interval": false
+ },
+ "a8": {
+  "floor_removed": {
+   "1.0": {
+    "total": 4,
+    "by_position": {
+     "4": 1,
+     "5": 1,
+     "9": 1,
+     "10": 1
+    },
+    "by_type": {
+     "ACC-max": 4
+    }
+   },
+   "0.75": {
+    "total": 1,
+    "by_position": {
+     "9": 1
+    },
+    "by_type": {
+     "ACC-max": 1
+    }
+   }
+  },
+  "by_type": {
+   "ACC-max": {
+    "pairs": 4,
+    "follower_truncated": 0,
+    "direct_leader_truncated": 0,
+    "follower_truncated_at_missing_data": 0,
+    "search_end": {
+     "rise": 4
+    },
+    "early_stop": 0,
+    "low_point_last5_v3": 0,
+    "low_point_last5_v2": 2
+   }
+  },
+  "label_changes_105": {
+   "ACC-max": {
+    "no_D->dead_band": 1,
+    "no_D->dies": 1,
+    "no_D->grows": 1,
+    "no_D->no_D": 1
+   }
+  },
+  "held_events_t_arr_differs": 0,
+  "held_events": 0
+ },
+ "w1_stop_sensitivity": {
+  "all": {
+   "ACC-max": {
+    "pairs_with_D": 3,
+    "flagged": 0,
+    "labels": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "labels_excl_flagged": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "literal_label_differs": 0
+   }
+  },
+  "test": {
+   "ACC-max": {
+    "pairs_with_D": 3,
+    "flagged": 0,
+    "labels": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "labels_excl_flagged": {
+     "grows": 1,
+     "dies": 1,
+     "dead_band": 1
+    },
+    "literal_label_differs": 0
+   }
+  }
+ },
+ "small_type_rule_test_pooled_excl_w1": {
+  "grow_pairs": 1,
+  "die_pairs": 1,
+  "grow_events": 1,
+  "die_events": 1,
+  "judged": false,
+  "wide_interval": false
+ },
+ "pass2_population": {
+  "pairs": 0,
+  "events": 0
+ }
+}

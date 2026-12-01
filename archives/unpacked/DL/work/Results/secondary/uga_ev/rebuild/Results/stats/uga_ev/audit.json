@@ -1,0 +1,1546 @@
+{
+ "campaign": "uga_ev",
+ "summary": {
+  "n_files": 10,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 3,
+  "files_with_at_least_3_followers": 8,
+  "gap_dv_r_pooled": 0.9449435807203549,
+  "gap_dv_r_min_pair": 0.6069132392856933,
+  "gap_dv_r_median_pair": 0.993933899504674,
+  "gap_dv_share_abs_err_over_0.2": 0.03987461974150826,
+  "hf_share_median": 0.6330199058992501,
+  "hours_platoon": 1.2443333333333335,
+  "passes": false,
+  "fails": [
+   "gap-rate vs dv correlation 0.9449 < 0.99"
+  ]
+ },
+ "files": {
+  "exp01.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4831,
+   "t_start": 0.0,
+   "t_end": 483.0,
+   "duration_s": 483.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 375,
+    "Speed2": 151,
+    "Speed3": 106,
+    "Speed4": 532,
+    "IVS1": 469,
+    "IVS2": 171,
+    "IVS3": 613
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4831
+    },
+    "Driver2": {
+     "ACC": 4831
+    },
+    "Driver3": {
+     "ACC": 4831
+    },
+    "Driver4": {
+     "ACC": 4831
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0167,
+     24.5361
+    ],
+    "Speed2": [
+     0.0111,
+     25.5722
+    ],
+    "Speed3": [
+     0.0028,
+     26.8028
+    ],
+    "Speed4": [
+     0.2389,
+     27.2611
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     10.905,
+     67.917
+    ],
+    "IVS2": [
+     -13.196,
+     111.394
+    ],
+    "IVS3": [
+     -8.459,
+     87.954
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 22,
+    "IVS3": 47
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4362,
+     "r": 0.9939979993348597,
+     "rmse": 0.12172475645340167,
+     "share_abs_err_over_0.2": 0.03484640073360844,
+     "sx": -3.608671328669459,
+     "sy": 8.311600000000055,
+     "sxx": 5315.543602870744,
+     "syy": 5396.59246944,
+     "sxy": 5323.7523416317035
+    },
+    "pair3": {
+     "n": 4564,
+     "r": 0.9960511081126044,
+     "rmse": 0.11524583976356456,
+     "share_abs_err_over_0.2": 0.02716914986853637,
+     "sx": -35.67430769230555,
+     "sy": -70.41820000000001,
+     "sxx": 7631.669788467561,
+     "syy": 7494.568341599999,
+     "sxy": 7532.810445657809
+    },
+    "pair4": {
+     "n": 4162,
+     "r": 0.9884778722551667,
+     "rmse": 0.1437621192868004,
+     "share_abs_err_over_0.2": 0.02691013935607881,
+     "sx": -702.5500209790198,
+     "sy": -784.3772999999999,
+     "sxx": 3267.6242793444235,
+     "syy": 3625.42360871,
+     "sxy": 3403.5147788412582
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.7353473378830431,
+    "Speed2": 0.6150401249541809,
+    "Speed3": 0.858758006849075,
+    "Speed4": 0.6779234890413243
+   }
+  },
+  "exp02.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 5042,
+   "t_start": 0.0,
+   "t_end": 504.1,
+   "duration_s": 504.20000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 497,
+    "Speed2": 23,
+    "Speed3": 70,
+    "Speed4": 56,
+    "IVS1": 523,
+    "IVS2": 70,
+    "IVS3": 92
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 5042
+    },
+    "Driver2": {
+     "ACC": 5042
+    },
+    "Driver3": {
+     "ACC": 5042
+    },
+    "Driver4": {
+     "ACC": 5042
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0056,
+     24.5056
+    ],
+    "Speed2": [
+     0.0028,
+     26.4583
+    ],
+    "Speed3": [
+     0.0083,
+     26.6444
+    ],
+    "Speed4": [
+     0.1222,
+     26.7222
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     8.828,
+     74.319
+    ],
+    "IVS2": [
+     -19.799,
+     89.357
+    ],
+    "IVS3": [
+     -15.816,
+     73.938
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 44,
+    "IVS3": 11
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4453,
+     "r": 0.9958291519747269,
+     "rmse": 0.11314009593085841,
+     "share_abs_err_over_0.2": 0.030316640467100833,
+     "sx": -3.434832167830109,
+     "sy": -13.19889999999998,
+     "sxx": 6423.933762940483,
+     "syy": 6672.867474730001,
+     "sxy": 6519.899901904662
+    },
+    "pair3": {
+     "n": 4799,
+     "r": 0.6995200806472563,
+     "rmse": 1.184491802231013,
+     "share_abs_err_over_0.2": 0.07730777245259429,
+     "sx": -151.25322377622194,
+     "sy": -95.77910000000008,
+     "sxx": 13099.459007631436,
+     "syy": 5376.55413381,
+     "sxy": 5871.458090209558
+    },
+    "pair4": {
+     "n": 4838,
+     "r": 0.6069132392856933,
+     "rmse": 1.3130826727447438,
+     "share_abs_err_over_0.2": 0.05642827614716825,
+     "sx": 50.05527505827678,
+     "sy": 39.622199999999964,
+     "sxx": 13188.235802104356,
+     "syy": 4397.03482318,
+     "sxy": 4621.82912352844
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.6008441160409737,
+    "Speed2": 0.6549113482105541,
+    "Speed3": 0.7671869793852333,
+    "Speed4": 0.6679317789199015
+   }
+  },
+  "exp03.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4647,
+   "t_start": 0.0,
+   "t_end": 464.6,
+   "duration_s": 464.70000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed2": 90,
+    "Speed3": 218,
+    "Speed4": 90,
+    "IVS1": 90,
+    "IVS2": 218,
+    "IVS3": 238
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4647
+    },
+    "Driver2": {
+     "ACC": 4647
+    },
+    "Driver3": {
+     "ACC": 4647
+    },
+    "Driver4": {
+     "ACC": 4647
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0139,
+     24.6111
+    ],
+    "Speed2": [
+     4.6694,
+     26.1083
+    ],
+    "Speed3": [
+     7.0028,
+     26.3972
+    ],
+    "Speed4": [
+     1.525,
+     26.8333
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     6.517,
+     78.719
+    ],
+    "IVS2": [
+     19.982,
+     58.867
+    ],
+    "IVS3": [
+     4.791,
+     62.627
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4557,
+     "r": 0.9980358096042665,
+     "rmse": 0.07845324038244508,
+     "share_abs_err_over_0.2": 0.022602589422865922,
+     "sx": -81.34191608391396,
+     "sy": -31.551500000000146,
+     "sxx": 6469.304800423115,
+     "syy": 6678.581234310001,
+     "sxy": 6559.9190528205145
+    },
+    "pair3": {
+     "n": 4429,
+     "r": 0.9934083915156959,
+     "rmse": 0.08074447155533458,
+     "share_abs_err_over_0.2": 0.0302551365996839,
+     "sx": 15.377979020980575,
+     "sy": -20.11899999999997,
+     "sxx": 2142.707141542478,
+     "syy": 2054.22208704,
+     "sxy": 2084.0268057699304
+    },
+    "pair4": {
+     "n": 4409,
+     "r": 0.9960501195093419,
+     "rmse": 0.07406550785316451,
+     "share_abs_err_over_0.2": 0.012020866409616693,
+     "sx": 101.32203496503655,
+     "sy": 141.76290000000006,
+     "sxx": 2890.2156446881036,
+     "syy": 2980.2614669899995,
+     "sxy": 2923.1453313937072
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5950821595944226,
+    "Speed2": 0.6940973894384945,
+    "Speed3": 0.8953026282983385,
+    "Speed4": 0.7871083739352724
+   }
+  },
+  "exp04.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4443,
+   "t_start": 0.0,
+   "t_end": 444.2,
+   "duration_s": 444.3,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 21,
+    "Speed2": 43,
+    "Speed3": 40,
+    "Speed4": 75,
+    "IVS1": 48,
+    "IVS2": 76,
+    "IVS3": 77
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4443
+    },
+    "Driver2": {
+     "ACC": 4443
+    },
+    "Driver3": {
+     "ACC": 4443
+    },
+    "Driver4": {
+     "ACC": 4443
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     1.4389,
+     24.5278
+    ],
+    "Speed2": [
+     1.7889,
+     25.8167
+    ],
+    "Speed3": [
+     1.5556,
+     25.9306
+    ],
+    "Speed4": [
+     1.6139,
+     25.9111
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.119,
+     71.078
+    ],
+    "IVS2": [
+     6.493,
+     60.448
+    ],
+    "IVS3": [
+     2.09,
+     36.96
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4395,
+     "r": 0.9958744068151094,
+     "rmse": 0.12135544119704196,
+     "share_abs_err_over_0.2": 0.05233219567690557,
+     "sx": 135.20255944056154,
+     "sy": 122.27269999999999,
+     "sxx": 7177.335733320577,
+     "syy": 7523.135834090001,
+     "sxy": 7317.872886725176
+    },
+    "pair3": {
+     "n": 4367,
+     "r": 0.9813020176233828,
+     "rmse": 0.18660346242961257,
+     "share_abs_err_over_0.2": 0.04671399129837417,
+     "sx": -49.224692307690646,
+     "sy": -4.156600000000026,
+     "sxx": 4090.043424903588,
+     "syy": 3899.0147715000007,
+     "sxy": 3918.4977674433576
+    },
+    "pair4": {
+     "n": 4366,
+     "r": 0.9830711557579896,
+     "rmse": 0.10753042663487088,
+     "share_abs_err_over_0.2": 0.04993128721942281,
+     "sx": -1.1283776223767177,
+     "sy": 51.389399999999995,
+     "sxx": 1428.1786474499597,
+     "syy": 1485.32219382,
+     "sxy": 1431.508844275059
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5099716222300792,
+    "Speed2": 0.6550213496976478,
+    "Speed3": 0.7473786754939031,
+    "Speed4": 0.6509996868443192
+   }
+  },
+  "exp06.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Shortest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4068,
+   "t_start": 0.0,
+   "t_end": 406.7,
+   "duration_s": 406.8,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 3,
+    "Speed2": 52,
+    "Speed3": 132,
+    "Speed4": 127,
+    "IVS1": 65,
+    "IVS2": 132,
+    "IVS3": 174
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4068
+    },
+    "Driver2": {
+     "ACC": 4068
+    },
+    "Driver3": {
+     "ACC": 4068
+    },
+    "Driver4": {
+     "ACC": 4068
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0056,
+     24.6306
+    ],
+    "Speed2": [
+     0.85,
+     25.0889
+    ],
+    "Speed3": [
+     1.2611,
+     26.825
+    ],
+    "Speed4": [
+     3.5444,
+     26.7833
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     9.328,
+     41.007
+    ],
+    "IVS2": [
+     6.49,
+     86.993
+    ],
+    "IVS3": [
+     8.071,
+     67.487
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4003,
+     "r": 0.9908207394900443,
+     "rmse": 0.14379028431992633,
+     "share_abs_err_over_0.2": 0.05720709467899076,
+     "sx": -9.83153846153752,
+     "sy": 21.342599999999948,
+     "sxx": 3792.5429698680528,
+     "syy": 4180.19785136,
+     "sxy": 3944.9881054156185
+    },
+    "pair3": {
+     "n": 3936,
+     "r": 0.9976605696662249,
+     "rmse": 0.08127810626390837,
+     "share_abs_err_over_0.2": 0.020579268292682928,
+     "sx": -81.8928321678312,
+     "sy": -97.20249999999996,
+     "sxx": 5423.6371734876,
+     "syy": 5285.471802610001,
+     "sxy": 5341.553623110957
+    },
+    "pair4": {
+     "n": 3894,
+     "r": 0.9938697996744884,
+     "rmse": 0.1144090755392122,
+     "share_abs_err_over_0.2": 0.07421674370826913,
+     "sx": -31.748426573425732,
+     "sy": 55.349099999999886,
+     "sxx": 3534.0309782508757,
+     "syy": 3782.4903693099996,
+     "sxy": 3632.7755407869477
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5930709574073877,
+    "Speed2": 0.5737698520682164,
+    "Speed3": 0.6839052118769708,
+    "Speed4": 0.5292393277573522
+   }
+  },
+  "exp08.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Shortest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 3956,
+   "t_start": 0.0,
+   "t_end": 395.5,
+   "duration_s": 395.6,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 12,
+    "Speed2": 141,
+    "Speed3": 6,
+    "Speed4": 361,
+    "IVS1": 141,
+    "IVS2": 161,
+    "IVS3": 361
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 3956
+    },
+    "Driver2": {
+     "ACC": 3956
+    },
+    "Driver3": {
+     "ACC": 3956
+    },
+    "Driver4": {
+     "ACC": 3956
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     7.8167,
+     24.6
+    ],
+    "Speed2": [
+     9.2222,
+     25.0944
+    ],
+    "Speed3": [
+     7.8444,
+     25.5806
+    ],
+    "Speed4": [
+     8.9556,
+     26.0944
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     9.687,
+     31.719
+    ],
+    "IVS2": [
+     12.246,
+     34.468
+    ],
+    "IVS3": [
+     5.261,
+     29.649
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3815,
+     "r": 0.9942246220402771,
+     "rmse": 0.08734945255545816,
+     "share_abs_err_over_0.2": 0.03302752293577982,
+     "sx": -127.55186013985923,
+     "sy": -91.0962000000001,
+     "sxx": 2490.3853289301196,
+     "syy": 2495.00363826,
+     "sxy": 2478.140398106294
+    },
+    "pair3": {
+     "n": 3795,
+     "r": 0.9871819948039589,
+     "rmse": 0.10275743177902134,
+     "share_abs_err_over_0.2": 0.03689064558629776,
+     "sx": -109.31256643356554,
+     "sy": -125.1247,
+     "sxx": 1565.0132056646241,
+     "syy": 1489.6231821699998,
+     "sxy": 1507.2823210487181
+    },
+    "pair4": {
+     "n": 3595,
+     "r": 0.9834073874463205,
+     "rmse": 0.14572239256579508,
+     "share_abs_err_over_0.2": 0.0678720445062587,
+     "sx": -132.5408251748246,
+     "sy": -84.23529999999998,
+     "sxx": 1803.3257277233015,
+     "syy": 2096.58302355,
+     "sxy": 1911.7844349247089
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.5925391635971413,
+    "Speed2": 0.5776377077517599,
+    "Speed3": 0.6955380375295617,
+    "Speed4": 0.5286145180860647
+   }
+  },
+  "exp09.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4891,
+   "t_start": 0.0,
+   "t_end": 489.0,
+   "duration_s": 489.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 3,
+    "Speed2": 43,
+    "Speed3": 49,
+    "Speed4": 366,
+    "IVS1": 50,
+    "IVS2": 65,
+    "IVS3": 366
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4891
+    },
+    "Driver2": {
+     "Human": 4891
+    },
+    "Driver3": {
+     "Human": 4891
+    },
+    "Driver4": {
+     "Human": 4891
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     1.4972,
+     24.75
+    ],
+    "Speed2": [
+     1.8111,
+     25.7889
+    ],
+    "Speed3": [
+     1.4889,
+     27.0611
+    ],
+    "Speed4": [
+     1.4639,
+     26.8889
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     7.448,
+     71.941
+    ],
+    "IVS2": [
+     7.385,
+     84.534
+    ],
+    "IVS3": [
+     0.478,
+     65.507
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4841,
+     "r": 0.9754588512017339,
+     "rmse": 0.22817752963751362,
+     "share_abs_err_over_0.2": 0.04048750258211113,
+     "sx": 62.52069930070064,
+     "sy": 108.06459999999994,
+     "sxx": 5092.692885593473,
+     "syy": 5156.03938526,
+     "sxy": 4998.342839158044
+    },
+    "pair3": {
+     "n": 4826,
+     "r": 0.9924369821591199,
+     "rmse": 0.1730454666351055,
+     "share_abs_err_over_0.2": 0.048487360132615,
+     "sx": 98.1953496503514,
+     "sy": 143.16009999999994,
+     "sxx": 9519.870949152655,
+     "syy": 9220.73718439,
+     "sxy": 9298.047424780421
+    },
+    "pair4": {
+     "n": 4525,
+     "r": 0.9700387956370028,
+     "rmse": 0.30040154200797076,
+     "share_abs_err_over_0.2": 0.051933701657458566,
+     "sx": 212.91023776223898,
+     "sy": 174.36730000000017,
+     "sxx": 6867.882261138107,
+     "syy": 6174.328945769999,
+     "sxy": 6316.935145381818
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.6575933282451564,
+    "Speed2": 0.5850113450853809,
+    "Speed3": 0.6946438058512422,
+    "Speed4": 0.43151975019577676
+   }
+  },
+  "exp10.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "n_cars_with_speed": 4,
+   "rows": 4189,
+   "t_start": 0.0,
+   "t_end": 418.8,
+   "duration_s": 418.90000000000003,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 58,
+    "Speed2": 256,
+    "Speed3": 37,
+    "Speed4": 112,
+    "IVS1": 256,
+    "IVS2": 276,
+    "IVS3": 115
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4189
+    },
+    "Driver2": {
+     "Human": 4189
+    },
+    "Driver3": {
+     "Human": 4189
+    },
+    "Driver4": {
+     "Human": 4189
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0028,
+     24.7667
+    ],
+    "Speed2": [
+     5.475,
+     25.7083
+    ],
+    "Speed3": [
+     0.0,
+     27.975
+    ],
+    "Speed4": [
+     1.4583,
+     29.3194
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     9.922,
+     53.268
+    ],
+    "IVS2": [
+     12.847,
+     65.412
+    ],
+    "IVS3": [
+     -2.094,
+     26.951
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 616
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0,
+    "IVS3": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3933,
+     "r": 0.9947953537734535,
+     "rmse": 0.09219350006969403,
+     "share_abs_err_over_0.2": 0.03508771929824561,
+     "sx": -374.0286713286703,
+     "sy": -361.6139,
+     "sxx": 2957.8457779997198,
+     "syy": 3116.0756577700004,
+     "sxy": 3020.246172963404
+    },
+    "pair3": {
+     "n": 3913,
+     "r": 0.9982854669355777,
+     "rmse": 0.0892742352025378,
+     "share_abs_err_over_0.2": 0.0350115001277792,
+     "sx": -303.05322377622224,
+     "sy": -308.29240000000004,
+     "sxx": 9090.877641917428,
+     "syy": 8996.81154734,
+     "sxy": 9028.251506661309
+    },
+    "pair4": {
+     "n": 4074,
+     "r": 0.9921631585799761,
+     "rmse": 0.10669629371085289,
+     "share_abs_err_over_0.2": 0.06553755522827688,
+     "sx": 113.51635664335674,
+     "sy": 105.78310000000012,
+     "sxx": 2417.162750740874,
+     "syy": 2674.90837793,
+     "sxy": 2522.846154485781
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.4885001616844913,
+    "Speed2": 0.4387243474657626,
+    "Speed3": 0.47742866619459745,
+    "Speed4": 0.36120959658122787
+   }
+  },
+  "exp11.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 3,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 4742,
+   "t_start": 0.0,
+   "t_end": 474.1,
+   "duration_s": 474.20000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed2": 444,
+    "Speed3": 80,
+    "IVS1": 444,
+    "IVS2": 464
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 4742
+    },
+    "Driver2": {
+     "Human": 4742
+    },
+    "Driver3": {
+     "Human": 4742
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.3472,
+     25.0361
+    ],
+    "Speed2": [
+     9.9389,
+     27.0611
+    ],
+    "Speed3": [
+     1.5694,
+     29.0028
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     10.603,
+     90.899
+    ],
+    "IVS2": [
+     16.361,
+     87.41
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4298,
+     "r": 0.998592641170926,
+     "rmse": 0.07491727272241495,
+     "share_abs_err_over_0.2": 0.013029315960912053,
+     "sx": 70.40816083916218,
+     "sy": 88.74340000000001,
+     "sxx": 7971.310174612513,
+     "syy": 8178.61087042,
+     "sxy": 8062.899049946855
+    },
+    "pair3": {
+     "n": 4278,
+     "r": 0.9987517517180079,
+     "rmse": 0.08184210245327672,
+     "share_abs_err_over_0.2": 0.02244039270687237,
+     "sx": 16.984545454547174,
+     "sy": 1.664899999999875,
+     "sxx": 11461.805530924526,
+     "syy": 11420.66171489,
+     "sxy": 11426.906323406296
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.6948897900927522,
+    "Speed2": 0.6574935717252872,
+    "Speed3": 0.8084500945875581
+   }
+  },
+  "exp12.csv": {
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 3,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 3987,
+   "t_start": 0.0,
+   "t_end": 398.6,
+   "duration_s": 398.70000000000005,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 12,
+    "Speed2": 127,
+    "Speed3": 254,
+    "IVS1": 149,
+    "IVS2": 254
+   },
+   "driver_values": {
+    "Driver1": {
+     "Human": 3987
+    },
+    "Driver2": {
+     "Human": 3987
+    },
+    "Driver3": {
+     "Human": 3987
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     0.0139,
+     24.8889
+    ],
+    "Speed2": [
+     1.2222,
+     26.1389
+    ],
+    "Speed3": [
+     8.1667,
+     26.2889
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     5.76,
+     43.355
+    ],
+    "IVS2": [
+     14.176,
+     76.08
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 3838,
+     "r": 0.9966217318519907,
+     "rmse": 0.08504900558239667,
+     "share_abs_err_over_0.2": 0.026836894215737362,
+     "sx": -339.10697902097803,
+     "sy": -324.44480000000004,
+     "sxx": 3945.0219988544413,
+     "syy": 4059.466112,
+     "sxy": 3988.3632887275066
+    },
+    "pair3": {
+     "n": 3733,
+     "r": 0.9986126773410318,
+     "rmse": 0.07662752347067842,
+     "share_abs_err_over_0.2": 0.01741226895258505,
+     "sx": -159.34539160839006,
+     "sy": -171.06910000000013,
+     "sxx": 7809.54639001784,
+     "syy": 7701.393994749999,
+     "sxy": 7744.510519954079
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.48330512844934553,
+    "Speed2": 0.5376398686213089,
+    "Speed3": 0.6107463690433883
+   }
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+  "architecture": "cf_mlp",
+  "seed": 0,
+  "configuration": {
+    "per_type": true,
+    "optimizer": "adam",
+    "weight_decay": 0.0,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "max_epochs": 100,
+    "steps_per_epoch": 300,
+    "patience": 10,
+    "acc_weight": 1.0,
+    "rollout_weight": 1.0,
+    "rollout_horizon_steps": 50,
+    "rollout_segments": 256,
+    "warmup_samples": 30,
+    "grad_clip": 10.0,
+    "dtype": "float32",
+    "device": "auto",
+    "seed": 0
+  },
+  "objective": "acceleration MSE + normalized gap/speed rollout MSE",
+  "early_stopping": "mean full-chunk validation gap RMSE, warmup30, per controller",
+  "steps_per_epoch_rule": "min(ceil(type train rows/batch_size),300), matching upstream",
+  "normalization": "independent per-type train-only, folded into first layers for replay",
+  "python": "3.13.5",
+  "torch": "2.13.0+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "status": "completed",
+  "test_used_for_selection": false,
+  "controllers": {
+    "human": {
+      "train_rows": 50334,
+      "validation_rows": 7337,
+      "epochs_completed": 11,
+      "best_val_gap_rmse_m": 10.405953407287598,
+      "mean": [
+        44.94443893432617,
+        0.012545809149742126,
+        18.030181884765625
+      ],
+      "scale": [
+        16.357540130615234,
+        0.8705406785011292,
+        2.972445249557495
+      ],
+      "steps_per_epoch": 13
+    },
+    "ACC-min": {
+      "train_rows": 224014,
+      "validation_rows": 37744,
+      "epochs_completed": 61,
+      "best_val_gap_rmse_m": 2.294977903366089,
+      "mean": [
+        22.02878761291504,
+        0.0012249078135937452,
+        18.488889694213867
+      ],
+      "scale": [
+        6.528723239898682,
+        0.9725043177604675,
+        5.227336406707764
+      ],
+      "steps_per_epoch": 55
+    },
+    "ACC-max": {
+      "train_rows": 24000,
+      "validation_rows": 2400,
+      "epochs_completed": 21,
+      "best_val_gap_rmse_m": 4.528162002563477,
+      "mean": [
+        49.268592834472656,
+        0.019981954246759415,
+        18.020565032958984
+      ],
+      "scale": [
+        12.138710975646973,
+        0.7644926905632019,
+        3.340125322341919
+      ],
+      "steps_per_epoch": 6
+    }
+  },
+  "runtime_seconds": 114.61464609904215
+}

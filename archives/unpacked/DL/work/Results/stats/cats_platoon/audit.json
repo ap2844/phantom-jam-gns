@@ -1,0 +1,1116 @@
+{
+ "campaign": "cats_platoon",
+ "summary": {
+  "n_files": 10,
+  "has_gap_column": true,
+  "has_per_car_speed": true,
+  "max_followers_in_a_file": 2,
+  "files_with_at_least_3_followers": 0,
+  "gap_dv_r_pooled": 0.9964995066398248,
+  "gap_dv_r_min_pair": 0.9932688679342908,
+  "gap_dv_r_median_pair": 0.9964431458358364,
+  "gap_dv_share_abs_err_over_0.2": 0.0034902552074607693,
+  "hf_share_median": 0.004886655184823228,
+  "hours_platoon": 0.8638888888888889,
+  "passes": false,
+  "fails": [
+   "fewer than 3 followers (at most 2)"
+  ]
+ },
+ "files": {
+  "platoon_1.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1071,
+   "t_start": 0.0,
+   "t_end": 107.0,
+   "duration_s": 107.10000000000001,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000000853,
+   "nan_counts": {
+    "Speed1": 220,
+    "Speed2": 220,
+    "IVS1": 250,
+    "IVS2": 230
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 1071
+    },
+    "Driver2": {
+     "ACC": 1071
+    },
+    "Driver3": {
+     "ACC": 1071
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.31,
+     24.38
+    ],
+    "Speed2": [
+     21.68,
+     24.44
+    ],
+    "Speed3": [
+     21.13,
+     26.1
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     22.628,
+     30.642
+    ],
+    "IVS2": [
+     18.388,
+     29.041
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 821,
+     "r": 0.9947989287025553,
+     "rmse": 0.07160072268924439,
+     "share_abs_err_over_0.2": 0.0036540803897685747,
+     "sx": 20.12162237762234,
+     "sy": 7.150000000000048,
+     "sxx": 366.7713302261447,
+     "syy": 379.93708000000004,
+     "sxy": 371.2497097505825
+    },
+    "pair3": {
+     "n": 841,
+     "r": 0.9971852429797691,
+     "rmse": 0.07260664711024008,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": 10.352377622377439,
+     "sy": 5.90999999999994,
+     "sxx": 754.6948988830741,
+     "syy": 773.00251,
+     "sxy": 761.6319439930065
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.012332156183534358,
+    "Speed2": 0.0026719583932063445,
+    "Speed3": 0.002775221268655337
+   }
+  },
+  "platoon_2-4.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 4121,
+   "t_start": 0.0,
+   "t_end": 412.0,
+   "duration_s": 412.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 1380,
+    "Speed2": 1530,
+    "IVS1": 1530,
+    "IVS2": 1550
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 4121
+    },
+    "Driver2": {
+     "ACC": 4121
+    },
+    "Driver3": {
+     "ACC": 4121
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.21,
+     24.33
+    ],
+    "Speed2": [
+     21.6,
+     24.59
+    ],
+    "Speed3": [
+     0.0,
+     26.68
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     20.709,
+     30.079
+    ],
+    "IVS2": [
+     15.796,
+     28.783
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2591,
+     "r": 0.9963095077311244,
+     "rmse": 0.05300580211238846,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -18.246391608391065,
+     "sy": -12.895000000000067,
+     "sxx": 967.9156588636014,
+     "syy": 983.9393650000003,
+     "sxy": 972.2876556247089
+    },
+    "pair3": {
+     "n": 2571,
+     "r": 0.9975589507759018,
+     "rmse": 0.07288071960256685,
+     "share_abs_err_over_0.2": 0.008945935433683392,
+     "sx": -16.79581818181788,
+     "sy": -16.385000000000026,
+     "sxx": 2692.676008997823,
+     "syy": 2755.2034750000003,
+     "sxy": 2717.111681111889
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.010081299316880987,
+    "Speed2": 0.002191663809922064,
+    "Speed3": 0.003969263465476293
+   }
+  },
+  "platoon_5.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 1341,
+   "t_start": 0.0,
+   "t_end": 134.0,
+   "duration_s": 134.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 240,
+    "Speed2": 370,
+    "IVS1": 370,
+    "IVS2": 390
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 1341
+    },
+    "Driver2": {
+     "ACC": 1341
+    },
+    "Driver3": {
+     "ACC": 1341
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.24,
+     24.37
+    ],
+    "Speed2": [
+     21.94,
+     24.47
+    ],
+    "Speed3": [
+     19.78,
+     26.71
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     22.808,
+     29.874
+    ],
+    "IVS2": [
+     18.946,
+     30.004
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 971,
+     "r": 0.9941382984375121,
+     "rmse": 0.046280292640096726,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -17.192440559440463,
+     "sy": -21.684999999999945,
+     "sxx": 174.05390814064822,
+     "syy": 176.6163050000001,
+     "sxy": 174.29523087645703
+    },
+    "pair3": {
+     "n": 951,
+     "r": 0.9983763924230049,
+     "rmse": 0.037458748823019715,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -67.77960139860116,
+     "sy": -66.20000000000002,
+     "sxx": 410.0563502329754,
+     "syy": 413.7757399999999,
+     "sxy": 411.24884355244757
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.016158702097085337,
+    "Speed2": 0.002304483979069495,
+    "Speed3": 0.0025599600611635716
+   }
+  },
+  "platoon_6-10.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 5141,
+   "t_start": 0.0,
+   "t_end": 514.0,
+   "duration_s": 514.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 620,
+    "Speed2": 690,
+    "Speed3": 10,
+    "IVS1": 690,
+    "IVS2": 710
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 5141
+    },
+    "Driver2": {
+     "ACC": 5141
+    },
+    "Driver3": {
+     "ACC": 5141
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.26,
+     24.4
+    ],
+    "Speed2": [
+     21.76,
+     24.56
+    ],
+    "Speed3": [
+     0.0,
+     28.92
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     27.464,
+     37.169
+    ],
+    "IVS2": [
+     21.949,
+     36.907
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4451,
+     "r": 0.9939984579191284,
+     "rmse": 0.06396711395186996,
+     "share_abs_err_over_0.2": 0.012356773758705909,
+     "sx": -6.253734265732959,
+     "sy": 9.004999999999988,
+     "sxx": 1490.1171367229476,
+     "syy": 1516.574715,
+     "sxy": 1494.2396435058276
+    },
+    "pair3": {
+     "n": 4431,
+     "r": 0.9978378503127403,
+     "rmse": 0.057120042487178724,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -5.947783216782181,
+     "sy": -3.440000000000211,
+     "sxx": 3209.2843765098596,
+     "syy": 3283.0497100000002,
+     "sxy": 3238.9385330582754
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.01358003289718208,
+    "Speed2": 0.002170740450463472,
+    "Speed3": 0.0037966581312656187
+   }
+  },
+  "platoon_11-15.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 4901,
+   "t_start": 0.0,
+   "t_end": 490.0,
+   "duration_s": 490.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 160,
+    "Speed2": 340,
+    "IVS1": 340,
+    "IVS2": 360
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 4901
+    },
+    "Driver2": {
+     "ACC": 4901
+    },
+    "Driver3": {
+     "ACC": 4901
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.33,
+     24.39
+    ],
+    "Speed2": [
+     21.89,
+     24.63
+    ],
+    "Speed3": [
+     21.43,
+     26.46
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     34.465,
+     45.683
+    ],
+    "IVS2": [
+     31.478,
+     45.164
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 4561,
+     "r": 0.9932688679342908,
+     "rmse": 0.06465503669401945,
+     "share_abs_err_over_0.2": 0.00526200394650296,
+     "sx": 77.9641748251766,
+     "sy": 54.874999999999936,
+     "sxx": 1393.3621895153537,
+     "syy": 1412.979205,
+     "sxy": 1393.6375829254084
+    },
+    "pair3": {
+     "n": 4541,
+     "r": 0.9974659543618134,
+     "rmse": 0.053170667990070294,
+     "share_abs_err_over_0.2": 0.00022021581149526536,
+     "sx": 109.87293706293853,
+     "sy": 109.57500000000009,
+     "sxx": 2431.520804832402,
+     "syy": 2492.2601750000003,
+     "sxy": 2455.4715141048955
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.01432013767619932,
+    "Speed2": 0.002585221208449111,
+    "Speed3": 0.002552654199380802
+   }
+  },
+  "platoon_16-17.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 2421,
+   "t_start": 0.0,
+   "t_end": 242.0,
+   "duration_s": 242.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 660,
+    "Speed2": 660,
+    "Speed3": 90,
+    "IVS1": 680,
+    "IVS2": 760
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 2421
+    },
+    "Driver2": {
+     "ACC": 2421
+    },
+    "Driver3": {
+     "ACC": 2421
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     17.41,
+     24.36
+    ],
+    "Speed2": [
+     17.61,
+     24.29
+    ],
+    "Speed3": [
+     0.76,
+     25.61
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     48.078,
+     57.005
+    ],
+    "IVS2": [
+     39.193,
+     53.589
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 1741,
+     "r": 0.9942415806478476,
+     "rmse": 0.06161224620257805,
+     "share_abs_err_over_0.2": 0.009764503159103963,
+     "sx": 11.503909090909819,
+     "sy": 3.1399999999999864,
+     "sxx": 560.8306488328742,
+     "syy": 571.3786300000002,
+     "sxy": 562.8001614545456
+    },
+    "pair3": {
+     "n": 1661,
+     "r": 0.9965767839405484,
+     "rmse": 0.05898485194137744,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -124.86960139860108,
+     "sy": -124.8550000000001,
+     "sxx": 825.7548110283096,
+     "syy": 845.7981250000001,
+     "sxy": 832.8869818181822
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.010642367940390071,
+    "Speed2": 0.0029914568982545076,
+    "Speed3": 0.004886655184823228
+   }
+  },
+  "platoon_18-20.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "n_cars_with_speed": 3,
+   "rows": 3151,
+   "t_start": 0.0,
+   "t_end": 315.0,
+   "duration_s": 315.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 220,
+    "Speed2": 300,
+    "Speed3": 10,
+    "IVS1": 300,
+    "IVS2": 320
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 3151
+    },
+    "Driver2": {
+     "ACC": 3151
+    },
+    "Driver3": {
+     "ACC": 3151
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     22.19,
+     24.29
+    ],
+    "Speed2": [
+     21.83,
+     24.65
+    ],
+    "Speed3": [
+     16.84,
+     25.2
+    ]
+   },
+   "ivs_range": {
+    "IVS1": [
+     48.591,
+     56.114
+    ],
+    "IVS2": [
+     39.153,
+     55.402
+    ]
+   },
+   "ivs_negative": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "ivs_over_120": {
+    "IVS1": 0,
+    "IVS2": 0
+   },
+   "gap_check": {
+    "pair2": {
+     "n": 2851,
+     "r": 0.994439203368496,
+     "rmse": 0.05368654651494945,
+     "share_abs_err_over_0.2": 0.0007015082427218519,
+     "sx": -34.70902097901974,
+     "sy": -36.81000000000012,
+     "sxx": 729.2306027244363,
+     "syy": 740.8969,
+     "sxy": 730.9551107202797
+    },
+    "pair3": {
+     "n": 2831,
+     "r": 0.9977245807039842,
+     "rmse": 0.04603349076908207,
+     "share_abs_err_over_0.2": 0.0,
+     "sx": -51.37542657342517,
+     "sy": -52.23999999999998,
+     "sxx": 1262.1013895588158,
+     "syy": 1293.2153199999998,
+     "sxy": 1274.658793822844
+    }
+   },
+   "hf_share_speed_increments": {
+    "Speed1": 0.018594892970900365,
+    "Speed2": 0.0028614085313962913,
+    "Speed3": 0.0035040502519444717
+   }
+  },
+  "platoon_201.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "n_cars_with_speed": 2,
+   "rows": 2131,
+   "t_start": 0.0,
+   "t_end": 213.0,
+   "duration_s": 213.10000000000002,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 1150,
+    "Speed3": 10
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 2131
+    },
+    "Driver3": {
+     "ACC": 2131
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     17.02,
+     21.6
+    ],
+    "Speed3": [
+     0.0,
+     21.93
+    ]
+   },
+   "ivs_range": {},
+   "ivs_negative": {},
+   "ivs_over_120": {},
+   "gap_check": {},
+   "hf_share_speed_increments": {
+    "Speed1": 0.007777606605774022,
+    "Speed3": 0.011915602323798827
+   }
+  },
+  "platoon_202.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "n_cars_with_speed": 2,
+   "rows": 2581,
+   "t_start": 0.0,
+   "t_end": 258.0,
+   "duration_s": 258.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 1120,
+    "Speed3": 30
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 2581
+    },
+    "Driver3": {
+     "ACC": 2581
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     10.23,
+     19.83
+    ],
+    "Speed3": [
+     0.0,
+     20.68
+    ]
+   },
+   "ivs_range": {},
+   "ivs_negative": {},
+   "ivs_over_120": {},
+   "gap_check": {},
+   "hf_share_speed_increments": {
+    "Speed1": 0.012288615147977593,
+    "Speed3": 0.007513187471373151
+   }
+  },
+  "platoon_203.csv": {
+   "meta": {
+    "date": "2020-07-02",
+    "vehicle_order": [
+     "Leading",
+     "Black-Mid",
+     "Red-Last"
+    ],
+    "n_vehicles": 3,
+    "acc": "1",
+    "distance_setting": "unknown",
+    "other_keys": [
+     "Gap_source",
+     "Headway_setting",
+     "Missing_cars",
+     "Raw_rate_hz",
+     "Tests"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     3
+    ],
+    "ivs": [],
+    "driver": [
+     1,
+     3
+    ]
+   },
+   "direct_pairs": [],
+   "n_cars_with_speed": 2,
+   "rows": 4241,
+   "t_start": 0.0,
+   "t_end": 424.0,
+   "duration_s": 424.1,
+   "share_steps_0.1": 1.0,
+   "n_time_breaks": 0,
+   "largest_step_s": 0.10000000000002274,
+   "nan_counts": {
+    "Speed1": 110
+   },
+   "driver_values": {
+    "Driver1": {
+     "ACC": 4241
+    },
+    "Driver3": {
+     "ACC": 4241
+    }
+   },
+   "speed_range": {
+    "Speed1": [
+     2.64,
+     21.37
+    ],
+    "Speed3": [
+     2.3,
+     23.35
+    ]
+   },
+   "ivs_range": {},
+   "ivs_negative": {},
+   "ivs_over_120": {},
+   "gap_check": {},
+   "hf_share_speed_increments": {
+    "Speed1": 0.0077722246032236545,
+    "Speed3": 0.008668578305275768
+   }
+  }
+ }
+}

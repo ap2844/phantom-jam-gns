@@ -1,0 +1,48 @@
+{
+  "parameters": [
+    44.904970125174486,
+    1.8551451936291403,
+    7.719532164580935,
+    1.4499254809087732,
+    4.974030207090485
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.4331775801805321,
+  "n_train_rows": 6000,
+  "n_chunks": 10,
+  "seconds": 0.8114952000032645,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 26,
+  "evaluations": 2025,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "ACC-max",
+  "key": [
+    "Mercedes(AClass)",
+    null
+  ],
+  "cv_fold": "2019-07-04_platoon4",
+  "cv_kind": "event_block",
+  "cv_sub": "v2e003",
+  "held_out_event_ids": [
+    "2019-07-04_platoon4_v2e003"
+  ],
+  "validation_source": "time-block validation: 2019-07-04_platoon4 [LEAK: validation chunks overlap the held-out event, kept so early stopping has data]",
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 2400
+}

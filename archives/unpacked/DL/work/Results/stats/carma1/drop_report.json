@@ -1,0 +1,1645 @@
+{
+ "campaign": "carma1",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 1.32,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "run_20160726_1536.csv": {
+   "run_id": "2016-07-26_run_20160726_1536",
+   "meta": {
+    "date": "2016-07-26",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "SILVER",
+     "GREY",
+     "WHITE"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 25,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3576,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3576
+     }
+    },
+    "position3": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 641,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 214,
+     "dropped_short_fragment": 58,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2688,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "ACC-min": 2688
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 61,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2,
+     "dropped_short_fragment": 229,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3309,
+     "short_fragments": 5,
+     "rows_kept_per_type": {
+      "ACC-min": 3309
+     }
+    },
+    "position5": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 2,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 440,
+     "dropped_short_fragment": 124,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3035,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "ACC-min": 3035
+     }
+    }
+   }
+  },
+  "run_20160726_1546.csv": {
+   "run_id": "2016-07-26_run_20160726_1546",
+   "meta": {
+    "date": "2016-07-26",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "SILVER",
+     "GREY",
+     "WHITE"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 12,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3589,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3589
+     }
+    },
+    "position3": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 16,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 508,
+     "dropped_short_fragment": 3077,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 16,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 30,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 79,
+     "dropped_short_fragment": 1405,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2087,
+     "short_fragments": 8,
+     "rows_kept_per_type": {
+      "ACC-min": 2087
+     }
+    },
+    "position5": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 15,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1616,
+     "dropped_short_fragment": 1970,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 23,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "run_20160726_1558.csv": {
+   "run_id": "2016-07-26_run_20160726_1558",
+   "meta": {
+    "date": "2016-07-26",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE",
+     "GREY",
+     "GREEN",
+     "SILVER"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 6601,
+     "dropped_missing": 7,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 6594,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 6594
+     }
+    },
+    "position3": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "WHITE",
+     "rows_total": 6601,
+     "dropped_missing": 1,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 6600,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 6600
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 6601,
+     "dropped_missing": 11,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 16,
+     "dropped_short_fragment": 517,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 6057,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-min": 6057
+     }
+    },
+    "position5": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 6601,
+     "dropped_missing": 22,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 316,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 6263,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "ACC-min": 6263
+     }
+    }
+   }
+  },
+  "run_20160727_1507.csv": {
+   "run_id": "2016-07-27_run_20160727_1507",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "WHITE",
+     "SILVER",
+     "GREY"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3001,
+     "dropped_missing": 4,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2997,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2997
+     }
+    },
+    "position3": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3001,
+     "dropped_missing": 20,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 837,
+     "dropped_short_fragment": 1238,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 906,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "ACC-min": 906
+     }
+    },
+    "position4": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3001,
+     "dropped_missing": 179,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 966,
+     "dropped_short_fragment": 1225,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 631,
+     "short_fragments": 7,
+     "rows_kept_per_type": {
+      "ACC-min": 631
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3001,
+     "dropped_missing": 12,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2989,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 2989
+     }
+    }
+   }
+  },
+  "run_20160727_1516.csv": {
+   "run_id": "2016-07-27_run_20160727_1516",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE",
+     "GREY",
+     "GREEN",
+     "SILVER"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 27,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1211,
+     "dropped_short_fragment": 2363,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 8,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3601,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1248,
+     "dropped_short_fragment": 1692,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 661,
+     "short_fragments": 15,
+     "rows_kept_per_type": {
+      "ACC-min": 661
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 4,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3597,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3597
+     }
+    },
+    "position5": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 3,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3598,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3598
+     }
+    }
+   }
+  },
+  "run_20160727_1627.csv": {
+   "run_id": "2016-07-27_run_20160727_1627",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "GREY",
+     "GREEN",
+     "SILVER",
+     "WHITE"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 6,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3595,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3595
+     }
+    },
+    "position3": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 2,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3599,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3599
+     }
+    },
+    "position4": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 22,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 176,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3403,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-min": 3403
+     }
+    },
+    "position5": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 19,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1548,
+     "dropped_short_fragment": 2034,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 10,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "run_20160727_1634.csv": {
+   "run_id": "2016-07-27_run_20160727_1634",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "SILVER",
+     "WHITE",
+     "GREY"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 9,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3592,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3592
+     }
+    },
+    "position3": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 9,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3592,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3592
+     }
+    },
+    "position4": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 10,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1351,
+     "dropped_short_fragment": 1630,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 610,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "ACC-min": 610
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3601,
+     "dropped_missing": 9,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1314,
+     "dropped_short_fragment": 2278,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 10,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "run_20160727_1641.csv": {
+   "run_id": "2016-07-27_run_20160727_1641",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "SILVER",
+     "WHITE",
+     "GREY",
+     "GREEN"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 133,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 75,
+     "dropped_short_fragment": 1244,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2149,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "ACC-min": 2149
+     }
+    },
+    "position3": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 202,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1224,
+     "dropped_short_fragment": 1560,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 615,
+     "short_fragments": 10,
+     "rows_kept_per_type": {
+      "ACC-min": 615
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3601,
+     "dropped_missing": 127,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1285,
+     "dropped_short_fragment": 1578,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 611,
+     "short_fragments": 7,
+     "rows_kept_per_type": {
+      "ACC-min": 611
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 266,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 27,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3308,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3308
+     }
+    }
+   }
+  },
+  "run_20160727_1834.csv": {
+   "run_id": "2016-07-27_run_20160727_1834",
+   "meta": {
+    "date": "2016-07-27",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 7201,
+     "dropped_missing": 2391,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3787,
+     "dropped_short_fragment": 1023,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 42,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "run_20160728_1226.csv": {
+   "run_id": "2016-07-28_run_20160728_1226",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 6601,
+     "dropped_missing": 6601,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 0,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "run_20160728_1330.csv": {
+   "run_id": "2016-07-28_run_20160728_1330",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE"
+    ],
+    "n_vehicles": 2,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2
+    ],
+    "ivs": [
+     1
+    ],
+    "driver": [
+     1,
+     2
+    ]
+   },
+   "direct_pairs": [
+    2
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 6601,
+     "dropped_missing": 1760,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1634,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3207,
+     "short_fragments": 6,
+     "rows_kept_per_type": {
+      "CACC": 3207
+     }
+    }
+   }
+  },
+  "run_20160728_1445.csv": {
+   "run_id": "2016-07-28_run_20160728_1445",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "WHITE",
+     "SILVER",
+     "GREY"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 207,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 165,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3229,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "CACC": 3229
+     }
+    },
+    "position3": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREEN",
+     "rows_total": 3601,
+     "dropped_missing": 291,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1178,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2132,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "CACC": 2132
+     }
+    },
+    "position4": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3601,
+     "dropped_missing": 450,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 18,
+     "dropped_short_fragment": 670,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2463,
+     "short_fragments": 5,
+     "rows_kept_per_type": {
+      "CACC": 2463
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 232,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2,
+     "dropped_short_fragment": 242,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3125,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "CACC": 3125
+     }
+    }
+   }
+  },
+  "run_20160728_1456.csv": {
+   "run_id": "2016-07-28_run_20160728_1456",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "WHITE",
+     "SILVER",
+     "GREY",
+     "GREEN"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "BLACK",
+     "rows_total": 3601,
+     "dropped_missing": 23,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2,
+     "dropped_short_fragment": 2,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3574,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "CACC": 3574
+     }
+    },
+    "position3": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "WHITE",
+     "rows_total": 3601,
+     "dropped_missing": 236,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 509,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2856,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "CACC": 2856
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 3601,
+     "dropped_missing": 5,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3596,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "CACC": 3596
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 3601,
+     "dropped_missing": 5,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3596,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "CACC": 3596
+     }
+    }
+   }
+  },
+  "run_20160728_1504.csv": {
+   "run_id": "2016-07-28_run_20160728_1504",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "SILVER",
+     "GREY",
+     "GREEN",
+     "WHITE"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "BLACK",
+     "rows_total": 4201,
+     "dropped_missing": 314,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1,
+     "dropped_short_fragment": 102,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3784,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "CACC": 3784
+     }
+    },
+    "position3": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 4201,
+     "dropped_missing": 260,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 156,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3785,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "CACC": 3785
+     }
+    },
+    "position4": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 4201,
+     "dropped_missing": 160,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 24,
+     "dropped_short_fragment": 282,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3735,
+     "short_fragments": 6,
+     "rows_kept_per_type": {
+      "CACC": 3735
+     }
+    },
+    "position5": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREEN",
+     "rows_total": 4201,
+     "dropped_missing": 333,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 37,
+     "dropped_short_fragment": 531,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3300,
+     "short_fragments": 8,
+     "rows_kept_per_type": {
+      "CACC": 3300
+     }
+    }
+   }
+  },
+  "run_20160728_1515.csv": {
+   "run_id": "2016-07-28_run_20160728_1515",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "GREY",
+     "GREEN",
+     "WHITE",
+     "SILVER"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "BLACK",
+     "rows_total": 4201,
+     "dropped_missing": 371,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3,
+     "dropped_short_fragment": 268,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3559,
+     "short_fragments": 4,
+     "rows_kept_per_type": {
+      "CACC": 3559
+     }
+    },
+    "position3": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "GREY",
+     "rows_total": 4201,
+     "dropped_missing": 237,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 11,
+     "dropped_short_fragment": 886,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3067,
+     "short_fragments": 5,
+     "rows_kept_per_type": {
+      "CACC": 3067
+     }
+    },
+    "position4": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREEN",
+     "rows_total": 4201,
+     "dropped_missing": 596,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 7,
+     "dropped_short_fragment": 12,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3586,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "CACC": 3586
+     }
+    },
+    "position5": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "WHITE",
+     "rows_total": 4201,
+     "dropped_missing": 300,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 221,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3680,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "CACC": 3680
+     }
+    }
+   }
+  },
+  "run_20160728_1522.csv": {
+   "run_id": "2016-07-28_run_20160728_1522",
+   "meta": {
+    "date": "2016-07-28",
+    "vehicle_order": [
+     "BLACK",
+     "GREEN",
+     "WHITE",
+     "SILVER",
+     "GREY"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": [
+     "Gap_source",
+     "Mode",
+     "Scenario",
+     "Source_run",
+     "Time_gap_setting_s"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "GREEN",
+     "leader_vehicle": "BLACK",
+     "rows_total": 4201,
+     "dropped_missing": 101,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 41,
+     "dropped_short_fragment": 493,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3566,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "CACC": 3566
+     }
+    },
+    "position3": {
+     "follower_vehicle": "WHITE",
+     "leader_vehicle": "GREEN",
+     "rows_total": 4201,
+     "dropped_missing": 377,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1030,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2794,
+     "short_fragments": 6,
+     "rows_kept_per_type": {
+      "CACC": 2794
+     }
+    },
+    "position4": {
+     "follower_vehicle": "SILVER",
+     "leader_vehicle": "WHITE",
+     "rows_total": 4201,
+     "dropped_missing": 262,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 261,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3678,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "CACC": 3678
+     }
+    },
+    "position5": {
+     "follower_vehicle": "GREY",
+     "leader_vehicle": "SILVER",
+     "rows_total": 4201,
+     "dropped_missing": 655,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3546,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "CACC": 3546
+     }
+    }
+   }
+  }
+ }
+}

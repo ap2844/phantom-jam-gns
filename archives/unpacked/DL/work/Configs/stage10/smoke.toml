@@ -1,0 +1,146 @@
+# Stage 10 smoke config: the same items / code paths as overnight.toml with 1 seed and a few optimiser steps (<= 3 min total).
+# Used by Tests/test_stage10_smoke.py (output dir Results/stage10/_smoke, deleted by the test).
+
+[defaults]
+lr = 3.0e-4
+weight_decay = 0.0
+batch_size = 256
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 20
+warmup = 8
+rollout_segments = 8
+steps_per_epoch = 2
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 2
+patience = 5
+include_parent = true
+model = "v-ft"
+parent = "U-roll"
+parent_src = "stage1"
+key = "follower"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0]
+
+[[run]]
+id = "V-ft-shrink1"
+pull_lambda = 1.0
+[[run]]
+id = "V-ft-bound"
+bound = true
+[[run]]
+id = "V-ft-leader"
+key = "leader"
+[[run]]
+id = "U-roll-softplus"
+model = "u-type"
+key = "type"
+act = "softplus"
+lr = 1.0e-3
+include_parent = false
+[[run]]
+id = "V-ft-softplus"
+act = "softplus"
+parent = "U-roll-softplus"
+parent_src = "stage10"
+[[run]]
+id = "N-clean"
+model = "u-type"
+key = "type"
+noise_arm = "clean"
+lr = 1.0e-3
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-corr"
+model = "u-type"
+key = "type"
+noise_arm = "corrected"
+lr = 1.0e-3
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-sham"
+model = "u-type"
+key = "type"
+noise_arm = "sham"
+lr = 1.0e-3
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "V-ft-lik"
+lik = true
+
+[[item]]
+id = "I1"
+hyp = "A3"
+title = "SMOKE V-ft-shrink"
+runs = ["V-ft-shrink1"]
+cv = true
+cv_max_folds = 2
+rule = "A3"
+[[item]]
+id = "I2"
+hyp = "B2"
+title = "SMOKE V-ft-bound"
+runs = ["V-ft-bound"]
+rule = "B2"
+[[item]]
+id = "I3"
+hyp = "A2"
+title = "SMOKE V-ft-leader"
+runs = ["V-ft-leader"]
+position_check = true
+rule = "A2"
+[[item]]
+id = "I4"
+hyp = "B1"
+title = "SMOKE softplus"
+runs = ["U-roll-softplus", "V-ft-softplus"]
+rule = "B1"
+[[item]]
+id = "I5"
+hyp = "D1/D3"
+title = "SMOKE noise audit"
+runs = ["N-clean", "N-corr", "N-sham"]
+margins = true
+rule = "D"
+[[item]]
+id = "I6"
+hyp = "C1"
+title = "SMOKE AR(1) replay"
+kind = "ar1"
+ref_run = "V-ft"
+ref_src = "stage6"
+draws = 3
+seeds = [0]
+[[item]]
+id = "I7"
+hyp = "E1"
+title = "SMOKE ceiling"
+kind = "ceiling"
+draws = 6
+sigma_mps = 0.02
+[[item]]
+id = "I8"
+hyp = "E3/D2"
+title = "SMOKE margins"
+kind = "margin"
+seeds = [0]
+models = [
+  { label = "U-roll", src = "stage1", run = "U-roll", per = "type" },
+  { label = "V-ft", src = "stage6", run = "V-ft", per = "follower" },
+  { label = "M-roll", src = "stage1", run = "M-roll", per = "type" },
+  { label = "N-clean", src = "stage10", run = "N-clean", per = "type" },
+]
+[[item]]
+id = "I9"
+hyp = "C2"
+title = "SMOKE V-ft-lik"
+runs = ["V-ft-lik"]
+rule = "C2"

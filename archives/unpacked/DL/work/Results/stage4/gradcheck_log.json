@@ -1,0 +1,32 @@
+{
+  "synthetic_unconstrained_tau0.05": {
+    "max_rel_err_per_tensor": 8.074291761913667e-09,
+    "global_rel_err": 1.5167007413062525e-09
+  },
+  "synthetic_monotone_tau0.05": {
+    "max_rel_err_per_tensor": 5.563991606928468e-06,
+    "global_rel_err": 1.6833214337195248e-09
+  },
+  "synthetic_unconstrained_tau0.0": {
+    "max_rel_err_per_tensor": 9.613726310184246e-09,
+    "global_rel_err": 1.6082380160383046e-09
+  },
+  "synthetic_monotone_tau0.0": {
+    "max_rel_err_per_tensor": 6.663966255427328e-06,
+    "global_rel_err": 1.7132066581021095e-09
+  },
+  "real_2_events_human_tau0.05": {
+    "max_rel_err_per_tensor": 6.389166860571826e-08,
+    "global_rel_err": 9.677229867444464e-09,
+    "n_steps": 820
+  },
+  "recorded_D_identity_max_abs_err": 2.6645352591003757e-15,
+  "tau_to_0_max_abs_err_vs_stage0_replay_float64": {
+    "human_tau0.0": 1.3322676295501878e-15,
+    "human_tau0.0001": 1.380985262910972e-05,
+    "ACC-min_tau0.0": 1.0269562977782698e-15,
+    "ACC-min_tau0.0001": 6.2230316319883405e-06,
+    "ACC-max_tau0.0": 7.771561172376096e-16,
+    "ACC-max_tau0.0001": 9.974817255953283e-06
+  }
+}

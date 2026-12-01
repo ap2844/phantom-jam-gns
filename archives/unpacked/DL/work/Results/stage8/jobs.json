@@ -1,0 +1,18 @@
+{
+  "submitted": "2026-12-01",
+  "hpc_dir": "~/dl_stage8",
+  "script": "~/dl_stage8/job_stage8.sh (local copy work/Src/phantomjam/stage8/job_stage8.sh)",
+  "sbatch": "account=courses qos=course partition=rtx gres=gpu:1g.24gb:1 time=12:00:00 cpus=4 mem=24G",
+  "jobs": [
+    {"job_id": 18669, "name": "s8_A", "seeds": [0, 1, 2], "cmd": "sbatch --job-name=s8_A job_stage8.sh '0 1 2'"},
+    {"job_id": 18670, "name": "s8_B", "seeds": [3, 4], "cmd": "sbatch --job-name=s8_B job_stage8.sh '3 4'"}
+  ],
+  "outputs": "~/dl_stage8/out/runs/{U-roll-T,V-ft-T}/..., logs ~/dl_stage8/logs/s8_{A,B}-<jobid>.log",
+  "resume": "the job skips fits whose manifest.json exists; resubmit the same command after a timeout",
+  "fetch_and_evaluate": "cd DL\\work; $env:PYTHONPATH='Src'; ..\\.venv\\Scripts\\python.exe -m phantomjam.stage8.import_eval --fetch",
+  "data_sha256": {
+    "pairs.parquet": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+    "events_v4.parquet": "06da371f61ef378a4b176e6c99ffe9db8136623eda9c57e415613d551f52808f",
+    "note": "HPC ~/phantom-jam-gns copies DIFFER (pairs c73bb75f..., events 28c296a6...); our local files were scp'd to ~/dl_stage8/data and hashes verified equal"
+  }
+}

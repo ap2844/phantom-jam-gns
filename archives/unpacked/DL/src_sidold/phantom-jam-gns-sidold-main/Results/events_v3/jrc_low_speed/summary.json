@@ -1,0 +1,36 @@
+{
+ "campaign": "jrc_low_speed",
+ "slowdowns": {
+  "recovering": 32,
+  "truncated": 9
+ },
+ "events_after_merge": 19,
+ "events_by_status": {
+  "needs_dropped_sample": 18,
+  "truncated": 1
+ },
+ "merged": {
+  "events_with_merge": 6,
+  "slowdowns_absorbed": 13,
+  "longest_window_s": 185.20000000000002,
+  "longest_window_event": "2020-09-30_part23_v2e002"
+ },
+ "analysed_events": 0,
+ "pairs": 0,
+ "analysis": "amended analysis (2) (Docs/prereg_amendment_2.md (commit 8c0e52e))",
+ "data_quality": {
+  "campaign": "jrc_low_speed",
+  "n_files": 24,
+  "files_excluded_negative_r": 0,
+  "files_with_a_passing_pair": 11,
+  "pairs": 35,
+  "pairs_passing": 11,
+  "pairs_failing_r": 24,
+  "pairs_in_excluded_files": 0,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {},
+ "dip_rule": "follower_driven",
+ "floor_mps": 0.75
+}

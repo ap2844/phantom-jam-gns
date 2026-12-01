@@ -1,0 +1,1818 @@
+{
+ "campaign": "astazero",
+ "slowdowns": {
+  "recovering": 58,
+  "non_recovering_held": 40,
+  "truncated": 9,
+  "non_recovering_no_hold": 2
+ },
+ "events_after_merge": 70,
+ "events_by_status": {
+  "analysed": 59,
+  "needs_dropped_sample": 10,
+  "split_boundary": 1
+ },
+ "merged": {
+  "events_with_merge": 13,
+  "slowdowns_absorbed": 28,
+  "longest_window_s": 646.2,
+  "longest_window_event": "2019-07-05_platoon1_v2e001"
+ },
+ "analysed_events": 59,
+ "pairs": 236,
+ "no_label": {
+  "follower_truncated": 1,
+  "direct_leader_truncated": 1
+ },
+ "no_label_by_position": [
+  {
+   "no_label_reason": "direct_leader_truncated",
+   "position": 4,
+   "n": 1
+  },
+  {
+   "no_label_reason": "follower_truncated",
+   "position": 3,
+   "n": 1
+  }
+ ],
+ "with_D": 234,
+ "not_scored_prefall_below_2": 0,
+ "foll_not_recovered": 160,
+ "foll_min_in_last_5s": 4,
+ "events_by_type_split": [
+  {
+   "controller_type": "ACC-max",
+   "split": "test",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-max",
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "ACC-min",
+   "split": "test",
+   "n": 15
+  },
+  {
+   "controller_type": "ACC-min",
+   "split": "train",
+   "n": 28
+  },
+  {
+   "controller_type": "ACC-min",
+   "split": "val",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "split": "test",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "split": "train",
+   "n": 3
+  }
+ ],
+ "pairs_by_type_position_split": [
+  {
+   "controller_type": "ACC-max",
+   "position": 2,
+   "split": "test",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 2,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 3,
+   "split": "test",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 3,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 4,
+   "split": "test",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 4,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 5,
+   "split": "test",
+   "n": 2
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 5,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 2,
+   "split": "test",
+   "n": 15
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 2,
+   "split": "train",
+   "n": 28
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 2,
+   "split": "val",
+   "n": 4
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 3,
+   "split": "test",
+   "n": 15
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 3,
+   "split": "train",
+   "n": 28
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 3,
+   "split": "val",
+   "n": 4
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 4,
+   "split": "test",
+   "n": 15
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 4,
+   "split": "train",
+   "n": 28
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 4,
+   "split": "val",
+   "n": 4
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 5,
+   "split": "test",
+   "n": 15
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 5,
+   "split": "train",
+   "n": 28
+  },
+  {
+   "controller_type": "ACC-min",
+   "position": 5,
+   "split": "val",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "position": 2,
+   "split": "test",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "position": 2,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "human",
+   "position": 3,
+   "split": "test",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "position": 3,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "human",
+   "position": 4,
+   "split": "test",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "position": 4,
+   "split": "train",
+   "n": 3
+  },
+  {
+   "controller_type": "human",
+   "position": 5,
+   "split": "test",
+   "n": 4
+  },
+  {
+   "controller_type": "human",
+   "position": 5,
+   "split": "train",
+   "n": 3
+  }
+ ],
+ "labels": {
+  "1.05": {
+   "overall": {
+    "grows": 171,
+    "dead_band": 49,
+    "dies": 14
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 4
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 4
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "dies",
+     "n": 2
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "grows",
+     "n": 6
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 6
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 54
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 20
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dies",
+     "n": 2
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 90
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "dead_band",
+     "n": 7
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "grows",
+     "n": 9
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 5
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "dies",
+     "n": 6
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "grows",
+     "n": 5
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 4
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "dies",
+     "n": 3
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "grows",
+     "n": 3
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "dead_band",
+     "n": 18
+    },
+    {
+     "position": 2,
+     "cls": "dies",
+     "n": 3
+    },
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 38
+    },
+    {
+     "position": 3,
+     "cls": "dead_band",
+     "n": 8
+    },
+    {
+     "position": 3,
+     "cls": "dies",
+     "n": 4
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 46
+    },
+    {
+     "position": 4,
+     "cls": "dead_band",
+     "n": 11
+    },
+    {
+     "position": 4,
+     "cls": "dies",
+     "n": 5
+    },
+    {
+     "position": 4,
+     "cls": "grows",
+     "n": 42
+    },
+    {
+     "position": 5,
+     "cls": "dead_band",
+     "n": 12
+    },
+    {
+     "position": 5,
+     "cls": "dies",
+     "n": 2
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 45
+    }
+   ]
+  },
+  "1.02": {
+   "overall": {
+    "grows": 188,
+    "dead_band": 24,
+    "dies": 22
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 2
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 4
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 1
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "dies",
+     "n": 4
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "grows",
+     "n": 7
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 57
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 11
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dies",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 98
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "dead_band",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "grows",
+     "n": 13
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "dies",
+     "n": 8
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "grows",
+     "n": 6
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "dies",
+     "n": 5
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "grows",
+     "n": 3
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "dead_band",
+     "n": 8
+    },
+    {
+     "position": 2,
+     "cls": "dies",
+     "n": 4
+    },
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 47
+    },
+    {
+     "position": 3,
+     "cls": "dead_band",
+     "n": 2
+    },
+    {
+     "position": 3,
+     "cls": "dies",
+     "n": 8
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 48
+    },
+    {
+     "position": 4,
+     "cls": "dead_band",
+     "n": 5
+    },
+    {
+     "position": 4,
+     "cls": "dies",
+     "n": 6
+    },
+    {
+     "position": 4,
+     "cls": "grows",
+     "n": 47
+    },
+    {
+     "position": 5,
+     "cls": "dead_band",
+     "n": 9
+    },
+    {
+     "position": 5,
+     "cls": "dies",
+     "n": 4
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 46
+    }
+   ]
+  },
+  "1.0": {
+   "overall": {
+    "grows": 198,
+    "dies": 36
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "dies",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "test",
+     "cls": "grows",
+     "n": 5
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "dies",
+     "n": 5
+    },
+    {
+     "controller_type": "ACC-max",
+     "split": "train",
+     "cls": "grows",
+     "n": 7
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 60
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "dies",
+     "n": 9
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "train",
+     "cls": "grows",
+     "n": 103
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "dies",
+     "n": 3
+    },
+    {
+     "controller_type": "ACC-min",
+     "split": "val",
+     "cls": "grows",
+     "n": 13
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "dies",
+     "n": 10
+    },
+    {
+     "controller_type": "human",
+     "split": "test",
+     "cls": "grows",
+     "n": 6
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "dies",
+     "n": 6
+    },
+    {
+     "controller_type": "human",
+     "split": "train",
+     "cls": "grows",
+     "n": 4
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "dies",
+     "n": 9
+    },
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 50
+    },
+    {
+     "position": 3,
+     "cls": "dies",
+     "n": 10
+    },
+    {
+     "position": 3,
+     "cls": "grows",
+     "n": 48
+    },
+    {
+     "position": 4,
+     "cls": "dies",
+     "n": 9
+    },
+    {
+     "position": 4,
+     "cls": "grows",
+     "n": 49
+    },
+    {
+     "position": 5,
+     "cls": "dies",
+     "n": 8
+    },
+    {
+     "position": 5,
+     "cls": "grows",
+     "n": 51
+    }
+   ]
+  }
+ },
+ "small_type_rule_test": {
+  "ACC-max": {
+   "grow_pairs": 4,
+   "die_pairs": 1,
+   "grow_events": 2,
+   "die_events": 1,
+   "judged": false,
+   "wide_interval": false
+  },
+  "ACC-min": {
+   "grow_pairs": 54,
+   "die_pairs": 0,
+   "grow_events": 15,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "human": {
+   "grow_pairs": 5,
+   "die_pairs": 6,
+   "grow_events": 3,
+   "die_events": 3,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "analysis": "amended analysis (3) (Docs/prereg_amendment_3.md (commit 79e9d06))",
+ "data_quality": {
+  "campaign": "astazero",
+  "n_files": 10,
+  "files_excluded_negative_r": 0,
+  "files_with_a_passing_pair": 10,
+  "pairs": 40,
+  "pairs_passing": 40,
+  "pairs_failing_r": 0,
+  "pairs_in_excluded_files": 0,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {
+  "v1_recovering": 27,
+  "v2_hold": 26,
+  "mixed": 6
+ },
+ "mixed_type_events": 0,
+ "scoring_units": 59,
+ "by_type_setting": [
+  {
+   "family": "ACC",
+   "setting": "max",
+   "split": "test",
+   "controller_types": "ACC-max",
+   "units": 2,
+   "events": 2,
+   "pairs": 8,
+   "with_D": 8,
+   "scored": 8,
+   "1.05": {
+    "grows": 4,
+    "dies": 1,
+    "dead_band": 3
+   },
+   "1.02": {
+    "grows": 4,
+    "dies": 2,
+    "dead_band": 2
+   },
+   "1.0": {
+    "grows": 5,
+    "dies": 3,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 4,
+    "dies": 1,
+    "dead_band": 3
+   },
+   "foll_min_in_last_5s": 0
+  },
+  {
+   "family": "ACC",
+   "setting": "max",
+   "split": "train",
+   "controller_types": "ACC-max",
+   "units": 3,
+   "events": 3,
+   "pairs": 12,
+   "with_D": 12,
+   "scored": 12,
+   "1.05": {
+    "grows": 6,
+    "dies": 2,
+    "dead_band": 4
+   },
+   "1.02": {
+    "grows": 7,
+    "dies": 4,
+    "dead_band": 1
+   },
+   "1.0": {
+    "grows": 7,
+    "dies": 5,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 6,
+    "dies": 2,
+    "dead_band": 4
+   },
+   "foll_min_in_last_5s": 0
+  },
+  {
+   "family": "ACC",
+   "setting": "min",
+   "split": "test",
+   "controller_types": "ACC-min",
+   "units": 15,
+   "events": 15,
+   "pairs": 60,
+   "with_D": 60,
+   "scored": 60,
+   "1.05": {
+    "grows": 54,
+    "dies": 0,
+    "dead_band": 6
+   },
+   "1.02": {
+    "grows": 57,
+    "dies": 0,
+    "dead_band": 3
+   },
+   "1.0": {
+    "grows": 60,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 54,
+    "dies": 0,
+    "dead_band": 6
+   },
+   "foll_min_in_last_5s": 0
+  },
+  {
+   "family": "ACC",
+   "setting": "min",
+   "split": "train",
+   "controller_types": "ACC-min",
+   "units": 28,
+   "events": 28,
+   "pairs": 112,
+   "with_D": 112,
+   "scored": 112,
+   "1.05": {
+    "grows": 90,
+    "dies": 2,
+    "dead_band": 20
+   },
+   "1.02": {
+    "grows": 98,
+    "dies": 3,
+    "dead_band": 11
+   },
+   "1.0": {
+    "grows": 103,
+    "dies": 9,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 88,
+    "dies": 2,
+    "dead_band": 20
+   },
+   "foll_min_in_last_5s": 2
+  },
+  {
+   "family": "ACC",
+   "setting": "min",
+   "split": "val",
+   "controller_types": "ACC-min",
+   "units": 4,
+   "events": 4,
+   "pairs": 16,
+   "with_D": 16,
+   "scored": 16,
+   "1.05": {
+    "grows": 9,
+    "dies": 0,
+    "dead_band": 7
+   },
+   "1.02": {
+    "grows": 13,
+    "dies": 0,
+    "dead_band": 3
+   },
+   "1.0": {
+    "grows": 13,
+    "dies": 3,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 9,
+    "dies": 0,
+    "dead_band": 7
+   },
+   "foll_min_in_last_5s": 0
+  },
+  {
+   "family": "human",
+   "setting": "none",
+   "split": "test",
+   "controller_types": "human",
+   "units": 4,
+   "events": 4,
+   "pairs": 16,
+   "with_D": 16,
+   "scored": 16,
+   "1.05": {
+    "grows": 5,
+    "dies": 6,
+    "dead_band": 5
+   },
+   "1.02": {
+    "grows": 6,
+    "dies": 8,
+    "dead_band": 2
+   },
+   "1.0": {
+    "grows": 6,
+    "dies": 10,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 4,
+    "dies": 6,
+    "dead_band": 5
+   },
+   "foll_min_in_last_5s": 1
+  },
+  {
+   "family": "human",
+   "setting": "none",
+   "split": "train",
+   "controller_types": "human",
+   "units": 3,
+   "events": 3,
+   "pairs": 12,
+   "with_D": 10,
+   "scored": 10,
+   "1.05": {
+    "grows": 3,
+    "dies": 3,
+    "dead_band": 4
+   },
+   "1.02": {
+    "grows": 3,
+    "dies": 5,
+    "dead_band": 2
+   },
+   "1.0": {
+    "grows": 4,
+    "dies": 6,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 3,
+    "dies": 3,
+    "dead_band": 4
+   },
+   "foll_min_in_last_5s": 0
+  }
+ ],
+ "pairs_by_window_rule": {
+  "v1_recovering": 108,
+  "v2_hold": 104,
+  "mixed": 24
+ },
+ "dip_rule": "R2",
+ "next_slowdown_boundary": true,
+ "floor_mps": 0.75,
+ "dataset_kind": "openACC",
+ "labels_type_setting": {
+  "all": [
+   {
+    "family": "ACC",
+    "setting": "max",
+    "events": 5,
+    "pairs_with_D": 20,
+    "scored": 20,
+    "1.05": {
+     "grows": 10,
+     "dies": 3,
+     "dead_band": 7
+    },
+    "1.02": {
+     "grows": 11,
+     "dies": 6,
+     "dead_band": 3
+    },
+    "1.0": {
+     "grows": 12,
+     "dies": 8,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 10,
+     "dies": 3,
+     "dead_band": 7
+    },
+    "foll_min_in_last_5s": 0
+   },
+   {
+    "family": "ACC",
+    "setting": "min",
+    "events": 47,
+    "pairs_with_D": 188,
+    "scored": 188,
+    "1.05": {
+     "grows": 153,
+     "dies": 2,
+     "dead_band": 33
+    },
+    "1.02": {
+     "grows": 168,
+     "dies": 3,
+     "dead_band": 17
+    },
+    "1.0": {
+     "grows": 176,
+     "dies": 12,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 151,
+     "dies": 2,
+     "dead_band": 33
+    },
+    "foll_min_in_last_5s": 2
+   },
+   {
+    "family": "human",
+    "setting": "none",
+    "events": 7,
+    "pairs_with_D": 26,
+    "scored": 26,
+    "1.05": {
+     "grows": 8,
+     "dies": 9,
+     "dead_band": 9
+    },
+    "1.02": {
+     "grows": 9,
+     "dies": 13,
+     "dead_band": 4
+    },
+    "1.0": {
+     "grows": 10,
+     "dies": 16,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 7,
+     "dies": 9,
+     "dead_band": 9
+    },
+    "foll_min_in_last_5s": 1
+   }
+  ],
+  "test": [
+   {
+    "family": "ACC",
+    "setting": "max",
+    "events": 2,
+    "pairs_with_D": 8,
+    "scored": 8,
+    "1.05": {
+     "grows": 4,
+     "dies": 1,
+     "dead_band": 3
+    },
+    "1.02": {
+     "grows": 4,
+     "dies": 2,
+     "dead_band": 2
+    },
+    "1.0": {
+     "grows": 5,
+     "dies": 3,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 4,
+     "dies": 1,
+     "dead_band": 3
+    },
+    "foll_min_in_last_5s": 0
+   },
+   {
+    "family": "ACC",
+    "setting": "min",
+    "events": 15,
+    "pairs_with_D": 60,
+    "scored": 60,
+    "1.05": {
+     "grows": 54,
+     "dies": 0,
+     "dead_band": 6
+    },
+    "1.02": {
+     "grows": 57,
+     "dies": 0,
+     "dead_band": 3
+    },
+    "1.0": {
+     "grows": 60,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 54,
+     "dies": 0,
+     "dead_band": 6
+    },
+    "foll_min_in_last_5s": 0
+   },
+   {
+    "family": "human",
+    "setting": "none",
+    "events": 4,
+    "pairs_with_D": 16,
+    "scored": 16,
+    "1.05": {
+     "grows": 5,
+     "dies": 6,
+     "dead_band": 5
+    },
+    "1.02": {
+     "grows": 6,
+     "dies": 8,
+     "dead_band": 2
+    },
+    "1.0": {
+     "grows": 6,
+     "dies": 10,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 4,
+     "dies": 6,
+     "dead_band": 5
+    },
+    "foll_min_in_last_5s": 1
+   }
+  ]
+ },
+ "small_type_rule": {
+  "test_pooled": {
+   "grow_pairs": 63,
+   "die_pairs": 7,
+   "grow_events": 20,
+   "die_events": 4,
+   "judged": false,
+   "wide_interval": false
+  },
+  "test_by_type": {
+   "ACC-max": {
+    "grow_pairs": 4,
+    "die_pairs": 1,
+    "grow_events": 2,
+    "die_events": 1,
+    "judged": false,
+    "wide_interval": false
+   },
+   "ACC-min": {
+    "grow_pairs": 54,
+    "die_pairs": 0,
+    "grow_events": 15,
+    "die_events": 0,
+    "judged": false,
+    "wide_interval": false
+   },
+   "human": {
+    "grow_pairs": 5,
+    "die_pairs": 6,
+    "grow_events": 3,
+    "die_events": 3,
+    "judged": false,
+    "wide_interval": false
+   }
+  },
+  "all_pooled": {
+   "grow_pairs": 171,
+   "die_pairs": 14,
+   "grow_events": 56,
+   "die_events": 11,
+   "judged": true,
+   "wide_interval": true
+  },
+  "all_by_type": {
+   "ACC-max": {
+    "grow_pairs": 10,
+    "die_pairs": 3,
+    "grow_events": 5,
+    "die_events": 3,
+    "judged": false,
+    "wide_interval": false
+   },
+   "ACC-min": {
+    "grow_pairs": 153,
+    "die_pairs": 2,
+    "grow_events": 46,
+    "die_events": 2,
+    "judged": false,
+    "wide_interval": false
+   },
+   "human": {
+    "grow_pairs": 8,
+    "die_pairs": 9,
+    "grow_events": 5,
+    "die_events": 6,
+    "judged": false,
+    "wide_interval": false
+   }
+  },
+  "test_pooled_excl_last5": {
+   "grow_pairs": 62,
+   "die_pairs": 7,
+   "grow_events": 20,
+   "die_events": 4,
+   "judged": false,
+   "wide_interval": false
+  },
+  "test_pooled_excl_w1": {
+   "grow_pairs": 63,
+   "die_pairs": 7,
+   "grow_events": 20,
+   "die_events": 4,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "D_distribution": {
+  "all": {
+   "ACC-max": {
+    "n": 20,
+    "min": 0.8955,
+    "p10": 0.9431,
+    "p25": 0.978,
+    "median": 1.048,
+    "p75": 1.1081,
+    "p90": 1.1747,
+    "max": 1.2344
+   },
+   "ACC-min": {
+    "n": 188,
+    "min": 0.91,
+    "p10": 1.0131,
+    "p25": 1.071,
+    "median": 1.1342,
+    "p75": 1.202,
+    "p90": 1.2948,
+    "max": 1.5942
+   },
+   "human": {
+    "n": 26,
+    "min": 0.814,
+    "p10": 0.9098,
+    "p25": 0.9253,
+    "median": 0.9769,
+    "p75": 1.0673,
+    "p90": 1.0912,
+    "max": 1.1098
+   }
+  },
+  "test": {
+   "ACC-max": {
+    "n": 8,
+    "min": 0.9448,
+    "p10": 0.9557,
+    "p25": 0.9776,
+    "median": 1.0278,
+    "p75": 1.1283,
+    "p90": 1.19,
+    "max": 1.2344
+   },
+   "ACC-min": {
+    "n": 60,
+    "min": 1.0007,
+    "p10": 1.0534,
+    "p25": 1.0995,
+    "median": 1.1355,
+    "p75": 1.1969,
+    "p90": 1.2696,
+    "max": 1.3705
+   },
+   "human": {
+    "n": 16,
+    "min": 0.891,
+    "p10": 0.9098,
+    "p25": 0.9222,
+    "median": 0.9684,
+    "p75": 1.0622,
+    "p90": 1.083,
+    "max": 1.1098
+   }
+  }
+ },
+ "by_type": {
+  "ACC-max": {
+   "pairs": 20,
+   "with_D": 20,
+   "no_label": {},
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 20
+   },
+   "follower_truncated_by_end": {},
+   "low_point_last5": 0,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 10,
+    "dies": 3,
+    "dead_band": 7
+   },
+   "labels_105_excl_w1": {
+    "grows": 10,
+    "dies": 3,
+    "dead_band": 7
+   }
+  },
+  "ACC-min": {
+   "pairs": 188,
+   "with_D": 188,
+   "no_label": {},
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 124,
+    "next_slowdown": 64
+   },
+   "follower_truncated_by_end": {},
+   "low_point_last5": 2,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 153,
+    "dies": 2,
+    "dead_band": 33
+   },
+   "labels_105_excl_w1": {
+    "grows": 153,
+    "dies": 2,
+    "dead_band": 33
+   }
+  },
+  "human": {
+   "pairs": 28,
+   "with_D": 26,
+   "no_label": {
+    "follower_truncated": 1,
+    "direct_leader_truncated": 1
+   },
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 27,
+    "data": 1
+   },
+   "follower_truncated_by_end": {
+    "cap": 1
+   },
+   "low_point_last5": 2,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 8,
+    "dies": 9,
+    "dead_band": 9
+   },
+   "labels_105_excl_w1": {
+    "grows": 8,
+    "dies": 9,
+    "dead_band": 9
+   }
+  }
+ },
+ "label_changes_105": {
+  "ACC-max": {
+   "dead_band->dead_band": 6,
+   "dead_band->grows": 1,
+   "dies->dead_band": 1,
+   "dies->dies": 3,
+   "dies->grows": 1,
+   "grows->grows": 8
+  },
+  "ACC-min": {
+   "dead_band->dead_band": 29,
+   "dead_band->grows": 2,
+   "dies->dead_band": 1,
+   "dies->dies": 2,
+   "dies->grows": 3,
+   "grows->dead_band": 3,
+   "grows->grows": 148
+  },
+  "human": {
+   "dead_band->dead_band": 4,
+   "dead_band->grows": 2,
+   "dies->dead_band": 4,
+   "dies->dies": 9,
+   "dies->grows": 1,
+   "grows->dead_band": 1,
+   "grows->grows": 5,
+   "no_D->no_D": 2
+  }
+ },
+ "label_change_pairs": [
+  {
+   "event_id": "2019-07-04_platoon4_v2e001",
+   "position": 3,
+   "controller_type": "ACC-max",
+   "split": "train",
+   "D_v3": 1.027,
+   "D_v4": 1.05,
+   "label_v3": "dead_band",
+   "label_v4": "grows",
+   "w1_flag_v3": false,
+   "why": "follower depth 9.21 -> 9.42 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon4_v2e001",
+   "position": 5,
+   "controller_type": "ACC-max",
+   "split": "train",
+   "D_v3": 0.904,
+   "D_v4": 0.976,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 7.63 -> 8.23 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon4_v2e003",
+   "position": 5,
+   "controller_type": "ACC-max",
+   "split": "train",
+   "D_v3": 0.516,
+   "D_v4": 1.086,
+   "label_v3": "dies",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 6.02 -> 12.66 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon5_v2e005",
+   "position": 4,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 1.007,
+   "D_v4": 1.071,
+   "label_v3": "dead_band",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 15.42 -> 16.40 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon5_v2e005",
+   "position": 5,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 1.077,
+   "D_v4": 1.013,
+   "label_v3": "grows",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "direct leader depth 15.42 -> 16.40 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon6_v2e002",
+   "position": 3,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 0.919,
+   "D_v4": 1.03,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 12.78 -> 14.32 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon6_v2e002",
+   "position": 4,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 1.058,
+   "D_v4": 1.028,
+   "label_v3": "grows",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 13.52 -> 14.72 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 12.78 -> 14.32 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon6_v2e002",
+   "position": 5,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 1.1,
+   "D_v4": 1.011,
+   "label_v3": "grows",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "direct leader depth 13.52 -> 14.72 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon6_v2e004",
+   "position": 5,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 0.455,
+   "D_v4": 1.314,
+   "label_v3": "dies",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 2.14 -> 6.20 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-05_platoon1_v2e003",
+   "position": 5,
+   "controller_type": "ACC-min",
+   "split": "test",
+   "D_v3": 0.367,
+   "D_v4": 1.076,
+   "label_v3": "dies",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 3.33 -> 9.77 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-05_platoon2_v2e005",
+   "position": 5,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 0.501,
+   "D_v4": 1.153,
+   "label_v3": "dies",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 2.71 -> 6.25 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-05_platoon2_v2e010",
+   "position": 4,
+   "controller_type": "ACC-min",
+   "split": "train",
+   "D_v3": 1.041,
+   "D_v4": 1.088,
+   "label_v3": "dead_band",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 8.78 -> 9.45 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 8.43 -> 8.68 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon3_v2e003",
+   "position": 2,
+   "controller_type": "human",
+   "split": "train",
+   "D_v3": 0.83,
+   "D_v4": 0.965,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 6.83 -> 7.95 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon3_v2e005",
+   "position": 2,
+   "controller_type": "human",
+   "split": "train",
+   "D_v3": 1.012,
+   "D_v4": 1.101,
+   "label_v3": "dead_band",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 8.26 -> 8.99 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon3_v2e005",
+   "position": 3,
+   "controller_type": "human",
+   "split": "train",
+   "D_v3": 0.932,
+   "D_v4": 1.095,
+   "label_v3": "dies",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 7.69 -> 9.84 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 8.26 -> 8.99 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon3_v2e005",
+   "position": 5,
+   "controller_type": "human",
+   "split": "train",
+   "D_v3": 1.074,
+   "D_v4": 1.007,
+   "label_v3": "grows",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 7.32 -> 8.07 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 6.82 -> 8.01 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon10_v2e001",
+   "position": 2,
+   "controller_type": "human",
+   "split": "test",
+   "D_v3": 0.937,
+   "D_v4": 0.983,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 13.17 -> 13.82 m/s (v3 search stopped at a 0.5 m/s rise before the lower point)"
+  },
+  {
+   "event_id": "2019-07-04_platoon10_v2e003",
+   "position": 5,
+   "controller_type": "human",
+   "split": "test",
+   "D_v3": 0.923,
+   "D_v4": 0.986,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 11.38 -> 12.40 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 12.33 -> 12.59 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon10_v2e005",
+   "position": 3,
+   "controller_type": "human",
+   "split": "test",
+   "D_v3": 0.931,
+   "D_v4": 0.954,
+   "label_v3": "dies",
+   "label_v4": "dead_band",
+   "w1_flag_v3": true,
+   "why": "follower depth 11.77 -> 12.49 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 12.64 -> 13.09 m/s (v3 search stopped earlier)"
+  },
+  {
+   "event_id": "2019-07-04_platoon10_v2e005",
+   "position": 4,
+   "controller_type": "human",
+   "split": "test",
+   "D_v3": 1.017,
+   "D_v4": 1.06,
+   "label_v3": "dead_band",
+   "label_v4": "grows",
+   "w1_flag_v3": true,
+   "why": "follower depth 11.97 -> 13.24 m/s (v3 search stopped at a 0.5 m/s rise before the lower point); direct leader depth 11.77 -> 12.49 m/s (v3 search stopped earlier)"
+  }
+ ],
+ "pass2_population": {
+  "pairs": 54,
+  "events": 15
+ },
+ "platoon4_search": {
+  "cut": 861.4399999999999,
+  "latest_training_search_end": 745.7,
+  "training_pairs_into_buffer": 0,
+  "training_pairs_past_cut": 0
+ },
+ "makridis_comparison": {
+  "reference": {
+   "events": [
+    39,
+    102
+   ],
+   "growing_by_position": [
+    39,
+    22,
+    31,
+    23
+   ],
+   "growing_pairs": 115,
+   "pairs": 156
+  },
+  "analysed_events": 59,
+  "all_pairs_with_D": {
+   "events": 59,
+   "pairs": 234,
+   "D_gt_1": {
+    "growing_by_position": {
+     "2": 50,
+     "3": 48,
+     "4": 49,
+     "5": 51
+    },
+    "growing_pairs": 198
+   },
+   "eq6": {
+    "growing_by_position": {
+     "2": 58,
+     "3": 52,
+     "4": 50,
+     "5": 54
+    },
+    "growing_pairs": 214
+   }
+  },
+  "all_pairs_with_D_acc_only": {
+   "events": 52,
+   "pairs": 208,
+   "D_gt_1": {
+    "growing_by_position": {
+     "2": 48,
+     "3": 46,
+     "4": 46,
+     "5": 48
+    },
+    "growing_pairs": 188
+   },
+   "eq6": {
+    "growing_by_position": {
+     "2": 52,
+     "3": 50,
+     "4": 47,
+     "5": 51
+    },
+    "growing_pairs": 200
+   }
+  },
+  "events_with_all_four_pairs": {
+   "events": 58,
+   "pairs": 232,
+   "D_gt_1": {
+    "growing_by_position": {
+     "2": 50,
+     "3": 48,
+     "4": 49,
+     "5": 51
+    },
+    "growing_pairs": 198
+   },
+   "eq6": {
+    "growing_by_position": {
+     "2": 58,
+     "3": 52,
+     "4": 50,
+     "5": 54
+    },
+    "growing_pairs": 214
+   }
+  },
+  "events_with_all_four_pairs_acc_only": {
+   "events": 52,
+   "pairs": 208,
+   "D_gt_1": {
+    "growing_by_position": {
+     "2": 48,
+     "3": 46,
+     "4": 46,
+     "5": 48
+    },
+    "growing_pairs": 188
+   },
+   "eq6": {
+    "growing_by_position": {
+     "2": 52,
+     "3": 50,
+     "4": 47,
+     "5": 51
+    },
+    "growing_pairs": 200
+   }
+  }
+ }
+}

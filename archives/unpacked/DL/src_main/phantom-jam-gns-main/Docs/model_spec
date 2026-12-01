@@ -1,0 +1,439 @@
+# Phantom Jam GNS — Model Specification
+
+**Project:** Phantom Traffic / Phantom Jam GNS  
+**Role:** Person 2 — Model Development and Baselines  
+**Primary Dataset:** AstaZero  
+**Primary Analysis:** Pass 1 — Prediction
+
+---
+
+## 1. Objective
+
+The objective is to learn the longitudinal acceleration behaviour of a vehicle from its current traffic state and use the learned dynamics to investigate whether a speed disturbance amplifies or attenuates as it propagates through following vehicles.
+
+The model predicts the follower's acceleration. It does not directly predict the disturbance depth ratio, D.
+
+Instead, the trained model is used to simulate the follower's motion while replaying the recorded trajectory of its direct leader. The simulated follower trajectory is then used to calculate a predicted depth ratio, D_hat, using the prescribed event-specific dip-measurement rules.
+
+The primary evaluation investigates the relationship between predicted depth ratios and measured depth ratios.
+
+## 2. Data and Experimental Protocol
+
+### 2.1 Dataset
+
+AstaZero is the primary dataset for model development and Pass 1 evaluation.
+
+The additional datasets — UGA EV, CATS ACC and CARMA — are reserved for secondary analysis. They must not be pooled with AstaZero for the primary Pass 1 decision.
+
+### 2.2 Fixed data split
+
+The existing dataset, event definitions, labels and split assignments are fixed.
+
+The primary split is `by_run_time_blocks`.
+
+| Split | Assignment |
+|---|---|
+| Training | Remaining eligible training chunks |
+| Validation | `2019-07-04_platoon8` |
+| Testing | `2019-07-04_platoon10`, `2019-07-04_platoon9`, `2019-07-05_platoon1`, and the final 30% of `2019-07-04_platoon4` |
+| Excluded | Chunks excluded by the prescribed time-block boundary and buffer rules |
+
+The time-block split uses a 60-second buffer around the cut in the `platoon4` run.
+
+The following rules are mandatory:
+
+- Training updates must use training-split samples only.
+- Validation data may be used for early stopping and model selection, but not gradient updates.
+- Test data must remain completely separate from training and model selection.
+- Normalisation statistics must be calculated using training data only.
+- Existing split files and configurations must not be modified.
+
+The data loader must explicitly filter for `split == "train"` when preparing training batches.
+
+### 2.3 Protocol compliance
+
+The following are fixed by the preregistration and its amendments:
+
+- Dataset and event definitions.
+- Event thresholds and labels.
+- Train, validation and test assignments.
+- Primary scoring protocol.
+- Pair-mode replay and depth-measurement rules.
+- Baseline specifications.
+
+Any necessary deviation must be documented rather than silently incorporated.
+
+---
+
+## 3. Drift Model
+
+### 3.1 Model Inputs
+
+The drift model is memoryless and predicts the follower's longitudinal acceleration using its current traffic state.
+
+The model receives three input features:
+
+| Feature | Definition | Description |
+|---|---|---|
+| Gap (s) | Distance between leader and follower | Inter-vehicle spacing (m) |
+| Relative velocity (Δv) | v_leader − v_follower | Difference in vehicle speeds (m/s) |
+| Follower velocity (v) | Current follower velocity | Follower's own speed (m/s) |
+
+**Input representation:** `x = [s, Δv, v]`
+
+The model uses only the current traffic state. Past acceleration values are not included as input features.
+
+### 3.2 Controller-Specific Models
+
+Three independent drift models will be trained:
+
+1. Human-driven vehicles.
+2. ACC-min vehicles.
+3. ACC-max vehicles.
+
+Each model is trained using only the training samples belonging to its corresponding controller type.
+
+Controller type is handled through separate models rather than being supplied as an additional input feature.
+
+### 3.3 Network Architecture
+
+Each controller-specific model uses a two-hidden-layer multilayer perceptron (MLP).
+
+| Layer | Configuration |
+|---|---|
+| Input | 3 features |
+| Hidden layer 1 | 64 neurons, tanh activation |
+| Hidden layer 2 | 64 neurons, tanh activation |
+| Output | 1 neuron, linear activation |
+
+**Architecture:** `3 → 64 → 64 → 1`
+
+The architecture is based on the published cf-stability baseline architecture, with additional monotonicity constraints introduced for the proposed drift model.
+
+### 3.4 Monotonicity Constraints
+
+The model must satisfy the following physical sign constraints:
+
+| Input variable | Required constraint | Interpretation |
+|---|---|---|
+| Gap (s) | ∂a/∂s ≥ 0 | Increasing the gap should not decrease acceleration |
+| Follower velocity (v) | ∂a/∂v ≤ 0 | Increasing the follower's speed should not increase acceleration |
+| Relative velocity (Δv) | ∂a/∂Δv ≥ 0 | Increasing relative velocity should not decrease acceleration |
+
+To enforce these constraints, the input variables are transformed as follows:
+
+`x' = [s, -v, Δv]`
+
+The transformed inputs are standardised using training-only means and positive standard deviations.
+
+All neural-network weight matrices are constrained to be non-negative. This is implemented using the Softplus transformation:
+
+`W = softplus(Θ)`
+
+Here, Θ represents unconstrained trainable parameters.
+
+Biases remain unconstrained.
+
+Since tanh is monotonically increasing and all weight matrices are non-negative, the network is monotonically non-decreasing with respect to each transformed input.
+
+This guarantees the required derivative sign constraints.
+
+The output layer uses a linear activation.
+
+### 3.5 Numerical Integration
+
+The learned acceleration is integrated using semi-implicit Euler integration.
+
+**Time step:** `Δt = 0.1 seconds`
+
+At each simulation step:
+
+- Update velocity: `v_next = v_current + a × Δt`
+- Update position: `x_next = x_current + v_next × Δt`
+
+The same integration convention must be used consistently during training rollouts and evaluation replay.
+
+---
+
+## 4. Training Objective
+
+The model is trained using a combination of one-step acceleration prediction loss and multi-step rollout loss.
+
+### 4.1 One-Step Acceleration Loss
+
+The one-step objective measures the difference between predicted and observed acceleration.
+
+`L_acc = mean((a_predicted − a_observed)²)`
+
+This encourages the model to reproduce the observed longitudinal acceleration behaviour.
+
+### 4.2 Rollout Loss
+
+The rollout objective evaluates whether the learned dynamics reproduce vehicle behaviour over multiple simulation steps.
+
+The initial rollout configuration follows the published cf-stability setup:
+
+| Parameter | Value |
+|---|---:|
+| Rollout horizon | 50 steps |
+| Rollout segments | 256 |
+| Rollout loss weight | 1 |
+
+The combined training objective is:
+
+`L_total = L_acc + L_rollout`
+
+The implementation must document the state variables contributing to rollout loss and the procedure used to sample rollout segments.
+
+Only training-split segments may contribute to gradient updates.
+
+---
+
+## 5. Optimisation and Training Configuration
+
+The initial training configuration follows the published cf-stability settings where applicable.
+
+| Parameter | Setting |
+|---|---|
+| Optimiser | Adam |
+| Learning rate | 0.001 |
+| Batch size | 4096 |
+| Maximum epochs | 100 |
+| Steps per epoch | 300 |
+| Early-stopping patience | 10 |
+| Gradient clipping | 10 |
+| Weight decay | 0 |
+| Numeric precision | float32 |
+| Random seeds | 5 |
+
+Early stopping and checkpoint selection must use validation data only.
+
+The model will be trained using five random seeds. Training histories, selected checkpoints, random seeds and final evaluation results must be recorded.
+
+Weight decay must remain an explicit configuration setting. It must not be hidden in an optimiser default, since it will be treated as a separate factor during the subsequent noise audit.
+
+---
+
+## 6. AR(1) Noise Model
+
+A separate AR(1) noise head will represent temporally correlated residual noise.
+
+For controller type c, the noise process is:
+
+`ε_t = ρ_c × ε_(t−1) + η_t`
+
+where:
+
+| Parameter | Meaning |
+|---|---|
+| ρ_c | Noise persistence parameter |
+| η_t | Independent innovation noise |
+| σ_c | Noise scale |
+
+Noise parameters are estimated separately for each controller type.
+
+The parameters are fitted using a Kalman likelihood approach.
+
+The observation noise is fixed at:
+
+| Observation | Noise level |
+|---|---:|
+| Gap | 0.02 m |
+| Speed | 0.02 m/s |
+
+A broad prior or permitted range for the persistence parameter should cover approximately 0.94–0.998.
+
+The noise head is fitted separately from the deterministic drift prediction. Its implementation must not alter the registered training data, split assignments or event labels.
+
+---
+
+## 7. Pair-Mode Replay and Predicted Depth Ratio
+
+The model must generate a predicted depth ratio for every required analysed event and follower pair.
+
+For each pair:
+
+1. Load the recorded direct-leader trajectory.
+2. Initialise the follower using the prescribed initial state.
+3. Replay the recorded leader trajectory.
+4. Predict follower acceleration using the appropriate controller-specific drift model.
+5. Integrate the simulated follower state using semi-implicit Euler integration.
+6. Calculate the simulated follower's speed dip using the applicable event-specific dip rule.
+7. Calculate the predicted depth ratio, D_hat.
+
+The replay must follow the same prescribed start-level, search-window, cap and depth rules as the corresponding measured event definition.
+
+### 7.1 Primary V4 Analysis
+
+For the primary amended analysis, use the v4 dip rule specified in `HANDOFF.md` and `Configs/baselines.toml`.
+
+The simulated follower speed must pass through the prescribed v4 dip-measurement procedure.
+
+A simulated follower that is still falling at the end of the prescribed search window must follow the frozen v4 rule. It must not be silently discarded.
+
+### 7.2 Predicted Depth Ratio
+
+The predicted depth ratio is:
+
+`D_hat = Simulated follower depth / Recorded direct-leader depth`
+
+The replay function must be shared by all model-based predictors and baselines wherever applicable.
+
+This ensures that differences in performance are not caused by inconsistent replay or depth calculations.
+
+---
+
+## 8. Stability-Margin Readout
+
+The model will also provide a local stability-margin readout around equilibrium.
+
+The margin is calculated as:
+
+`m = 0.5 × f_v² − f_Δv × f_v − f_s`
+
+where:
+
+| Term | Meaning |
+|---|---|
+| f_v | Partial derivative of acceleration with respect to follower velocity |
+| f_Δv | Partial derivative of acceleration with respect to relative velocity |
+| f_s | Partial derivative of acceleration with respect to gap |
+
+The derivatives are calculated using automatic differentiation.
+
+### 8.1 Interpretation
+
+| Margin | Interpretation |
+|---|---|
+| m < 0 | Locally unstable; small disturbances are expected to grow |
+| m > 0 | Locally stable; small disturbances are expected to decay |
+
+The margin will be evaluated over relevant equilibrium speed bins and reported as a curve.
+
+It is a separate diagnostic readout. It is not added to the training loss and does not replace the replay-based D_hat evaluation.
+
+---
+
+## 9. Baselines
+
+All five baselines must be implemented according to `Configs/baselines.toml`.
+
+Their registered specifications must not be changed.
+
+The cf-stability baseline uses the following published configuration:
+
+| Parameter | Setting |
+|---|---|
+| Architecture | 3 → 64 → 64 → 1 |
+| Hidden activation | tanh |
+| Models | One MLP per controller type |
+| Optimiser | Adam |
+| Learning rate | 0.001 |
+| Batch size | 4096 |
+| Maximum epochs | 100 |
+| Steps per epoch | 300 |
+| Early-stopping patience | 10 |
+| Gradient clipping | 10 |
+| Rollout loss weight | 1 |
+| Rollout horizon | 50 steps |
+| Rollout segments | 256 |
+| Stability penalty | None |
+| Weight decay | 0 |
+
+The remaining four baselines must follow their exact definitions in `Configs/baselines.toml`.
+
+Every model-based predictor must use the same pair-mode replay protocol when calculating predicted depth ratios.
+
+---
+
+## 10. Evaluation Protocol
+
+The primary evaluation is performed on the unchanged AstaZero test set.
+
+For every labelled test pair, the model must produce one predicted depth ratio, D_hat.
+
+### 10.1 Primary Pass 1 Evaluation
+
+The primary evaluation follows Amendments A3 and A7.
+
+| Evaluation component | Requirement |
+|---|---|
+| Dataset | AstaZero |
+| Test set | Registered `by_run_time_blocks` test split |
+| Primary target | V4 amended depth ratio |
+| Main metric | Spearman correlation between D_hat and D |
+| Confidence interval | Whole-event bootstrap |
+| Additional metric | Mean absolute error (MAE) |
+| Baseline comparison | All five registered baselines |
+
+The primary Pass 1 decision is based on the pooled AstaZero test set only.
+
+### 10.2 Additional Reporting
+
+The following analyses must also be reported:
+
+- Primary v4 amended analysis.
+- v3 amended analysis.
+- v2 amended analysis.
+- Registered v1 analysis.
+
+AUROC is reported only when the prescribed small-controller-type rule is satisfied. If the test set does not meet that rule, AUROC must not be reported as a judged result.
+
+The additional datasets are secondary analyses and must not be pooled with AstaZero for the primary Pass 1 decision.
+
+---
+
+## 11. Implementation and Verification Checks
+
+The following checks must pass before full-scale training.
+
+| No. | Check | Requirement |
+|---:|---|---|
+| 1 | Data loading | Only registered training samples used for gradient updates |
+| 2 | Normalisation | Statistics calculated from training data only |
+| 3 | Controller separation | Each model receives the correct controller-specific data |
+| 4 | Monotonicity | All three derivative sign constraints verified using autograd |
+| 5 | Output units | Predicted acceleration has the correct units |
+| 6 | Integration | Semi-implicit Euler uses the prescribed time step |
+| 7 | Replay | One D_hat generated for every required labelled pair |
+| 8 | Dip measurement | V4 rules applied consistently |
+| 9 | Data isolation | Test data never used for training or model selection |
+| 10 | Stability margin | Numerical checks in `Checks/` pass |
+| 11 | Training pipeline | Short training run and epoch timing completed |
+| 12 | Reproducibility | Package versions, seeds, configuration and logs recorded |
+
+The numerical stability-margin implementation must pass the reference checks provided in `Checks/`.
+
+A short training run must be completed and one epoch timed before launching the full training job.
+
+---
+
+## 12. Reproducibility and Protocol Compliance
+
+The following must remain unchanged throughout model development:
+
+- Dataset and event definitions.
+- Registered train, validation and test assignments.
+- Event thresholds and labels.
+- Primary scoring protocol.
+- Pair-mode replay and depth-measurement rules.
+- Registered baseline specifications.
+
+Any deviation from these requirements must be recorded with its reason.
+
+The following must be recorded for reproducibility:
+
+- Model architecture and configuration.
+- Optimiser and training settings.
+- Random seeds.
+- Input normalisation statistics.
+- Noise-model parameters.
+- Training histories.
+- Selected checkpoints.
+- Evaluation results.
+
+No test-set prediction or result may be used to modify the frozen experimental protocol.
+
+---
+
+**Document status:** Proposed model specification. Implementation and training will begin only after the specification and its configuration have been checked against the frozen project protocol.

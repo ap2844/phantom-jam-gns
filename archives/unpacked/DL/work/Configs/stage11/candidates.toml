@@ -1,0 +1,60 @@
+# Stage 11 (same-information benchmark tracks), pre-declared in STAGE11_PLAN.md.  Same loss / optimiser defaults as stage 5/6.
+#
+# cf-MLP-jac : the stage-5 run (Results/stage5/runs/cf-MLP-jac, read-only) is the FULL-DATA parent. Here it is only re-trained on the
+#              leave-one-run-out CV folds (fold parents of cf-V-ft; cf-MLP-jac CV-dev predictions). Identical trainer / seeds.
+# cf-V-ft    : cf-MLP-jac parent (same seed) fine-tuned per (type x follower vehicle) with the EXACT V-ft protocol
+#              (<=30 epochs, patience 5, lr 3e-4, parent epoch 0 is a candidate, slot seed = seed + 1000*(vehicle+1),
+#              parent's normalisation kept) and the cf penalty (weight 1, margin 0.5) kept in the loss.
+# IDM-type / IDM-veh : IDM per type / per (type x vehicle), canonical rollout speed-RMSE DE fit (stage11/idm.py), deterministic (seed 0).
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+model = "mlp"
+penalty_kind = "cf"
+penalty_weight = 1.0
+penalty_margin = 0.5
+penalty_states = 4096
+penalty_n_eq = 16
+penalty_vmin = 5.0
+penalty_vmax = 30.0
+
+[[run]]
+id = "cf-MLP-jac"
+kind = "cfjac"
+full_src = "stage5"          # full-data fits are the stage-5 ones; only CV is trained here
+
+[[run]]
+id = "cf-V-ft"
+kind = "cf-vft"
+parent = "cf-MLP-jac"
+lr = 3.0e-4
+max_epochs = 30
+patience = 5
+include_parent = true
+
+[[run]]
+id = "IDM-type"
+kind = "idm"
+slots = "type"
+seeds = [0]
+
+[[run]]
+id = "IDM-veh"
+kind = "idm"
+slots = "veh"
+seeds = [0]

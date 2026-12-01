@@ -1,0 +1,192 @@
+[
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e006",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.15308918,
+      "deterministic_idm": 1.0525758453,
+      "registered_20seed_mean": 0.9546201498
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e002",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.1729917225,
+      "deterministic_idm": 1.0763243712,
+      "registered_20seed_mean": 0.9942870804
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e001",
+      "pair_id": 4,
+      "controller_type": "human",
+      "D": 1.0783258795,
+      "deterministic_idm": 0.9074496683000001,
+      "registered_20seed_mean": 1.2263035717
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e006",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.15308918,
+      "deterministic_idm": 1.0525758453,
+      "registered_20seed_mean": 0.9546201498
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e010",
+      "pair_id": 5,
+      "controller_type": "ACC-min",
+      "D": 1.1130554614000001,
+      "deterministic_idm": 0.9924451477,
+      "registered_20seed_mean": 0.9390121336
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e001",
+      "pair_id": 4,
+      "controller_type": "human",
+      "D": 1.0783258795,
+      "deterministic_idm": 0.9074496683000001,
+      "registered_20seed_mean": 1.2263035717
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e002",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.1729917225,
+      "deterministic_idm": 1.0763243712,
+      "registered_20seed_mean": 0.9942870804
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e011",
+      "pair_id": 5,
+      "controller_type": "ACC-min",
+      "D": 1.1230821074,
+      "deterministic_idm": 1.0103967995,
+      "registered_20seed_mean": 0.9607502208
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon9_v2e004",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.1394129659,
+      "deterministic_idm": 1.0123443443,
+      "registered_20seed_mean": 0.9640912325000001
+    },
+    "second": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon9_v2e003",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.1392994236,
+      "deterministic_idm": 1.0138615756,
+      "registered_20seed_mean": 0.9713133609000001
+    },
+    "second": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e009",
+      "pair_id": 5,
+      "controller_type": "ACC-min",
+      "D": 1.1264540927,
+      "deterministic_idm": 1.0137425347,
+      "registered_20seed_mean": 0.9791578633
+    },
+    "cross_type": true
+  },
+  {
+    "first": {
+      "event_id": "2019-07-04_platoon10_v2e004",
+      "pair_id": 2,
+      "controller_type": "human",
+      "D": 0.8910401534,
+      "deterministic_idm": 0.8462321886,
+      "registered_20seed_mean": 1.1943937787
+    },
+    "second": {
+      "event_id": "2019-07-05_platoon1_v2e004",
+      "pair_id": 4,
+      "controller_type": "ACC-min",
+      "D": 1.101276364,
+      "deterministic_idm": 0.9966289534,
+      "registered_20seed_mean": 0.9630956981000001
+    },
+    "cross_type": true
+  }
+]

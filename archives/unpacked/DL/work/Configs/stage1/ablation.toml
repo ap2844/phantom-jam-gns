@@ -1,0 +1,52 @@
+# Stage 1a single-factor ablation (STAGE1_PLAN.md). 50 network fits.
+# rollout_weight is the OUTER weight of the rollout loss (Subhi Configs/baselines.toml: 1.0); the 0.5 of
+# STAGE1_PLAN ("acc + 0.5*rollout") is the factor inside the rollout loss, 0.5*(speed_mse + gap_mse).
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+horizon = 80            # transitions (81 samples)
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+
+[[run]]
+id = "M-roll"
+weights = "monotone"
+rollout_weight = 1.0
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-roll"
+weights = "unconstrained"
+rollout_weight = 1.0
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-acc"
+weights = "unconstrained"
+rollout_weight = 0.0      # acceleration MSE only; selection on acc validation MSE
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "M-roll-200"
+weights = "monotone"
+rollout_weight = 1.0
+max_epochs = 200
+patience = 20
+controllers = ["ACC-min"]
+seeds = [0, 1, 2, 3, 4]
+fallback_config = "M-roll"   # evaluate.py: human / ACC-max nets of the same seed are taken from M-roll

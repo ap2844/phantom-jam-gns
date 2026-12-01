@@ -1,0 +1,61 @@
+{
+  "config_id": "U-roll",
+  "controller": "ACC-min",
+  "seed": 0,
+  "config": {
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 4096,
+    "grad_clip": 10.0,
+    "acc_weight": 1.0,
+    "rollout_weight": 1.0,
+    "horizon": 80,
+    "warmup": 30,
+    "rollout_segments": 256,
+    "steps_per_epoch": 300,
+    "max_epochs": 100,
+    "patience": 10,
+    "dtype": "float32",
+    "id": "U-roll",
+    "weights": "unconstrained",
+    "controllers": [
+      "human",
+      "ACC-min",
+      "ACC-max"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "code_sha256": {
+    "combined": "c93459fdf0a215d0c3a346efbafd5076f05cbe8a49fc25dae49885b69a3b60f0",
+    "files": {
+      "__init__.py": "db8ea75ca5dc53278a2e517d08ddf55c694c0c2e94db1a5696d7164ecdeadf6e",
+      "data.py": "e221c44ce9b8d92041fd2515e98a2dad8aa0da50bf369ad17ac31f32ccf3d9dd",
+      "evaluate.py": "8182380bde4a33bed7547e5da3a77442f50c3c3e3d069eff33d164a3545a5acd",
+      "losses.py": "c35b9e2304e82387705fa69ddd8c705caa6866ace598bd680e9228ab8c41b2bb",
+      "nets.py": "b5d617009c2f50d3eebd533960021275b78391071de95f0e2e8e2fffa5062cc9",
+      "optim.py": "16b3d7fed9c8257297f26a4e13c903827c690a6eba6fbd1ff882b1a127ee8fa6",
+      "sweep.py": "5a19e2c48024d217b0247dd5190d09b6cd5310fc954c290866262490a1c1e57c",
+      "train.py": "34405cf77cd95174f3edc02cb18f05b9cecf381df94879e89b92980b39f2509a"
+    }
+  },
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "wall_time_s": 391.44233441352844,
+  "epochs_run": 37,
+  "best_epoch": 27,
+  "best_val_loss": 0.08113546296954155,
+  "stopped_early": true,
+  "numpy_version": "2.5.4",
+  "blas_threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "n_params": 4481,
+  "dtype": "float32"
+}

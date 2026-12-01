@@ -1,0 +1,227 @@
+﻿# Stage 10 overnight queue (OVERNIGHT_PLAN.md). Items run in file order. Reference everywhere: V-ft (Results/stage6).
+# Fits go to Results/stage10/runs/<run>/<slot>/ (CV: Results/stage10/cv/runs/...). Same loss/optimiser as Stage-1 U-roll / Stage-6 V-ft.
+
+[defaults]
+lr = 3.0e-4
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 30
+patience = 5
+include_parent = true
+model = "v-ft"
+parent = "U-roll"
+parent_src = "stage1"
+key = "follower"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+# ---- item 1: A3 partial pooling. penalty = lambda * sum over all 4481 params of (theta - theta_parent)^2
+[[run]]
+id = "V-ft-shrink0.1"
+pull_lambda = 0.1
+[[run]]
+id = "V-ft-shrink1"
+pull_lambda = 1.0
+[[run]]
+id = "V-ft-shrink10"
+pull_lambda = 10.0
+
+# ---- item 2: B2 bounded output a = c + r tanh(g~), (c-r, c+r) = train acceleration 0.1 / 99.9 % quantiles per type
+[[run]]
+id = "V-ft-bound"
+bound = true
+bound_lo = 0.1
+bound_hi = 99.9
+
+# ---- item 3: A2 leader / pair conditioning (leader set = 4 cars + the Audi A8 lead car)
+[[run]]
+id = "V-ft-leader"
+key = "leader"
+[[run]]
+id = "V-ft-pair"
+key = "pair"
+
+# ---- item 4: B1 activation. parents = type nets from scratch (U-roll recipe), then V-ft on them
+[[run]]
+id = "U-roll-softplus"
+model = "u-type"
+key = "type"
+act = "softplus"
+lr = 1.0e-3
+max_epochs = 100
+patience = 10
+include_parent = false
+[[run]]
+id = "U-roll-silu"
+model = "u-type"
+key = "type"
+act = "silu"
+lr = 1.0e-3
+max_epochs = 100
+patience = 10
+include_parent = false
+[[run]]
+id = "V-ft-softplus"
+act = "softplus"
+parent = "U-roll-softplus"
+parent_src = "stage10"
+[[run]]
+id = "V-ft-silu"
+act = "silu"
+parent = "U-roll-silu"
+parent_src = "stage10"
+
+# ---- item 5: D1/D3 noise audit, U-roll architecture, eta = 5 % of speed SD, fixed 100 epochs, selected + final checkpoints
+[[run]]
+id = "N-clean"
+model = "u-type"
+key = "type"
+noise_arm = "clean"
+lr = 1.0e-3
+max_epochs = 100
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-plain"
+model = "u-type"
+key = "type"
+noise_arm = "plain"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 100
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-corr"
+model = "u-type"
+key = "type"
+noise_arm = "corrected"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 100
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-sham"
+model = "u-type"
+key = "type"
+noise_arm = "sham"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 100
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+[[run]]
+id = "N-part50"
+model = "u-type"
+key = "type"
+noise_arm = "partial"
+noise_eta = 0.05
+noise_alpha = 0.5
+lr = 1.0e-3
+max_epochs = 100
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+# ---- item 9: C2 AR(1) likelihood in place of the acc MSE (rollout term kept)
+[[run]]
+id = "V-ft-lik"
+lik = true
+
+# ======================================================================== items
+[[item]]
+id = "I1"
+hyp = "A3"
+title = "V-ft-shrink (L2 pull to parent) lambda 0.1/1/10"
+runs = ["V-ft-shrink0.1", "V-ft-shrink1", "V-ft-shrink10"]
+cv = true
+rule = "A3"
+
+[[item]]
+id = "I2"
+hyp = "B2"
+title = "V-ft-bound (scaled tanh output)"
+runs = ["V-ft-bound"]
+cv = true
+rule = "B2"
+
+[[item]]
+id = "I3"
+hyp = "A2"
+title = "V-ft-leader / V-ft-pair"
+runs = ["V-ft-leader", "V-ft-pair"]
+position_check = true
+rule = "A2"
+
+[[item]]
+id = "I4"
+hyp = "B1"
+title = "activation: softplus / silu"
+runs = ["U-roll-softplus", "U-roll-silu", "V-ft-softplus", "V-ft-silu"]
+rule = "B1"
+
+[[item]]
+id = "I5"
+hyp = "D1/D3"
+title = "noise audit (eta 5 % SD v), U-roll architecture, fixed 100 epochs"
+runs = ["N-clean", "N-plain", "N-corr", "N-sham", "N-part50"]
+margins = true
+rule = "D"
+
+[[item]]
+id = "I6"
+hyp = "C1"
+title = "AR(1) replay of V-ft"
+kind = "ar1"
+ref_run = "V-ft"
+ref_src = "stage6"
+draws = 100
+seeds = [0, 1, 2, 3, 4]
+
+[[item]]
+id = "I7"
+hyp = "E1"
+title = "D noise ceiling"
+kind = "ceiling"
+draws = 200
+sigma_mps = 0.02
+sigma_extra = [0.05, 0.1]
+
+[[item]]
+id = "I8"
+hyp = "E3/D2"
+title = "margin benchmarks"
+kind = "margin"
+seeds = [0, 1, 2, 3, 4]
+models = [
+  { label = "U-roll", src = "stage1", run = "U-roll", per = "type" },
+  { label = "V-ft", src = "stage6", run = "V-ft", per = "follower" },
+  { label = "M-roll", src = "stage1", run = "M-roll", per = "type" },
+  { label = "N-clean", src = "stage10", run = "N-clean", per = "type" },
+  { label = "N-plain", src = "stage10", run = "N-plain", per = "type" },
+  { label = "N-corr", src = "stage10", run = "N-corr", per = "type" },
+  { label = "N-sham", src = "stage10", run = "N-sham", per = "type" },
+  { label = "N-part50", src = "stage10", run = "N-part50", per = "type" },
+]
+
+[[item]]
+id = "I9"
+hyp = "C2"
+title = "V-ft-lik (AR(1) Gaussian likelihood)"
+runs = ["V-ft-lik"]
+rule = "C2"
+

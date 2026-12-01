@@ -1,0 +1,181 @@
+{
+  "runs_loaded": 95,
+  "zero_runs_loaded": 5,
+  "selected_example": {
+    "event_id": "2019-07-05_platoon1_v2e004",
+    "pair_id": "2",
+    "rule": "Lower median absolute amplification error of finite seed-0 test predictions; ties by event/pair ID",
+    "D": 1.185965535884752,
+    "D_hat": 1.1450849808
+  },
+  "pass2": {
+    "analysis": "amended analysis (3)",
+    "registered_runs_expected": 95,
+    "runs_completed": 95,
+    "conditions_by_seed": [
+      {
+        "seed": 0,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 1,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 2,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 3,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 4,
+        "complete": true,
+        "both_conditions": true
+      }
+    ],
+    "success_by_common_eta": {
+      "3.5": {
+        "successful_seeds": [],
+        "n": 0
+      },
+      "5.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "7.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      }
+    },
+    "pass2": true,
+    "status": "complete",
+    "partial_alpha": 0.5,
+    "partial_status": "exploratory preselected alpha, not test-tuned"
+  },
+  "sources": [
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta10_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta10_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta10_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta10_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta10_seed4",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta15_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta15_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta15_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta15_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta15_seed4",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta2_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta2_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta2_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta2_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta2_seed4",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta3.5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta3.5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta3.5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta3.5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta3.5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta7_seed0",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta7_seed1",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta7_seed2",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta7_seed3",
+    "Results\\runs_fixed_budget\\monotonic_corrected_eta7_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta10_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta10_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta10_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta10_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta10_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta15_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta15_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta15_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta15_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta15_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta2_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta2_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta2_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta2_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta2_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta3.5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta3.5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta3.5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta3.5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta3.5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta7_seed0",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta7_seed1",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta7_seed2",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta7_seed3",
+    "Results\\runs_fixed_budget\\monotonic_partial_eta7_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta10_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta10_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta10_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta10_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta10_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta15_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta15_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta15_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta15_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta15_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta2_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta2_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta2_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta2_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta2_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta3.5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta3.5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta3.5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta3.5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta3.5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta5_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta5_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta5_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta5_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta5_seed4",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta7_seed0",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta7_seed1",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta7_seed2",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta7_seed3",
+    "Results\\runs_fixed_budget\\monotonic_plain_eta7_seed4",
+    "Results\\runs_fixed_budget\\monotonic_zero_eta0_seed0",
+    "Results\\runs_fixed_budget\\monotonic_zero_eta0_seed1",
+    "Results\\runs_fixed_budget\\monotonic_zero_eta0_seed2",
+    "Results\\runs_fixed_budget\\monotonic_zero_eta0_seed3",
+    "Results\\runs_fixed_budget\\monotonic_zero_eta0_seed4"
+  ],
+  "pdf": "Results\\learned\\review\\phantom_jam_progress_review.pdf",
+  "figures": {
+    "training": "Results\\learned\\review\\figure_1_training.png",
+    "scatter": "Results\\learned\\review\\figure_2_amplification.png",
+    "noise": "Results\\learned\\review\\figure_3_noise_audit.png",
+    "derivatives": "Results\\learned\\review\\figure_4_derivatives.png",
+    "tradeoff": "Results\\learned\\review\\figure_5_tradeoff.png",
+    "trajectory": "Results\\learned\\review\\figure_6_trajectory.png",
+    "margin": "Results\\learned\\review\\figure_7_margin.png"
+  },
+  "note": "Generated from saved artifacts only; inspect rendered PDF before delivery."
+}

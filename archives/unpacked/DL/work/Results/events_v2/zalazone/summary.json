@@ -1,0 +1,166 @@
+{
+ "campaign": "zalazone",
+ "slowdowns": {
+  "recovering": 53,
+  "truncated": 21,
+  "non_recovering_held": 8
+ },
+ "events_after_merge": 52,
+ "events_by_status": {
+  "needs_dropped_sample": 46,
+  "truncated": 5,
+  "analysed": 1
+ },
+ "merged": {
+  "events_with_merge": 5,
+  "slowdowns_absorbed": 9,
+  "longest_window_s": 132.20000000000002,
+  "longest_window_event": "2019-10-09_handling_part24_v2e002"
+ },
+ "analysed_events": 1,
+ "pairs": 4,
+ "no_label": {
+  "leader_dip_below_floor": 4
+ },
+ "no_label_by_position": [
+  {
+   "no_label_reason": "leader_dip_below_floor",
+   "position": 4,
+   "n": 1
+  },
+  {
+   "no_label_reason": "leader_dip_below_floor",
+   "position": 5,
+   "n": 1
+  },
+  {
+   "no_label_reason": "leader_dip_below_floor",
+   "position": 9,
+   "n": 1
+  },
+  {
+   "no_label_reason": "leader_dip_below_floor",
+   "position": 10,
+   "n": 1
+  }
+ ],
+ "with_D": 0,
+ "not_scored_prefall_below_2": 0,
+ "foll_not_recovered": 0,
+ "foll_min_in_last_5s": 2,
+ "events_by_type_split": [
+  {
+   "controller_type": "ACC-max",
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "pairs_by_type_position_split": [
+  {
+   "controller_type": "ACC-max",
+   "position": 4,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 5,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 9,
+   "split": "test",
+   "n": 1
+  },
+  {
+   "controller_type": "ACC-max",
+   "position": 10,
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "labels": {
+  "1.05": {
+   "overall": {},
+   "by_type_split": [],
+   "by_position": []
+  },
+  "1.02": {
+   "overall": {},
+   "by_type_split": [],
+   "by_position": []
+  },
+  "1.0": {
+   "overall": {},
+   "by_type_split": [],
+   "by_position": []
+  }
+ },
+ "small_type_rule_test": {
+  "ACC-max": {
+   "grow_pairs": 0,
+   "die_pairs": 0,
+   "grow_events": 0,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "analysis": "amended analysis (Docs/prereg_amendment_1.md (commit f9df785))",
+ "data_quality": {
+  "campaign": "zalazone",
+  "n_files": 73,
+  "files_excluded_negative_r": 1,
+  "files_with_a_passing_pair": 48,
+  "pairs": 520,
+  "pairs_passing": 136,
+  "pairs_failing_r": 377,
+  "pairs_in_excluded_files": 7,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {
+  "v1_recovering": 1
+ },
+ "mixed_type_events": 0,
+ "scoring_units": 1,
+ "by_type_setting": [
+  {
+   "family": "ACC",
+   "setting": "max",
+   "split": "test",
+   "controller_types": "ACC-max",
+   "units": 1,
+   "events": 1,
+   "pairs": 4,
+   "with_D": 0,
+   "scored": 0,
+   "1.05": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.02": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.0": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 0,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "foll_min_in_last_5s": 0
+  }
+ ],
+ "pairs_by_window_rule": {
+  "v1_recovering": 4
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "directory_present": true,
+  "datasets": {
+    "uga_ev": {
+      "n_files": 8,
+      "bytes": 98646,
+      "status": "blocked",
+      "files": [
+        "prepare.json",
+        "logs/download.log",
+        "rebuild/Results/events_v4/summary.md",
+        "rebuild/Results/stats/uga_ev/audit.json",
+        "rebuild/Results/stats/uga_ev/conversion.json",
+        "rebuild/Results/stats/uga_ev/drop_report.json",
+        "rebuild/Results/events_v4/uga_ev/summary.json",
+        "rebuild/Results/events_v4/uga_ev/summary.md"
+      ]
+    }
+  }
+}

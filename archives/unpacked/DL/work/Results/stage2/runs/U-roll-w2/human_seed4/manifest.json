@@ -1,0 +1,84 @@
+{
+  "config_id": "U-roll-w2",
+  "controller": "human",
+  "seed": 4,
+  "config": {
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 4096,
+    "grad_clip": 10.0,
+    "acc_weight": 1.0,
+    "rollout_weight": 2.0,
+    "horizon": 80,
+    "warmup": 30,
+    "rollout_segments": 256,
+    "steps_per_epoch": 300,
+    "max_epochs": 100,
+    "patience": 10,
+    "dtype": "float32",
+    "model": "mlp",
+    "weights": "unconstrained",
+    "history_len": 10,
+    "hidden": 36,
+    "tau0": 0.3,
+    "lag_init": "prev",
+    "lag_acc_mode": "teacher",
+    "controllers": [
+      "human",
+      "ACC-min",
+      "ACC-max"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "id": "U-roll-w2"
+  },
+  "code_sha256": {
+    "combined": "b858e61d192e9742a3147def87a2e3788eee44526c8d28e3b8cd9c0bde938ac5",
+    "files": {
+      "__init__.py": "20d746b7b847f719a1437316d2f89ad9486782a2e866c563a51a02cce7cd2ad0",
+      "data.py": "8ddced2609fd43f2015ebdcd5219ce3312494500ddfb0cae3d470871b9194651",
+      "evaluate.py": "9615d738931adae38c2e1585cec5d2e241b21c5fb5cc4bb94641a2206356dbd3",
+      "losses.py": "0afdf72c907294de7335fdbd7729140d1a81ec773f85195921a0a4cf441c5318",
+      "nets.py": "5840ad11bd16ecc282736758aff3f053c7931e9b725ef2efa80381c74a5cf797",
+      "replay_state.py": "d0377b17405711e9baeda26095d276bdf883ffac53b35fd2424d97285cd843f0",
+      "sweep.py": "ea13d849050db9c602dc68dfbcdd03ce8684c455c651edaee8ca6e4794d8813b",
+      "train.py": "fce6a6a6cd0dabcc7ae085ebb87ce462e917ee0861e7440844d1e4124a32fef4"
+    },
+    "stage1": {
+      "combined": "c93459fdf0a215d0c3a346efbafd5076f05cbe8a49fc25dae49885b69a3b60f0",
+      "files": {
+        "__init__.py": "db8ea75ca5dc53278a2e517d08ddf55c694c0c2e94db1a5696d7164ecdeadf6e",
+        "data.py": "e221c44ce9b8d92041fd2515e98a2dad8aa0da50bf369ad17ac31f32ccf3d9dd",
+        "evaluate.py": "8182380bde4a33bed7547e5da3a77442f50c3c3e3d069eff33d164a3545a5acd",
+        "losses.py": "c35b9e2304e82387705fa69ddd8c705caa6866ace598bd680e9228ab8c41b2bb",
+        "nets.py": "b5d617009c2f50d3eebd533960021275b78391071de95f0e2e8e2fffa5062cc9",
+        "optim.py": "16b3d7fed9c8257297f26a4e13c903827c690a6eba6fbd1ff882b1a127ee8fa6",
+        "sweep.py": "5a19e2c48024d217b0247dd5190d09b6cd5310fc954c290866262490a1c1e57c",
+        "train.py": "34405cf77cd95174f3edc02cb18f05b9cecf381df94879e89b92980b39f2509a"
+      }
+    }
+  },
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "wall_time_s": 186.80670142173767,
+  "epochs_run": 19,
+  "best_epoch": 9,
+  "best_val_loss": 0.2014658972620964,
+  "stopped_early": true,
+  "numpy_version": "2.5.4",
+  "blas_threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "n_params": 4481,
+  "dtype": "float32",
+  "model_meta": {
+    "model": "mlp",
+    "variant": "unconstrained"
+  }
+}

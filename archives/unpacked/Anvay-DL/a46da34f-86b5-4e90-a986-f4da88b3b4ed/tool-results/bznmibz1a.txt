@@ -1,0 +1,653 @@
+"""Generalised 3-64-64-1 MLP (activation choice, bounded output) with analytic gradients, plus the new loss terms.
+
+GNet(act, out_c, out_r):  h = act(W x + b) twice, g = w3.h2 + b3,  a = g              (no bound)
+                                                           or a = c + r tanh(g)       (bounded output)
+Activations: tanh / softplus / silu. Init = AccNet unconstrained init (U(+-1/sqrt(fan_in))) for all activations.
+New loss terms (each has a float64 finite-difference test in Tests/test_stage10_*.py):
+  pull_penalty   lam * sum ||theta - theta_ref||^2
+  ar1_nll        Gaussian AR(1) negative log-likelihood of acceleration residuals within contiguous windows
+Also: rollout_loss_g (stage1 rollout loss for a GNet), input_grad (analytic d a / d (s, dv, v) for any AccNet/GNet).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+import phantomjam.stage0  # noqa: F401
+from phantomjam.stage1.nets import AccNet, KEYS, sigmoid
+
+ACTS = ("tanh", "softplus", "silu")
+
+
+def act_fn(name: str, p: np.ndarray):
+    """(h, dh/dp) of the activation."""
+    if name == "tanh":
+        h = np.tanh(p)
+        return h, 1 - h * h
+    if name == "softplus":
+        return np.logaddexp(p.dtype.type(0), p), sigmoid(p)
+    if name == "silu":
+        s = sigmoid(p)
+        return p * s, s * (1 + p * (1 - s))
+    raise ValueError(f"unknown activation {name}")
+
+
+class GNet(AccNet):
+    def __init__(self, mean, std, dtype=np.float32, act: str = "tanh", out_c=None, out_r=None):
+        super().__init__("unconstrained", mean, std, dtype)
+        if act not in ACTS:
+            raise ValueError(f"unknown activation {act}")
+        self.act = act
+        self.bound = out_c is not None
+        if self.bound and not (out_r is not None and out_r > 0):
+            raise ValueError("bounded output needs out_r > 0")
+        self.out_c = None if not self.bound else self.dtype.type(out_c)
+        self.out_r = None if not self.bound else self.dtype.type(out_r)
+
+    def forward(self, eff, x, cache: bool = False):
+        z = self.transform(np.asarray(x, dtype=self.dtype))
+        h1, d1 = act_fn(self.act, z @ eff["W1T"] + eff["b1"])
+        h2, d2 = act_fn(self.act, h1 @ eff["W2T"] + eff["b2"])
+        g = h2 @ eff["w3"] + eff["b3"][0]
+        if self.bound:
+            t = np.tanh(g)
+            a, fac = self.out_c + self.out_r * t, self.out_r * (1 - t * t)
+        else:
+            a, fac = g, None
+        return (a, (z, h1, h2, d1, d2, fac)) if cache else a
+
+    def backward_x(self, eff, aux, da):
+        """aux = (h1, h2, d1, d2, fac). Returns dx (n,3 physical units), dp1, dp2, dg."""
+        h1, h2, d1, d2, fac = aux
+        dg = da if fac is None else da * fac
+        dp2 = (dg[:, None] * eff["w3"]) * d2
+        dp1 = (dp2 @ eff["W2"]) * d1
+        dz = dp1 @ eff["W1"]
+        dz[:, 2] *= -1
+        return dz / self.std, dp1, dp2, dg
+
+    def backward(self, eff, cache, da, geff):
+        z, h1, h2, d1, d2, fac = cache
+        dx, dp1, dp2, dg = self.backward_x(eff, (h1, h2, d1, d2, fac), da)
+        self.accumulate_weight_grads(geff, z, h1, h2, dg, dp1, dp2)
+        return dx
+
+    def input_grad(self, eff, x):
+        a, cache = self.forward(eff, x, cache=True)
+        z, h1, h2, d1, d2, fac = cache
+        dx, _, _, _ = self.backward_x(eff, (h1, h2, d1, d2, fac), np.ones(len(a), self.dtype))
+        return a, dx
+
+
+def input_grad(net: AccNet, eff: dict, x):
+    """(a, d a/d(gap, dv, v)) for any AccNet (monotone or unconstrained, tanh) or GNet."""
+    if isinstance(net, GNet):
+        return net.input_grad(eff, x)
+    a, (z, h1, h2) = net.forward(eff, x, cache=True)
+    dx, _, _ = net.backward_x(eff, h1, h2, np.ones(len(a), net.dtype))
+    return a, dx
+
+
+def saturation(net: GNet, eff: dict, x) -> dict:
+    """Fraction of hidden units whose activation slope is < 0.05 (saturated / dead), per layer, on rows x."""
+    a, cache = net.forward(eff, x, cache=True)
+    return {"sat1": float(np.mean(cache[3] < 0.05)), "sat2": float(np.mean(cache[4] < 0.05))}
+
+
+# ------------------------------------------------------------------ generalised rollout loss (stage1 copy)
+def rollout_loss_g(net: GNet, eff: dict, seg: np.ndarray, input_std, dt: float = 0.1, horizon: int = 80,
+                   warmup: int = 30, geff: dict | None = None, scale: float = 1.0) -> float:
+    """Same maths / op order as stage1.losses.rollout_loss, with the net's activation and output map."""
+    dtype = net.dtype
+    XT, VT, XL, VL = (np.ascontiguousarray(seg[i], dtype=dtype) for i in range(4))
+    if XT.shape[0] < horizon + 1:
+        raise ValueError("segments shorter than horizon+1")
+    n = XT.shape[1]
+    dtf, zero = dtype.type(dt), dtype.type(0)
+    gs, ss = dtype.type(float(input_std[0])), dtype.type(float(input_std[2]))
+    TG = XL - XT
+    m0, m1, m2 = net.mean
+    s0, s1, s2 = net.std
+    W1T, W2T, w3, b1, b2, b3 = eff["W1T"], eff["W2T"], eff["w3"], eff["b1"], eff["b2"], eff["b3"][0]
+    grad = geff is not None
+    nsc = horizon - warmup
+    if grad:
+        Z = np.empty((horizon, n, 3), dtype)
+        H1 = np.empty((horizon, n, 64), dtype)
+        H2 = np.empty((horizon, n, 64), dtype)
+        D1 = np.empty((horizon, n, 64), dtype)
+        D2 = np.empty((horizon, n, 64), dtype)
+        FAC = np.empty((horizon, n), dtype)
+        MASK = np.empty((horizon, n), dtype)
+    EV = np.empty((max(nsc, 0), n), dtype)
+    EG = np.empty((max(nsc, 0), n), dtype)
+    x, v = XT[0].copy(), VT[0].copy()
+    for k in range(horizon):
+        z = np.empty((n, 3), dtype) if not grad else Z[k]
+        z[:, 0] = ((XL[k] - x) - m0) / s0
+        z[:, 1] = ((VL[k] - v) - m1) / s1
+        z[:, 2] = -((v - m2) / s2)
+        h1, d1 = act_fn(net.act, z @ W1T + b1)
+        h2, d2 = act_fn(net.act, h1 @ W2T + b2)
+        g = h2 @ w3 + b3
+        if net.bound:
+            t = np.tanh(g)
+            a = net.out_c + net.out_r * t
+        else:
+            a = g
+        u = v + dtf * a
+        if grad:
+            H1[k], H2[k], D1[k], D2[k] = h1, h2, d1, d2
+            FAC[k] = (net.out_r * (1 - t * t)) if net.bound else 1
+            MASK[k] = u >= zero
+        v = np.maximum(u, zero)
+        x = x + dtf * v
+        if k >= warmup:
+            EV[k - warmup] = (v - VT[k + 1]) / ss
+            EG[k - warmup] = ((XL[k + 1] - x) - TG[k + 1]) / gs
+    loss = float(dtype.type(0.5) * (np.mean(EV * EV) + np.mean(EG * EG)))
+    if not grad:
+        return loss
+    N = dtype.type(nsc * n)
+    cv = dtype.type(scale) / (ss * N)
+    cx = -dtype.type(scale) / (gs * N)
+    carry_x = np.zeros(n, dtype)
+    carry_v = np.zeros(n, dtype)
+    for k in range(horizon - 1, -1, -1):
+        gx, gv = carry_x, carry_v
+        if k >= warmup:
+            gx = gx + cx * EG[k - warmup]
+            gv = gv + cv * EV[k - warmup]
+        gv = gv + dtf * gx
+        gu = gv * MASK[k]
+        da = dtf * gu
+        fac = FAC[k] if net.bound else None
+        dx, dp1, dp2, dg = net.backward_x(eff, (H1[k], H2[k], D1[k], D2[k], fac), da)
+        net.accumulate_weight_grads(geff, Z[k], H1[k], H2[k], dg, dp1, dp2)
+        carry_x = gx - dx[:, 0]
+        carry_v = gu - dx[:, 1] + dx[:, 2]
+    return loss
+
+
+def validation_losses_g(net, eff, Xv, yv, seg_v, input_std, dt=0.1, horizon=80, warmup=30):
+    pred = np.concatenate([net.forward(eff, Xv[s:s + 8192]) for s in range(0, len(Xv), 8192)])
+    acc = float(np.mean((pred - yv) ** 2, dtype=net.dtype))
+    return acc, rollout_loss_g(net, eff, seg_v, input_std, dt, horizon, warmup)
+
+
+# ------------------------------------------------------------------ L2 pull to the parent (A3)
+def pull_penalty(params: dict, ref: dict, lam: float, grads: dict | None = None) -> float:
+    """lam * sum_k ||theta_k - ref_k||^2 (sum over ALL parameters); adds its gradient to `grads` if given."""
+    tot = 0.0
+    for k in KEYS:
+        d = params[k] - ref[k]
+        tot += float(np.sum(d.astype(np.float64) ** 2))
+        if grads is not None:
+            grads[k] += params[k].dtype.type(2.0 * lam) * d
+    return lam * tot
+
+
+# ------------------------------------------------------------------ bounded output helpers (B2)
+def bound_from_quantiles(y, lo_q: float = 0.1, hi_q: float = 99.9, pad: float = 0.0):
+    """(c, r): a in (c - r, c + r) = (q_lo, q_hi) of the train acceleration (percentiles lo_q / hi_q)."""
+    lo, hi = np.percentile(np.asarray(y, np.float64), [lo_q, hi_q])
+    return float(0.5 * (lo + hi)), float(0.5 * (hi - lo) * (1.0 + pad))
+
+
+def bounded_init_from_linear(params: dict, c: float, r: float) -> dict:
+    """Re-parametrise a linear-output net g(x) as c + r tanh(g~), g~ = (g - c)/r (same function where |g-c| << r)."""
+    p = {k: np.array(v) for k, v in params.items()}
+    dt = p["W3"].dtype
+    p["W3"] = (p["W3"] / dt.type(r)).astype(dt)
+    p["b3"] = ((p["b3"] - dt.type(c)) / dt.type(r)).astype(dt)
+    return p
+
+
+# ------------------------------------------------------------------ AR(1) Gaussian likelihood (C2)
+def ar1_nll(net, eff: dict, win: np.ndarray, u: float, ls: float, geff: dict | None = None, scale: float = 1.0):
+    """Mean per-sample AR(1) NLL (constants dropped) of residuals r = a_obs - f(x) over windows win (n, L, 4) =
+    [gap, dv, v, a]. rho = tanh(u), stationary sigma = exp(ls). t = 0: 0.5(log s2 + r^2/s2);
+    t >= 1: 0.5(log s2 (1-rho^2) + (r_t - rho r_{t-1})^2 / (s2 (1-rho^2))).
+    Returns (loss, du, dls); accumulates scale * d loss / d weights into geff when given."""
+    n, L, _ = win.shape
+    X = win[:, :, :3].reshape(n * L, 3)
+    a_obs = win[:, :, 3].astype(np.float64)
+    if geff is None:
+        pred = net.forward(eff, X)
+        cache = None
+    else:
+        pred, cache = net.forward(eff, X, cache=True)
+    r = a_obs - np.asarray(pred, np.float64).reshape(n, L)
+    rho = np.tanh(u)
+    s2 = np.exp(2.0 * ls)
+    q = s2 * (1 - rho * rho)
+    e = r[:, 1:] - rho * r[:, :-1]
+    N = n * L
+    loss = (np.sum(0.5 * (np.log(s2) + r[:, 0] ** 2 / s2)) +
+            np.sum(0.5 * (np.log(q) + e ** 2 / q))) / N
+    # gradients
+    dr = np.zeros_like(r)
+    dr[:, 0] = r[:, 0] / s2
+    dr[:, 1:] += e / q
+    dr[:, :-1] -= rho * e / q
+    dr /= N
+    dls = (np.sum(1.0 - r[:, 0] ** 2 / s2) + np.sum(1.0 - e ** 2 / q)) / N
+    drho = np.sum(0.5 * (-2 * rho / (1 - rho * rho) - 2 * e * r[:, :-1] / q + 2 * rho * e ** 2 / (q * (1 - rho * rho)))) / N
+    du = drho * (1 - rho * rho)
+    if geff is not None:
+        net.backward(eff, cache, (-scale * dr).reshape(-1).astype(net.dtype), geff)
+    return float(loss), float(du), float(dls)
+
+
+def residual_ar1(r_windows: np.ndarray):
+    """(rho, sigma) from residual windows (n, L): pooled lag-1 autocorrelation and std."""
+    r = np.asarray(r_windows, np.float64)
+    s = float(np.sqrt(np.mean(r ** 2)))
+    rho = float(np.sum(r[:, 1:] * r[:, :-1]) / max(np.sum(r[:, :-1] ** 2), 1e-12))
+    return float(np.clip(rho, -0.99, 0.99)), s
+"""Stage-10 trainer: stage6 `train_mlp` + optional (all default OFF) new terms. OFF path == stage6.train_mlp, bit for bit.
+
+Options (cfg keys; defaults = off):
+  act          "tanh" | "softplus" | "silu"   hidden activation (non-tanh -> GNet path)
+  out_c,out_r  bounded output a = c + r tanh(g)                       (GNet path)
+  pull_lambda  L2 pull lam*sum||theta-theta_parent||^2 to the init params (A3)
+  noise_arm    "" | "clean" | "plain" | "corrected" | "sham" | "partial"  input-noise arm (D1/D3); noise_eta (x speed SD),
+               noise_alpha (partial correction strength). Noise: follower speed v~ = v + d, dv~ = dv - d (acc batch only);
+               targets: plain y, corrected y - d/dt, partial y - alpha d/dt, sham y - d'/dt with d' independent, same variance.
+               Own RNG stream -> the batch / segment draws are identical across arms.
+  lik          AR(1) Gaussian likelihood replaces the acc MSE (C2); rho/sigma learned, loss scaled by sigma0^2 (= parent
+               residual variance) so that at rho=0, sigma=sigma0 it has the same gradient scale as the MSE.
+  fixed_budget no early stopping (patience >= max_epochs); the result also carries `final_params`.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import os
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from phantomjam.stage1 import data as D
+from phantomjam.stage1.losses import acc_loss, rollout_loss, validation_losses
+from phantomjam.stage1.nets import AccNet, BoundNet, KEYS
+from phantomjam.stage1.optim import Adam, clip_grad_norm
+from phantomjam.stage6.train import DEFAULTS as S6_DEFAULTS
+from phantomjam.stage10 import gnet as G
+
+STAGE10_DIR = Path(__file__).resolve().parent
+DEFAULTS = {**S6_DEFAULTS, "act": "tanh", "out_c": None, "out_r": None, "pull_lambda": 0.0, "noise_arm": "",
+            "noise_eta": 0.05, "noise_alpha": 1.0, "lik": False, "lik_window": 41, "lik_windows_per_step": 128,
+            "fixed_budget": False}
+NOISE_ARMS = ("", "clean", "plain", "corrected", "sham", "partial")
+
+
+def code_hashes() -> dict:
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(STAGE10_DIR.glob("*.py"))}
+    return {"combined": hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), "files": files}
+
+
+def is_plain(c: dict) -> bool:
+    return c["act"] == "tanh" and c["out_c"] is None
+
+
+# ------------------------------------------------------------------ AR(1) windows
+def ar_chunks(frame: pd.DataFrame, win: int, dt: float = D.DT) -> list:
+    """Contiguous chunks (>= win samples) as float32 arrays (len, 4) = [gap, dv, v, a]."""
+    out = []
+    for _, g in frame.groupby(["run_id", "chunk_id"], sort=False, observed=True):
+        g = g.sort_values("t")
+        if len(g) < win:
+            continue
+        if not np.allclose(np.diff(g["t"].to_numpy(dtype=np.float32)), dt, atol=0.02):
+            continue
+        out.append(g[["gap", "dv", "v", "a"]].to_numpy(dtype=np.float32))
+    return out
+
+
+def fixed_windows(chunks: list, win: int, count: int = 256) -> np.ndarray:
+    cand = []
+    for ch in chunks:
+        last = len(ch) - win
+        for st in np.linspace(0, last, num=min(4, last + 1), dtype=int):
+            cand.append(ch[st:st + win])
+    if not cand:
+        raise ValueError("no AR(1) validation windows")
+    if len(cand) > count:
+        cand = [cand[i] for i in np.linspace(0, len(cand) - 1, count, dtype=int)]
+    return np.stack(cand)
+
+
+def sample_windows(chunks: list, count: int, rng, win: int) -> np.ndarray:
+    out = np.empty((count, win, 4), np.float32)
+    for i in range(count):
+        ch = chunks[rng.integers(0, len(chunks))]
+        st = rng.integers(0, len(ch) - win + 1)
+        out[i] = ch[st:st + win]
+    return out
+
+
+def noise_batch(arm: str, Xb, yb, sd_v: float, eta: float, alpha: float, nrng, dt: float = D.DT):
+    """(X~, y~) for one accuracy batch. X columns gap, dv, v."""
+    if arm in ("", "clean"):
+        return Xb, yb
+    delta = (eta * sd_v * nrng.standard_normal(len(Xb))).astype(Xb.dtype)
+    X = Xb.copy()
+    X[:, 2] += delta
+    X[:, 1] -= delta
+    if arm == "plain":
+        return X, yb
+    if arm == "corrected":
+        return X, yb - delta / Xb.dtype.type(dt)
+    if arm == "partial":
+        return X, yb - Xb.dtype.type(alpha) * delta / Xb.dtype.type(dt)
+    if arm == "sham":
+        d2 = (eta * sd_v * nrng.standard_normal(len(Xb))).astype(Xb.dtype)
+        return X, yb - d2 / Xb.dtype.type(dt)
+    raise ValueError(arm)
+
+
+# ------------------------------------------------------------------ trainer
+def train_g(arr: D.ControllerArrays, cfg: dict, seed: int, log=None, init_params: dict | None = None,
+            include_init: bool = False, dtype=None) -> dict:
+    c = {**DEFAULTS, **cfg}
+    dtype = np.dtype(dtype or c["dtype"])
+    plain = is_plain(c)
+    net = (AccNet(c["weights"], arr.mean, arr.std, dtype) if plain else
+           G.GNet(arr.mean, arr.std, dtype, c["act"], c["out_c"], c["out_r"]))
+    accf, rollf, valf = ((acc_loss, rollout_loss, validation_losses) if plain else
+                         (acc_loss, G.rollout_loss_g, G.validation_losses_g))
+    params = net.init_params(seed) if init_params is None else {k: np.array(v, dtype=dtype) for k, v in init_params.items()}
+    ref = {k: v.copy() for k, v in params.items()}
+    lam = float(c["pull_lambda"])
+    arm = str(c["noise_arm"])
+    if arm not in NOISE_ARMS:
+        raise ValueError(arm)
+    lik = bool(c["lik"])
+    opt = Adam(params, lr=float(c["lr"]), weight_decay=float(c["weight_decay"]))
+    H, W = int(c["horizon"]), int(c["warmup"])
+    seg_len = H + 1
+    bs, spe = int(c["batch_size"]), int(c["steps_per_epoch"])
+    aw, rw, clip = float(c["acc_weight"]), float(c["rollout_weight"]), float(c["grad_clip"])
+    nseg = int(c["rollout_segments"])
+    patience = int(c["max_epochs"]) + 1 if c["fixed_budget"] else int(c["patience"])
+    chunks = arr.train_chunks(seg_len)
+    seg_v = np.ascontiguousarray(arr.val_segments(seg_len, nseg), dtype=dtype)
+    Xtr, ytr = arr.Xtr.astype(dtype, copy=False), arr.ytr.astype(dtype, copy=False)
+    Xv, yv = arr.Xv.astype(dtype, copy=False), arr.yv.astype(dtype, copy=False)
+    rng = np.random.default_rng(seed)
+    nrng = np.random.default_rng(np.random.SeedSequence([int(seed), 0xD1CE]))
+    sd_v = float(arr.std[2])
+    lik_state = None
+    if lik:
+        win = int(c["lik_window"])
+        lch = ar_chunks(arr.train_frame, win)
+        lval = fixed_windows(ar_chunks(arr.val_frame, win), win, 256)
+        lrng = np.random.default_rng(np.random.SeedSequence([int(seed), 0x11C]))
+        eff0 = net.effective(params)
+        res0 = np.stack([w[:, 3] - np.asarray(net.forward(eff0, w[:, :3]), np.float64) for w in fixed_windows(lch, win, 256)])
+        rho0, sig0 = G.residual_ar1(res0)
+        lik_state = {"p": {"u": np.array([np.arctanh(np.clip(rho0, -0.95, 0.95))]), "ls": np.array([np.log(sig0)])}}
+        lik_state["opt"] = Adam(lik_state["p"], lr=float(c["lr"]))
+        lik_state["scale"] = sig0 ** 2
+        lik_state["rho0"], lik_state["sigma0"] = rho0, sig0
+
+    def val_pair(eff):
+        acc_v, roll_v = valf(net, eff, Xv, yv, seg_v, arr.std, D.DT, H, W)
+        if lik:
+            nll, _, _ = G.ar1_nll(net, eff, lval, float(lik_state["p"]["u"][0]), float(lik_state["p"]["ls"][0]))
+            acc_v = lik_state["scale"] * nll
+        return acc_v, roll_v
+
+    best_val, best_params, best_epoch, since = float("inf"), None, 0, 0
+    history, stopped = [], False
+    if include_init:
+        eff = net.effective(params)
+        a0, r0 = val_pair(eff)
+        best_val, best_params = aw * a0 + rw * r0, copy.deepcopy(params)
+        history.append({"epoch": 0, "train_acc": np.nan, "train_rollout": np.nan, "train_total": np.nan, "val_acc": a0,
+                        "val_rollout": r0, "val_total": best_val, "seconds": 0.0})
+    for epoch in range(1, int(c["max_epochs"]) + 1):
+        t0 = time.perf_counter()
+        ea, er, et = [], [], []
+        for _ in range(spe):
+            eff = net.effective(params)
+            geff = net.zeros_like_params()
+            idx = rng.integers(0, len(Xtr), size=bs)
+            if lik:
+                w = sample_windows(lch, int(c["lik_windows_per_step"]), lrng, win)
+                nll, du, dls = G.ar1_nll(net, eff, w, float(lik_state["p"]["u"][0]), float(lik_state["p"]["ls"][0]),
+                                         geff, scale=aw * lik_state["scale"])
+                acc = lik_state["scale"] * nll
+            else:
+                Xb, yb = noise_batch(arm, Xtr[idx], ytr[idx], sd_v, float(c["noise_eta"]), float(c["noise_alpha"]), nrng)
+                acc = accf(net, eff, Xb, yb, geff, scale=aw)
+            seg = D.sample_segments(chunks, nseg, rng, seg_len, dtype)
+            roll = float("nan")
+            if rw != 0.0:
+                roll = rollf(net, eff, seg, arr.std, D.DT, H, W, geff, scale=rw)
+            grads = net.param_grads(params, geff)
+            if lam > 0.0:
+                G.pull_penalty(params, ref, lam, grads)
+            clip_grad_norm(grads, clip)
+            opt.step(params, grads)
+            if lik:
+                s = aw * lik_state["scale"]
+                lik_state["opt"].step(lik_state["p"], {"u": np.array([s * du]), "ls": np.array([s * dls])})
+            ea.append(acc)
+            er.append(roll)
+            et.append(aw * acc + (rw * roll if rw != 0.0 else 0.0))
+        eff = net.effective(params)
+        acc_v, roll_v = val_pair(eff)
+        total_v = aw * acc_v + rw * roll_v
+        row = {"epoch": epoch, "train_acc": float(np.mean(ea)), "train_rollout": float(np.mean(er)),
+               "train_total": float(np.mean(et)), "val_acc": acc_v, "val_rollout": roll_v, "val_total": total_v,
+               "seconds": time.perf_counter() - t0}
+        history.append(row)
+        if log:
+            log(f"{arr.name} seed {seed} epoch {epoch:03d}/{c['max_epochs']} train={row['train_total']:.5f} "
+                f"val={total_v:.5f} acc_val={acc_v:.5f} roll_val={roll_v:.5f} ({row['seconds']:.1f}s)")
+        if total_v < best_val:
+            best_val, best_params, best_epoch, since = total_v, copy.deepcopy(params), epoch, 0
+        else:
+            since += 1
+        if since >= patience:
+            stopped = True
+            break
+    if best_params is None:
+        raise RuntimeError("training produced no valid checkpoint")
+    out = {"params": best_params, "history": history, "best_epoch": best_epoch, "best_val": best_val,
+           "epochs_run": len([h for h in history if h["epoch"] > 0]), "stopped_early": stopped, "net": net,
+           "final_params": copy.deepcopy(params)}
+    if lik:
+        out["ar1"] = {"rho": float(np.tanh(lik_state["p"]["u"][0])), "sigma": float(np.exp(lik_state["p"]["ls"][0])),
+                      "rho_init": lik_state["rho0"], "sigma_init": lik_state["sigma0"]}
+    if not plain:
+        out["saturation"] = G.saturation(net, net.effective(best_params), Xv[:4096])
+    return out
+
+
+# ------------------------------------------------------------------ slots
+LEADERS = ("Audi(A6)", "BMW(X5)", "Mercedes(AClass)", "Tesla(Model3)", "Audi(A8)")
+FOLLOWERS = ("Audi(A6)", "BMW(X5)", "Mercedes(AClass)", "Tesla(Model3)")
+SHORT = {"Audi(A6)": "Audi", "BMW(X5)": "BMW", "Mercedes(AClass)": "Mercedes", "Tesla(Model3)": "Tesla", "Audi(A8)": "A8"}
+KEYMODES = ("type", "follower", "leader", "pair")
+
+
+def slot_keys(keymode: str) -> list:
+    """All slot keys (follower or None, leader or None) of a conditioning mode."""
+    if keymode == "type":
+        return [(None, None)]
+    if keymode == "follower":
+        return [(f, None) for f in FOLLOWERS]
+    if keymode == "leader":
+        return [(None, l) for l in LEADERS]
+    if keymode == "pair":
+        return [(f, l) for f in FOLLOWERS for l in LEADERS]
+    raise ValueError(keymode)
+
+
+def key_of_event(keymode: str, follower: str, leader: str):
+    return {"type": (None, None), "follower": (follower, None), "leader": (None, leader), "pair": (follower, leader)}[keymode]
+
+
+def slot_label(key) -> str:
+    f, l = key
+    if f is None and l is None:
+        return ""
+    return "_".join(([SHORT[f]] if f else []) + ([f"L{SHORT[l]}"] if l else []))
+
+
+def slot_name(controller: str, key, seed: int) -> str:
+    lab = slot_label(key)
+    return f"{controller}_{lab}_seed{seed}" if lab else f"{controller}_seed{seed}"
+
+
+def slot_seed(seed: int, keymode: str, key) -> int:
+    if keymode == "type":
+        return int(seed)
+    ks = slot_keys(keymode)
+    return int(seed) + 1000 * (ks.index(key) + 1)
+
+
+class SlotThin(Exception):
+    """No usable train / validation rollout data for a slot (caller falls back to the parent net)."""
+
+
+def slot_arrays(arr: D.ControllerArrays, key) -> D.ControllerArrays:
+    """Rows of the type-level arrays for one slot, keeping the type-level normalisation."""
+    f, l = key
+
+    def sel(fr):
+        m = np.ones(len(fr), bool)
+        if f is not None:
+            m &= (fr["follower_vehicle"].astype(str) == f).to_numpy()
+        if l is not None:
+            m &= (fr["leader_vehicle"].astype(str) == l).to_numpy()
+        return fr[m]
+    trf, vaf = sel(arr.train_frame), sel(arr.val_frame)
+    if len(trf) == 0 or len(vaf) == 0 or not D.make_chunks(trf, 81) or not D.make_chunks(vaf, 81):
+        raise SlotThin(f"{arr.name}/{slot_label(key)}: train {len(trf)} / val {len(vaf)} rows, no rollout chunks")
+    return D.ControllerArrays(name=f"{arr.name}/{slot_label(key)}", mean=arr.mean, std=arr.std,
+                              Xtr=trf[D.INPUT_COLUMNS].to_numpy(np.float32), ytr=trf["a"].to_numpy(np.float32),
+                              Xv=vaf[D.INPUT_COLUMNS].to_numpy(np.float32), yv=vaf["a"].to_numpy(np.float32),
+                              train_frame=trf, val_frame=vaf)
+
+
+# ------------------------------------------------------------------ run dirs, saving, loading
+def run_dir(root: Path, config_id: str, name: str) -> Path:
+    return Path(root) / "runs" / config_id / name
+
+
+def is_complete(d: Path) -> bool:
+    return (d / "manifest.json").exists() and (d / "params.npz").exists() and (d / "history.csv").exists()
+
+
+def _savez(path: Path, p: dict, arr, c: dict):
+    np.savez(path, **p, input_mean=arr.mean, input_std=arr.std, variant=np.array("unconstrained"),
+             act=np.array(c["act"]), out_c=np.array(np.nan if c["out_c"] is None else c["out_c"]),
+             out_r=np.array(np.nan if c["out_r"] is None else c["out_r"]))
+
+
+def save_run(d: Path, entry: dict, controller: str, key, seed: int, arr, res: dict, wall: float, pairs_sha: str,
+             extra: dict | None = None) -> dict:
+    d.mkdir(parents=True, exist_ok=True)
+    c = {**DEFAULTS, **entry}
+    c["out_c"], c["out_r"] = entry.get("out_c"), entry.get("out_r")
+    if res.get("out_c_resolved") is not None:
+        c["out_c"], c["out_r"] = res["out_c_resolved"]
+    _savez(d / "params.npz", res["params"], arr, c)
+    if "final_params" in res:
+        _savez(d / "params_final.npz", res["final_params"], arr, c)
+    pd.DataFrame(res["history"]).to_csv(d / "history.csv", index=False)
+    man = {"config_id": entry["id"], "controller": controller, "key": list(key), "seed": seed, "config": c,
+           "code_sha256": code_hashes(), "pairs_parquet_sha256": pairs_sha, "wall_time_s": wall,
+           "epochs_run": res["epochs_run"], "best_epoch": res["best_epoch"], "best_val_loss": res["best_val"],
+           "stopped_early": res["stopped_early"], "numpy_version": np.__version__,
+           "blas_threads": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")},
+           "n_params": int(sum(v.size for v in res["params"].values())), "train_rows": int(len(arr.Xtr)),
+           "val_rows": int(len(arr.Xv)), "ar1": res.get("ar1"), "saturation": res.get("saturation"), **(extra or {})}
+    tmp = d / "manifest.json.tmp"
+    tmp.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(d / "manifest.json")
+    return man
+
+
+def load_g(d: Path, ckpt: str = "sel") -> BoundNet:
+    """Bound net (callable x[n,3] -> a[n]) from a stage-1 / 6 / 10 run dir. ckpt: sel | final."""
+    f = Path(d) / ("params_final.npz" if ckpt == "final" else "params.npz")
+    z = np.load(f)
+    act = str(z["act"]) if "act" in z.files else "tanh"
+    oc = float(z["out_c"]) if "out_c" in z.files else float("nan")
+    orr = float(z["out_r"]) if "out_r" in z.files else float("nan")
+    bounded = np.isfinite(oc)
+    p = {k: z[k].astype(np.float32) for k in KEYS}
+    if str(z["variant"]) == "monotone" or (act == "tanh" and not bounded):
+        net = AccNet(str(z["variant"]), z["input_mean"], z["input_std"], np.float32)
+    else:
+        net = G.GNet(z["input_mean"], z["input_std"], np.float32, act, oc if bounded else None, orr if bounded else None)
+    return BoundNet(net, p)
+
+
+def load_parent(d: Path, ckpt: str = "sel", dtype=np.float32):
+    """(params, mean, std, act) of a stage-1 / 10 parent (unconstrained only)."""
+    z = np.load(Path(d) / ("params_final.npz" if ckpt == "final" else "params.npz"))
+    if str(z["variant"]) != "unconstrained":
+        raise ValueError(f"parent {d} is not an unconstrained net")
+    return ({k: np.array(z[k], dtype=dtype) for k in KEYS}, np.array(z["input_mean"]), np.array(z["input_std"]),
+            str(z["act"]) if "act" in z.files else "tanh")
+
+
+def parent_dir(entry: dict, controller: str, seed: int, roots: dict, cv_prefix: str | None = None) -> Path:
+    """Parent run dir. roots: {"stage1": Results/stage1, "stage10": Results/stage10, "stage4cv": Results/stage4/cv}."""
+    src = entry.get("parent_src", "stage1")
+    if cv_prefix is not None:
+        if src != "stage1":
+            raise ValueError(f"{entry['id']}: CV needs stage-1/4 parents (got {src})")
+        return Path(roots["stage4cv"]) / "runs" / entry["parent"] / f"{cv_prefix}_seed{seed}"
+    return Path(roots[src]) / "runs" / entry["parent"] / f"{controller}_seed{seed}"
+
+
+def fit_slot(entry: dict, controller: str, key, seed: int, arr_type: D.ControllerArrays, *, pdir: Path | None = None,
+             log=None) -> tuple:
+    """Train one task on type-level arrays. Returns (res, arr_used, extra manifest).
+    model "u-type": net from scratch on all type rows. model "v-ft": fine-tune the parent on the slot's rows
+    (slot with no usable rollout data -> the parent net itself is stored, manifest fallback_parent=true)."""
+    cfg = {**DEFAULTS, **entry}
+    model = entry["model"]
+    if model == "u-type":
+        res = train_g(arr_type, cfg, int(seed), log=log)
+        return res, arr_type, {"slot_seed": int(seed)}
+    if model != "v-ft":
+        raise ValueError(f"unknown model {model}")
+    params, pm, ps, pact = load_parent(pdir, entry.get("parent_ckpt", "sel"))
+    if not (np.allclose(pm, arr_type.mean, rtol=1e-6, atol=1e-6) and np.allclose(ps, arr_type.std, rtol=1e-6, atol=1e-6)):
+        raise ValueError(f"parent normalisation {pdir} differs from the data's type-level mean/std")
+    if pact != cfg["act"]:
+        raise ValueError(f"{entry['id']}: parent activation {pact} != config {cfg['act']}")
+    extra = {"parent_dir": str(pdir)}
+    resolved = None
+    if entry.get("bound"):
+        c_, r_ = G.bound_from_quantiles(arr_type.ytr, float(entry.get("bound_lo", 0.1)), float(entry.get("bound_hi", 99.9)))
+        cfg["out_c"], cfg["out_r"], resolved = c_, r_, (c_, r_)
+        params = G.bounded_init_from_linear(params, c_, r_)
+        extra.update(bound_c=c_, bound_r=r_)
+    try:
+        a = slot_arrays(arr_type, key)
+    except SlotThin as exc:
+        a = arr_type
+        # parent itself (re-parametrised if bounded) as the slot net; no training
+        net = (AccNet("unconstrained", a.mean, a.std, np.float32) if is_plain(cfg) else
+               G.GNet(a.mean, a.std, np.float32, cfg["act"], cfg["out_c"], cfg["out_r"]))
+        res = {"params": {k: np.array(v) for k, v in params.items()}, "history": [{"epoch": 0, "val_total": float("nan")}],
+               "best_epoch": 0, "best_val": float("nan"), "epochs_run": 0, "stopped_early": False, "net": net}
+        res["out_c_resolved"] = resolved
+        return res, a, {**extra, "fallback_parent": True, "fallback_reason": str(exc)}
+    a.mean, a.std = pm, ps
+    res = train_g(a, {**cfg, "model": "v-ft"}, slot_seed(seed, entry.get("key", "follower"), key), log=log, init_params=params,
+                  include_init=bool(entry.get("include_parent", True)))
+    res["out_c_resolved"] = resolved
+    return res, a, {**extra, "slot_seed": slot_seed(seed, entry.get("key", "follower"), key), "fallback_parent": False}
+

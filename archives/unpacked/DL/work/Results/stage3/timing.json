@@ -1,0 +1,18 @@
+{
+ "U-gru36": {
+  "epoch_seconds": 101.55612069999916,
+  "total_seconds": 101.61472870000034,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.14879167824983597,
+  "n_params": 4465
+ },
+ "U-roll-bar": {
+  "epoch_seconds": 12.845028899999306,
+  "total_seconds": 12.946319999999105,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.2312162108719349,
+  "n_params": 4481
+ }
+}

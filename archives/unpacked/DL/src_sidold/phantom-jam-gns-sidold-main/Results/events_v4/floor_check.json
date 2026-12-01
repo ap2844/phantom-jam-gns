@@ -1,0 +1,30 @@
+[
+ {
+  "dataset": "uga_ev",
+  "floor": 1.5,
+  "leader_slowdowns_v2": 36,
+  "at_or_above_floor": 36,
+  "excluded": false
+ },
+ {
+  "dataset": "cats_acc",
+  "floor": 1.5,
+  "leader_slowdowns_v2": 48,
+  "at_or_above_floor": 48,
+  "excluded": false
+ },
+ {
+  "dataset": "cats_platoon",
+  "floor": 3.0,
+  "leader_slowdowns_v2": 9,
+  "at_or_above_floor": 4,
+  "excluded": true
+ },
+ {
+  "dataset": "carma1",
+  "floor": 0.75,
+  "leader_slowdowns_v2": 23,
+  "at_or_above_floor": 23,
+  "excluded": false
+ }
+]

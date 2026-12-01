@@ -1,0 +1,90 @@
+{
+ "n_runs": 10,
+ "n_distinct_orders": 3,
+ "orders": [
+  [
+   "Audi(A6)",
+   "BMW(X5)",
+   "Mercedes(AClass)",
+   "Tesla(Model3)"
+  ],
+  [
+   "Mercedes(AClass)",
+   "BMW(X5)",
+   "Tesla(Model3)",
+   "Audi(A6)"
+  ],
+  [
+   "Tesla(Model3)",
+   "BMW(X5)",
+   "Audi(A6)",
+   "Mercedes(AClass)"
+  ]
+ ],
+ "positions_per_vehicle": {
+  "Audi(A6)": 3,
+  "BMW(X5)": 1,
+  "Mercedes(AClass)": 3,
+  "Tesla(Model3)": 3
+ },
+ "vehicle_position_independent_testable": false,
+ "events_follower_x_position": {
+  "2": {
+   "Audi(A6)": 13,
+   "BMW(X5)": 0,
+   "Mercedes(AClass)": 26,
+   "Tesla(Model3)": 20
+  },
+  "3": {
+   "Audi(A6)": 0,
+   "BMW(X5)": 59,
+   "Mercedes(AClass)": 0,
+   "Tesla(Model3)": 0
+  },
+  "4": {
+   "Audi(A6)": 20,
+   "BMW(X5)": 0,
+   "Mercedes(AClass)": 13,
+   "Tesla(Model3)": 26
+  },
+  "5": {
+   "Audi(A6)": 26,
+   "BMW(X5)": 0,
+   "Mercedes(AClass)": 20,
+   "Tesla(Model3)": 13
+  }
+ },
+ "events_follower_x_leader": {
+  "Audi(A6)": {
+   "Audi(A6)": 0,
+   "BMW(X5)": 13,
+   "Mercedes(AClass)": 20,
+   "Tesla(Model3)": 0
+  },
+  "Audi(A8)": {
+   "Audi(A6)": 13,
+   "BMW(X5)": 0,
+   "Mercedes(AClass)": 26,
+   "Tesla(Model3)": 20
+  },
+  "BMW(X5)": {
+   "Audi(A6)": 20,
+   "BMW(X5)": 0,
+   "Mercedes(AClass)": 13,
+   "Tesla(Model3)": 26
+  },
+  "Mercedes(AClass)": {
+   "Audi(A6)": 0,
+   "BMW(X5)": 26,
+   "Mercedes(AClass)": 0,
+   "Tesla(Model3)": 13
+  },
+  "Tesla(Model3)": {
+   "Audi(A6)": 26,
+   "BMW(X5)": 20,
+   "Mercedes(AClass)": 0,
+   "Tesla(Model3)": 0
+  }
+ },
+ "n_leader_vehicles": 5
+}

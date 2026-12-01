@@ -1,0 +1,62 @@
+{
+ "linear": {
+  "P1": "FAILS",
+  "P2": "HOLDS",
+  "P4": "HOLDS",
+  "detail": {
+   "shift_corr_minus_plain[stable]": 3.458438080207493,
+   "frac_up[stable]": 1.0,
+   "shift_sham_minus_plain[stable]": -0.00030078459223394153,
+   "shift_corr_minus_plain[near]": 5.782841413381415,
+   "frac_up[near]": 1.0,
+   "shift_sham_minus_plain[near]": -0.0002502011803746446,
+   "shift_corr_minus_plain[unstable]": 0.9278093912100956,
+   "frac_up[unstable]": 1.0,
+   "shift_sham_minus_plain[unstable]": 0.0010356297555682375,
+   "false_stable_near": {
+    "plain": 0.85,
+    "corrected": 1.0,
+    "sham": 0.9,
+    "partial": 1.0,
+    "clean": NaN
+   },
+   "false_unstable_stable_regime": {
+    "plain": 0.0,
+    "corrected": 0.0,
+    "sham": 0.0,
+    "partial": 0.0
+   }
+  }
+ },
+ "mlp": {
+  "P1": "FAILS",
+  "P2": "HOLDS",
+  "P4": "HOLDS",
+  "detail": {
+   "shift_corr_minus_plain[stable]": 3.4703082420768516,
+   "frac_up[stable]": 1.0,
+   "shift_sham_minus_plain[stable]": -0.004910345573112697,
+   "shift_corr_minus_plain[near]": NaN,
+   "frac_up[near]": NaN,
+   "shift_sham_minus_plain[near]": NaN,
+   "shift_corr_minus_plain[unstable]": 0.7610298001037548,
+   "frac_up[unstable]": 1.0,
+   "shift_sham_minus_plain[unstable]": 0.0032943942367668288,
+   "false_stable_near": {
+    "plain": 0.0,
+    "corrected": 1.0,
+    "sham": 0.0,
+    "partial": 1.0,
+    "clean": NaN
+   },
+   "false_unstable_stable_regime": {
+    "plain": 0.0,
+    "corrected": 0.0,
+    "sham": 0.0,
+    "partial": 0.0
+   }
+  }
+ },
+ "P3": "HOLDS",
+ "P3_max_err": 1.5298873279334657e-13
+}

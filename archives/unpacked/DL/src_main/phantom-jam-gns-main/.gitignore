@@ -1,0 +1,42 @@
+# Data is never committed
+/Data/
+
+# Environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Run outputs (Results/stats/ is committed)
+/Results/runs/
+*.log
+slurm-*.out
+
+# Data files anywhere except the synthetic test fixtures
+*.csv
+*.parquet
+!/Tests/**/*.csv
+!/Tests/**/*.parquet
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Allow Baseline 1-4 results
+!/Results/baselines_12/
+!/Results/baselines_12/*.csv
+
+!/Results/models/
+!/Results/models/baseline3_idm/
+!/Results/models/baseline3_idm/*.csv
+!/Results/models/baseline3_idm/*.parquet
+
+!/Results/models/baseline4_idm_ar1/
+!/Results/models/baseline4_idm_ar1/*.csv
+!/Results/models/baseline4_idm_ar1/*.parquet

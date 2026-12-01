@@ -1,0 +1,41 @@
+{
+  "parameters": [
+    43.68399021303152,
+    1.520051789829354,
+    0.8391872449011093,
+    1.5051173866847107,
+    4.902671261245494
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.43151019382516514,
+  "n_train_rows": 12563,
+  "n_chunks": 20,
+  "seconds": 0.9568471999955364,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 15,
+  "evaluations": 1200,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "human",
+  "key": [
+    "Mercedes(AClass)",
+    null
+  ],
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 7337
+}

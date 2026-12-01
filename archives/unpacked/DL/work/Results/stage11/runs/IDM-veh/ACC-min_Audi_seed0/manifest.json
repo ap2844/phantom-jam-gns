@@ -1,0 +1,41 @@
+{
+  "parameters": [
+    43.83899444121623,
+    0.8364526478872563,
+    4.607905640450192,
+    1.5749462114332498,
+    4.996736327861358
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.49207245743375355,
+  "n_train_rows": 55894,
+  "n_chunks": 89,
+  "seconds": 3.3950060999923153,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 22,
+  "evaluations": 1725,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "ACC-min",
+  "key": [
+    "Audi(A6)",
+    null
+  ],
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 37744
+}

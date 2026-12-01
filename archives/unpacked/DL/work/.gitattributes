@@ -1,0 +1,4 @@
+# Preserve report bytes and runnable Slurm scripts on Windows checkouts.
+*.pdf binary
+*.png binary
+*.sh text eol=lf

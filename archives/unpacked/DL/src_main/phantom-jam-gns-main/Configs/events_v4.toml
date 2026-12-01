@@ -1,0 +1,44 @@
+# Amended analysis (3): dip rule A9 and new datasets A10 of Docs/prereg_amendment_3.md (commit 79e9d06).
+# Events, windows, merging, exclusions and the openACC splits are amendment 1's; t_arr', the cap and
+# truncation are amendment 2's (Configs/events_v3.toml, which reads events_v2.toml and events.toml).
+# Code: phantomjam.events_v4. Outputs: Results/events_v4/.
+#
+# Flags: rule = "R0", next_slowdown_boundary = false and the openACC floor reproduce amendment 2 (v3)
+# exactly (Tests/test_events_v4.py checks this).
+base = "Configs/events_v3.toml"
+
+[dip_v4]                      # A9 and its operational readings
+rule = "R2"                   # phantomjam.dip_rules: "R0" = v3 (A5); "R2" = lowest speed over the capped search
+arrive_tol_mps = 0.5          # t_arr' (A5 reading 2)
+cap_s = 60.0                  # cap = t_arr' + 60 s
+rise_mps = 0.5                # R0's rise; also the W1 flag threshold (A9 reading 10)
+hold_s = 5.0                  # R1 only (not used)
+return_tol_mps = 1.0          # R3 only (not used)
+next_slowdown_boundary = true # A9 reading 3: the search ends before the next leader slowdown's fall start
+
+[floor]
+min_leader_depth_mps = 0.75   # openACC campaigns (A6, unchanged)
+
+[floor.dataset]               # A10: per external dataset (Checks/c8_dip_floor.py --datasets, commit 71549ec)
+uga_ev = 1.5
+cats_acc = 1.5
+carma1 = 0.75
+
+[datasets]                    # A10
+openacc = ["astazero", "casale", "jrc_low_speed", "vicolungo", "zalazone"]   # the campaigns v3 analyses
+external = ["uga_ev", "cats_acc", "carma1"]
+excluded = { cats_platoon = "floor 3.0 m/s: 4 of 9 v2 leader slowdowns clear it (c8); none of them in a sheet with a direct pair" }
+
+[split_external]              # A10 reading 6: prereg 5's time-block rule on every run of a new dataset
+test_fraction = 0.3
+buffer_s = 60.0
+
+[figures]
+w1_pairs = [                  # the five W1 example pairs of Results/events_v3/deviations.md
+  ["2019-07-04_platoon4_v2e001", 5], ["2019-07-04_platoon4_v2e003", 5],
+  ["2019-07-04_platoon6_v2e004", 5], ["2019-07-05_platoon1_v2e003", 5],
+  ["2019-07-05_platoon2_v2e005", 5]]
+human_events = ["2019-07-04_platoon3_v2e002", "2019-07-04_platoon3_v2e003",
+                "2019-07-04_platoon3_v2e005"]   # the three human events of the v3 figures (W5)
+n_per_external = 2            # random analysed events per new dataset
+seed = 0

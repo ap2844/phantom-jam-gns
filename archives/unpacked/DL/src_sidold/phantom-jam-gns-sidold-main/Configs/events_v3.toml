@@ -1,0 +1,26 @@
+# Amended analysis (2): follower-driven dip window (A5) and direct-leader dip floor (A6) of
+# Docs/prereg_amendment_2.md (commit 8c0e52e). Events, windows, merging, exclusions and the split
+# are amendment 1's (Configs/events_v2.toml, which reads Configs/events.toml); only dips, D and
+# labels change. Code: phantomjam.events_v3. Outputs: Results/events_v3/.
+#
+# Flags: rule = "window" with min_leader_depth_mps = 1.0 reproduces amendment 1 (v2) exactly
+# (Tests/test_events_v3.py checks this).
+base = "Configs/events_v2.toml"
+
+[dip_v3]                     # A5 and its operational readings 2 to 6
+rule = "follower_driven"     # "window": amendment 1 dips (v2); "follower_driven": A5
+arrive_tol_mps = 0.5         # t_arr' = first sample >= t_fall with leader speed <= its window minimum + 0.5
+cap_s = 60.0                 # cap = t_arr' + 60 s
+rise_mps = 0.5               # a follower's search stops at the first sample k >= t_arr' with speed
+                             #   >= its lowest speed over [t_arr', k] + 0.5 m/s
+# still falling = no stop, and the end sample is strictly below every earlier sample of [t_fall, end]
+# low point in the last 5 s: Configs/events.toml [pair] min_in_last_s (prereg 4.3), before the search end
+
+[floor]                      # A6 (Checks/c8_dip_floor.py, commit 5d9639c)
+min_leader_depth_mps = 0.75  # replaces Configs/events.toml [pair] min_leader_depth_mps = 1.0
+report_floors = [1.0, 0.75]  # A8: pairs removed by each floor, per position and type
+
+[figures]
+n_per_campaign = 6           # the same events as v2 (same seed, same event list)
+seed = 0
+extra_human = 3              # plus three AstaZero human events not among those six (seed 0)

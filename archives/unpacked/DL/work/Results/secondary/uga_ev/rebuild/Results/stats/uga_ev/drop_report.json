@@ -1,0 +1,921 @@
+{
+ "campaign": "uga_ev",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.88,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "exp01.csv": {
+   "run_id": "2025-02-28_exp01",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4831,
+     "dropped_missing": 469,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 16,
+     "dropped_short_fragment": 4,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4342,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-max": 4342
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4831,
+     "dropped_missing": 171,
+     "dropped_gap_range": 22,
+     "dropped_consistency": 32,
+     "dropped_short_fragment": 258,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4348,
+     "short_fragments": 9,
+     "rows_kept_per_type": {
+      "ACC-max": 4348
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4831,
+     "dropped_missing": 613,
+     "dropped_gap_range": 55,
+     "dropped_consistency": 30,
+     "dropped_short_fragment": 134,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3999,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-max": 3999
+     }
+    }
+   }
+  },
+  "exp02.csv": {
+   "run_id": "2025-02-28_exp02",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 5042,
+     "dropped_missing": 523,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 15,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4504,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 4504
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 5042,
+     "dropped_missing": 70,
+     "dropped_gap_range": 70,
+     "dropped_consistency": 78,
+     "dropped_short_fragment": 502,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4322,
+     "short_fragments": 8,
+     "rows_kept_per_type": {
+      "ACC-max": 4322
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 5042,
+     "dropped_missing": 92,
+     "dropped_gap_range": 14,
+     "dropped_consistency": 41,
+     "dropped_short_fragment": 578,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4317,
+     "short_fragments": 3,
+     "rows_kept_per_type": {
+      "ACC-max": 4317
+     }
+    }
+   }
+  },
+  "exp03.csv": {
+   "run_id": "2025-02-28_exp03",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4647,
+     "dropped_missing": 90,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4557,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 4557
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4647,
+     "dropped_missing": 218,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4429,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 4429
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4647,
+     "dropped_missing": 238,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4409,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-max": 4409
+     }
+    }
+   }
+  },
+  "exp04.csv": {
+   "run_id": "2025-02-28_exp04",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Longest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4443,
+     "dropped_missing": 48,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 8,
+     "dropped_short_fragment": 4,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4383,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-max": 4383
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4443,
+     "dropped_missing": 76,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 34,
+     "dropped_short_fragment": 26,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4307,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-max": 4307
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4443,
+     "dropped_missing": 77,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1,
+     "dropped_short_fragment": 53,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4312,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-max": 4312
+     }
+    }
+   }
+  },
+  "exp06.csv": {
+   "run_id": "2025-02-28_exp06",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Shortest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4068,
+     "dropped_missing": 65,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 20,
+     "dropped_short_fragment": 1,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3982,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-min": 3982
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4068,
+     "dropped_missing": 132,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3936,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3936
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4068,
+     "dropped_missing": 174,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3894,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3894
+     }
+    }
+   }
+  },
+  "exp08.csv": {
+   "run_id": "2025-02-28_exp08",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "1",
+    "distance_setting": "Shortest",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 3956,
+     "dropped_missing": 141,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3815,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "ACC-min": 3815
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 3956,
+     "dropped_missing": 161,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4,
+     "dropped_short_fragment": 570,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3221,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "ACC-min": 3221
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 3956,
+     "dropped_missing": 361,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 19,
+     "dropped_short_fragment": 569,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3007,
+     "short_fragments": 2,
+     "rows_kept_per_type": {
+      "ACC-min": 3007
+     }
+    }
+   }
+  },
+  "exp09.csv": {
+   "run_id": "2025-02-28_exp09",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4891,
+     "dropped_missing": 50,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 37,
+     "dropped_short_fragment": 9,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4795,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "human": 4795
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4891,
+     "dropped_missing": 65,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 45,
+     "dropped_short_fragment": 25,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4756,
+     "short_fragments": 5,
+     "rows_kept_per_type": {
+      "human": 4756
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4891,
+     "dropped_missing": 366,
+     "dropped_gap_range": 1,
+     "dropped_consistency": 42,
+     "dropped_short_fragment": 41,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4441,
+     "short_fragments": 1,
+     "rows_kept_per_type": {
+      "human": 4441
+     }
+    }
+   }
+  },
+  "exp10.csv": {
+   "run_id": "2025-02-28_exp10",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 4,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ivs": [
+     1,
+     2,
+     3
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4189,
+     "dropped_missing": 256,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3933,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 3933
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4189,
+     "dropped_missing": 276,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3913,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 3913
+     }
+    },
+    "position4": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Kia Niro EV (2023)",
+     "rows_total": 4189,
+     "dropped_missing": 115,
+     "dropped_gap_range": 776,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 1210,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2088,
+     "short_fragments": 5,
+     "rows_kept_per_type": {
+      "human": 2088
+     }
+    }
+   }
+  },
+  "exp11.csv": {
+   "run_id": "2025-02-28_exp11",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 3,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 4742,
+     "dropped_missing": 444,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4298,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 4298
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 4742,
+     "dropped_missing": 464,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 4278,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 4278
+     }
+    }
+   }
+  },
+  "exp12.csv": {
+   "run_id": "2025-02-28_exp12",
+   "meta": {
+    "date": "2025-02-28",
+    "vehicle_order": [
+     "Lexus UX 200 (2021)",
+     "Ford Mustang Mach-E (2024)",
+     "Kia Niro EV (2023)"
+    ],
+    "n_vehicles": 3,
+    "acc": "0",
+    "distance_setting": "none",
+    "other_keys": [
+     "Adaptation_rate",
+     "Control_mode",
+     "Excluded_cars",
+     "Gap_source",
+     "Pedal_mode"
+    ]
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3
+    ],
+    "ivs": [
+     1,
+     2
+    ],
+    "driver": [
+     1,
+     2,
+     3
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford Mustang Mach-E (2024)",
+     "leader_vehicle": "Lexus UX 200 (2021)",
+     "rows_total": 3987,
+     "dropped_missing": 149,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3838,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 3838
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Kia Niro EV (2023)",
+     "leader_vehicle": "Ford Mustang Mach-E (2024)",
+     "rows_total": 3987,
+     "dropped_missing": 254,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3733,
+     "short_fragments": 0,
+     "rows_kept_per_type": {
+      "human": 3733
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,522 @@
+[
+  {
+    "seed": 0,
+    "group": "overall",
+    "n_units": 21,
+    "n_pairs": 84,
+    "spearman": 0.8434544902298269,
+    "mae": 0.05411289238512753,
+    "spearman_lo": 0.7725609936753173,
+    "spearman_hi": 0.9002738957627909,
+    "spearman_n_boot_valid": 1000,
+    "mae_lo": 0.04807557297886193,
+    "mae_hi": 0.05961445302219148,
+    "mae_n_boot_valid": 1000,
+    "auroc_reported": false,
+    "auroc": NaN,
+    "auroc_lo": NaN,
+    "auroc_hi": NaN,
+    "bacc": NaN,
+    "bacc_lo": NaN,
+    "bacc_hi": NaN,
+    "pass1": {
+      "judged_on": "overall",
+      "lower_bound_above_0": true,
+      "beats": {
+        "baseline1_type_only": true,
+        "baseline2_short_gap": true,
+        "baseline3_idm": true,
+        "baseline4_idm_ar1": true,
+        "baseline5_cf_stability_mlp": false
+      },
+      "passed": false,
+      "reason": null,
+      "within_type": {
+        "ACC-max": {
+          "judged": false,
+          "n_units": "2",
+          "n_pairs": "8",
+          "spearman": 0.9047619047619048,
+          "spearman_lo": 0.9047619047619048,
+          "spearman_hi": 1.0,
+          "mae": 0.03984698486989695,
+          "mae_lo": 0.02536127813086128,
+          "mae_hi": 0.054332691608932615,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.7857142857142858,
+            "baseline3_idm": -0.09523809523809526,
+            "baseline4_idm_ar1": -0.04761904761904763,
+            "baseline5_cf_stability_mlp": 0.7142857142857144
+          }
+        },
+        "ACC-min": {
+          "judged": false,
+          "n_units": "15",
+          "n_pairs": "60",
+          "spearman": 0.7334815226451794,
+          "spearman_lo": 0.5995495351268878,
+          "spearman_hi": 0.8411567106145589,
+          "mae": 0.060718563528386796,
+          "mae_lo": 0.05400542702833018,
+          "mae_hi": 0.06825646890926716,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": -0.03350930814115033,
+            "baseline3_idm": 0.6510141706029454,
+            "baseline4_idm_ar1": 0.32714642956376777,
+            "baseline5_cf_stability_mlp": 0.8284523478744097
+          }
+        },
+        "human": {
+          "judged": false,
+          "n_units": "4",
+          "n_pairs": "16",
+          "spearman": 0.9294117647058824,
+          "spearman_lo": 0.7469879518072288,
+          "spearman_hi": 0.9819277108433735,
+          "mae": 0.0364745793555205,
+          "mae_lo": 0.02919114829733325,
+          "mae_hi": 0.04358417930176271,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.3058823529411765,
+            "baseline3_idm": 0.7529411764705882,
+            "baseline4_idm_ar1": 0.3147058823529411,
+            "baseline5_cf_stability_mlp": 0.9411764705882352
+          }
+        }
+      }
+    },
+    "n_failed": 0,
+    "n_non_positive_gap": 0
+  },
+  {
+    "seed": 1,
+    "group": "overall",
+    "n_units": 21,
+    "n_pairs": 84,
+    "spearman": 0.8441024602612129,
+    "mae": 0.053433610073483934,
+    "spearman_lo": 0.7740545019141014,
+    "spearman_hi": 0.9015783359613756,
+    "spearman_n_boot_valid": 1000,
+    "mae_lo": 0.04774101452969456,
+    "mae_hi": 0.058920134028406575,
+    "mae_n_boot_valid": 1000,
+    "auroc_reported": false,
+    "auroc": NaN,
+    "auroc_lo": NaN,
+    "auroc_hi": NaN,
+    "bacc": NaN,
+    "bacc_lo": NaN,
+    "bacc_hi": NaN,
+    "pass1": {
+      "judged_on": "overall",
+      "lower_bound_above_0": true,
+      "beats": {
+        "baseline1_type_only": true,
+        "baseline2_short_gap": true,
+        "baseline3_idm": true,
+        "baseline4_idm_ar1": true,
+        "baseline5_cf_stability_mlp": false
+      },
+      "passed": false,
+      "reason": null,
+      "within_type": {
+        "ACC-max": {
+          "judged": false,
+          "n_units": "2",
+          "n_pairs": "8",
+          "spearman": 0.9047619047619048,
+          "spearman_lo": 0.9047619047619048,
+          "spearman_hi": 1.0,
+          "mae": 0.037032561350626825,
+          "mae_lo": 0.02646001259403649,
+          "mae_hi": 0.04760511010721716,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.7857142857142858,
+            "baseline3_idm": -0.09523809523809526,
+            "baseline4_idm_ar1": -0.04761904761904763,
+            "baseline5_cf_stability_mlp": 0.7142857142857144
+          }
+        },
+        "ACC-min": {
+          "judged": false,
+          "n_units": "15",
+          "n_pairs": "60",
+          "spearman": 0.7294248402333983,
+          "spearman_lo": 0.5903045426594191,
+          "spearman_hi": 0.8391904801752244,
+          "mae": 0.05952039311533817,
+          "mae_lo": 0.05304352228448759,
+          "mae_hi": 0.06666301655342875,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": -0.03350930814115033,
+            "baseline3_idm": 0.6510141706029454,
+            "baseline4_idm_ar1": 0.32714642956376777,
+            "baseline5_cf_stability_mlp": 0.8284523478744097
+          }
+        },
+        "human": {
+          "judged": false,
+          "n_units": "4",
+          "n_pairs": "16",
+          "spearman": 0.9264705882352942,
+          "spearman_lo": 0.7469879518072288,
+          "spearman_hi": 0.9819277108433735,
+          "mae": 0.038808698027959124,
+          "mae_lo": 0.030877862783510623,
+          "mae_hi": 0.04762035298719308,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.3058823529411765,
+            "baseline3_idm": 0.7529411764705882,
+            "baseline4_idm_ar1": 0.3147058823529411,
+            "baseline5_cf_stability_mlp": 0.9411764705882352
+          }
+        }
+      }
+    },
+    "n_failed": 0,
+    "n_non_positive_gap": 0
+  },
+  {
+    "seed": 2,
+    "group": "overall",
+    "n_units": 21,
+    "n_pairs": 84,
+    "spearman": 0.8393439303432216,
+    "mae": 0.05249512325643732,
+    "spearman_lo": 0.7663565250171743,
+    "spearman_hi": 0.8960462015614428,
+    "spearman_n_boot_valid": 1000,
+    "mae_lo": 0.046808013427390396,
+    "mae_hi": 0.05764087729120314,
+    "mae_n_boot_valid": 1000,
+    "auroc_reported": false,
+    "auroc": NaN,
+    "auroc_lo": NaN,
+    "auroc_hi": NaN,
+    "bacc": NaN,
+    "bacc_lo": NaN,
+    "bacc_hi": NaN,
+    "pass1": {
+      "judged_on": "overall",
+      "lower_bound_above_0": true,
+      "beats": {
+        "baseline1_type_only": true,
+        "baseline2_short_gap": true,
+        "baseline3_idm": true,
+        "baseline4_idm_ar1": true,
+        "baseline5_cf_stability_mlp": false
+      },
+      "passed": false,
+      "reason": null,
+      "within_type": {
+        "ACC-max": {
+          "judged": false,
+          "n_units": "2",
+          "n_pairs": "8",
+          "spearman": 0.9047619047619048,
+          "spearman_lo": 0.9047619047619048,
+          "spearman_hi": 1.0,
+          "mae": 0.034276293142073866,
+          "mae_lo": 0.024668365143834692,
+          "mae_hi": 0.04388422114031304,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.7857142857142858,
+            "baseline3_idm": -0.09523809523809526,
+            "baseline4_idm_ar1": -0.04761904761904763,
+            "baseline5_cf_stability_mlp": 0.7142857142857144
+          }
+        },
+        "ACC-min": {
+          "judged": false,
+          "n_units": "15",
+          "n_pairs": "60",
+          "spearman": 0.7321478188385665,
+          "spearman_lo": 0.5927131416495189,
+          "spearman_hi": 0.8398920518318469,
+          "mae": 0.05854928914264801,
+          "mae_lo": 0.052084152156379224,
+          "mae_hi": 0.06544944767942577,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": -0.03350930814115033,
+            "baseline3_idm": 0.6510141706029454,
+            "baseline4_idm_ar1": 0.32714642956376777,
+            "baseline5_cf_stability_mlp": 0.8284523478744097
+          }
+        },
+        "human": {
+          "judged": false,
+          "n_units": "4",
+          "n_pairs": "16",
+          "spearman": 0.9088235294117648,
+          "spearman_lo": 0.7142857142857143,
+          "spearman_hi": 0.969879518072289,
+          "mae": 0.03890141624032896,
+          "mae_lo": 0.030938847963845217,
+          "mae_hi": 0.047221063998201834,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.3058823529411765,
+            "baseline3_idm": 0.7529411764705882,
+            "baseline4_idm_ar1": 0.3147058823529411,
+            "baseline5_cf_stability_mlp": 0.9411764705882352
+          }
+        }
+      }
+    },
+    "n_failed": 0,
+    "n_non_positive_gap": 0
+  },
+  {
+    "seed": 3,
+    "group": "overall",
+    "n_units": 21,
+    "n_pairs": 84,
+    "spearman": 0.8496102055279943,
+    "mae": 0.05205580385438234,
+    "spearman_lo": 0.7822879215413074,
+    "spearman_hi": 0.9034231381051682,
+    "spearman_n_boot_valid": 1000,
+    "mae_lo": 0.04629845543220962,
+    "mae_hi": 0.05723768352182243,
+    "mae_n_boot_valid": 1000,
+    "auroc_reported": false,
+    "auroc": NaN,
+    "auroc_lo": NaN,
+    "auroc_hi": NaN,
+    "bacc": NaN,
+    "bacc_lo": NaN,
+    "bacc_hi": NaN,
+    "pass1": {
+      "judged_on": "overall",
+      "lower_bound_above_0": true,
+      "beats": {
+        "baseline1_type_only": true,
+        "baseline2_short_gap": true,
+        "baseline3_idm": true,
+        "baseline4_idm_ar1": true,
+        "baseline5_cf_stability_mlp": false
+      },
+      "passed": false,
+      "reason": null,
+      "within_type": {
+        "ACC-max": {
+          "judged": false,
+          "n_units": "2",
+          "n_pairs": "8",
+          "spearman": 0.9523809523809524,
+          "spearman_lo": 0.9523809523809524,
+          "spearman_hi": 1.0,
+          "mae": 0.03258675681999884,
+          "mae_lo": 0.024478669653718726,
+          "mae_hi": 0.040694843986278956,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.7857142857142858,
+            "baseline3_idm": -0.09523809523809526,
+            "baseline4_idm_ar1": -0.04761904761904763,
+            "baseline5_cf_stability_mlp": 0.7142857142857144
+          }
+        },
+        "ACC-min": {
+          "judged": false,
+          "n_units": "15",
+          "n_pairs": "60",
+          "spearman": 0.7407057515976662,
+          "spearman_lo": 0.6094054098532784,
+          "spearman_hi": 0.8451425050143286,
+          "mae": 0.05825464144085168,
+          "mae_lo": 0.05151424107477654,
+          "mae_hi": 0.06550609300406483,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": -0.03350930814115033,
+            "baseline3_idm": 0.6510141706029454,
+            "baseline4_idm_ar1": 0.32714642956376777,
+            "baseline5_cf_stability_mlp": 0.8284523478744097
+          }
+        },
+        "human": {
+          "judged": false,
+          "n_units": "4",
+          "n_pairs": "16",
+          "spearman": 0.9235294117647058,
+          "spearman_lo": 0.7379518072289155,
+          "spearman_hi": 0.9819277108433735,
+          "mae": 0.03854468642231403,
+          "mae_lo": 0.030265619008601606,
+          "mae_hi": 0.047128913743113426,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.3058823529411765,
+            "baseline3_idm": 0.7529411764705882,
+            "baseline4_idm_ar1": 0.3147058823529411,
+            "baseline5_cf_stability_mlp": 0.9411764705882352
+          }
+        }
+      }
+    },
+    "n_failed": 0,
+    "n_non_positive_gap": 0
+  },
+  {
+    "seed": 4,
+    "group": "overall",
+    "n_units": 21,
+    "n_pairs": 84,
+    "spearman": 0.8381289865343728,
+    "mae": 0.053676734840802987,
+    "spearman_lo": 0.766833205853433,
+    "spearman_hi": 0.89415040176704,
+    "spearman_n_boot_valid": 1000,
+    "mae_lo": 0.04782360934383922,
+    "mae_hi": 0.05899118805609945,
+    "mae_n_boot_valid": 1000,
+    "auroc_reported": false,
+    "auroc": NaN,
+    "auroc_lo": NaN,
+    "auroc_hi": NaN,
+    "bacc": NaN,
+    "bacc_lo": NaN,
+    "bacc_hi": NaN,
+    "pass1": {
+      "judged_on": "overall",
+      "lower_bound_above_0": true,
+      "beats": {
+        "baseline1_type_only": true,
+        "baseline2_short_gap": true,
+        "baseline3_idm": true,
+        "baseline4_idm_ar1": true,
+        "baseline5_cf_stability_mlp": false
+      },
+      "passed": false,
+      "reason": null,
+      "within_type": {
+        "ACC-max": {
+          "judged": false,
+          "n_units": "2",
+          "n_pairs": "8",
+          "spearman": 0.9047619047619048,
+          "spearman_lo": 0.9047619047619048,
+          "spearman_hi": 1.0,
+          "mae": 0.03673681149258459,
+          "mae_lo": 0.02469420970903949,
+          "mae_hi": 0.048779413276129696,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.7857142857142858,
+            "baseline3_idm": -0.09523809523809526,
+            "baseline4_idm_ar1": -0.04761904761904763,
+            "baseline5_cf_stability_mlp": 0.7142857142857144
+          }
+        },
+        "ACC-min": {
+          "judged": false,
+          "n_units": "15",
+          "n_pairs": "60",
+          "spearman": 0.7333148096693528,
+          "spearman_lo": 0.5956644420787015,
+          "spearman_hi": 0.840603251620643,
+          "mae": 0.059457293861731514,
+          "mae_lo": 0.052682312145360836,
+          "mae_hi": 0.06671164775110393,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": -0.03350930814115033,
+            "baseline3_idm": 0.6510141706029454,
+            "baseline4_idm_ar1": 0.32714642956376777,
+            "baseline5_cf_stability_mlp": 0.8284523478744097
+          }
+        },
+        "human": {
+          "judged": false,
+          "n_units": "4",
+          "n_pairs": "16",
+          "spearman": 0.911764705882353,
+          "spearman_lo": 0.7379518072289155,
+          "spearman_hi": 0.969879518072289,
+          "mae": 0.04046960018643015,
+          "mae_lo": 0.032840215036558054,
+          "mae_hi": 0.04845939095235168,
+          "auroc_reported": "False",
+          "auroc": NaN,
+          "auroc_lo": NaN,
+          "auroc_hi": NaN,
+          "baselines": {
+            "baseline1_type_only": "undefined",
+            "baseline2_short_gap": 0.3058823529411765,
+            "baseline3_idm": 0.7529411764705882,
+            "baseline4_idm_ar1": 0.3147058823529411,
+            "baseline5_cf_stability_mlp": 0.9411764705882352
+          }
+        }
+      }
+    },
+    "n_failed": 0,
+    "n_non_positive_gap": 0
+  }
+]

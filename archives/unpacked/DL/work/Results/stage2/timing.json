@@ -1,0 +1,23 @@
+{
+ "U-roll(mlp)": {
+  "s_per_epoch_300_steps": 9.47902669999894,
+  "val_total_after_1_epoch": 0.20128445327281952,
+  "n_params": 4481
+ },
+ "U-lag": {
+  "s_per_epoch_300_steps": 10.72272619999967,
+  "val_total_after_1_epoch": 0.08217055816203356,
+  "n_params": 4482
+ },
+ "U-hist10": {
+  "s_per_epoch_300_steps": 7.286656899999798,
+  "val_total_after_1_epoch": 0.18785321712493896,
+  "n_params": 2485
+ },
+ "U-hist30": {
+  "s_per_epoch_300_steps": 9.027762199999415,
+  "val_total_after_1_epoch": 0.11531363055109978,
+  "n_params": 4645
+ },
+ "load_note": "measured single process, 1 BLAS thread, human controller, WHILE the 16-process Stage-1a sweep was running (timings inflated vs solo)"
+}

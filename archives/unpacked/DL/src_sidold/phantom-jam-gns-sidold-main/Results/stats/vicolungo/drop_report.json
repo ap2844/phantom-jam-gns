@@ -1,0 +1,1239 @@
+{
+ "campaign": "vicolungo",
+ "rules": {
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.2,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "JRC-VC_260219_part2.csv": {
+   "run_id": "2019-02-26_JRC-VC_260219_part2",
+   "meta": {
+    "date": "2019-02-26",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "VW(GolfE)",
+     "KIA(Niro)",
+     "Mitsubishi(OutlanderPHEV)"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 5505,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2386,
+     "dropped_short_fragment": 3119,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 163,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 5505,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1244,
+     "dropped_short_fragment": 4261,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 171,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "VW(GolfE)",
+     "rows_total": 5505,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3815,
+     "dropped_short_fragment": 1690,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 99,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 5505,
+     "dropped_missing": 0,
+     "dropped_gap_range": 998,
+     "dropped_consistency": 2950,
+     "dropped_short_fragment": 1557,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 90,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-VC_260219_part3.csv": {
+   "run_id": "2019-02-26_JRC-VC_260219_part3",
+   "meta": {
+    "date": "2019-02-26",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "VW(GolfE)",
+     "KIA(Niro)",
+     "Mitsubishi(OutlanderPHEV)"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 1455,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 675,
+     "dropped_short_fragment": 780,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 44,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 1455,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 325,
+     "dropped_short_fragment": 1130,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 48,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "VW(GolfE)",
+     "rows_total": 1455,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 842,
+     "dropped_short_fragment": 613,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 27,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 1455,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1157,
+     "dropped_short_fragment": 298,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 27,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-VC_260219_part4_highway.csv": {
+   "run_id": "2019-02-26_JRC-VC_260219_part4_highway",
+   "meta": {
+    "date": "2019-02-26",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "VW(GolfE)",
+     "KIA(Niro)",
+     "Mitsubishi(OutlanderPHEV)"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 5457,
+     "dropped_missing": 0,
+     "dropped_gap_range": 621,
+     "dropped_consistency": 1838,
+     "dropped_short_fragment": 2998,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 104,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 5457,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 391,
+     "dropped_short_fragment": 5066,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 86,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "VW(GolfE)",
+     "rows_total": 5457,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3127,
+     "dropped_short_fragment": 2330,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 83,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 5457,
+     "dropped_missing": 0,
+     "dropped_gap_range": 41,
+     "dropped_consistency": 3782,
+     "dropped_short_fragment": 1634,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 114,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-VC_280219_part2.csv": {
+   "run_id": "2019-02-28_JRC-VC_280219_part2",
+   "meta": {
+    "date": "2019-02-28",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "Peugeot(3008GTLine)",
+     "KIA(Niro)",
+     "Mini(Cooper)"
+    ],
+    "n_vehicles": 5,
+    "acc": "0",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 3744,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 890,
+     "dropped_short_fragment": 2854,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 60,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Peugeot(3008GTLine)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 3744,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1275,
+     "dropped_short_fragment": 2469,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 61,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Peugeot(3008GTLine)",
+     "rows_total": 3744,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1048,
+     "dropped_short_fragment": 2696,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 56,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mini(Cooper)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 3744,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2337,
+     "dropped_short_fragment": 1407,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 76,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-VC_280219_part3.csv": {
+   "run_id": "2019-02-28_JRC-VC_280219_part3",
+   "meta": {
+    "date": "2019-02-28",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "Peugeot(3008GTLine)",
+     "KIA(Niro)",
+     "Mini(Cooper)"
+    ],
+    "n_vehicles": 5,
+    "acc": "0",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 3383,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 651,
+     "dropped_short_fragment": 2732,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 50,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Peugeot(3008GTLine)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 3383,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1236,
+     "dropped_short_fragment": 1506,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 641,
+     "short_fragments": 54,
+     "rows_kept_per_type": {
+      "human": 641
+     }
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Peugeot(3008GTLine)",
+     "rows_total": 3383,
+     "dropped_missing": 0,
+     "dropped_gap_range": 79,
+     "dropped_consistency": 943,
+     "dropped_short_fragment": 2361,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 48,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mini(Cooper)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 3383,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1987,
+     "dropped_short_fragment": 1396,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 76,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "JRC-VC_280219_part4_highway.csv": {
+   "run_id": "2019-02-28_JRC-VC_280219_part4_highway",
+   "meta": {
+    "date": "2019-02-28",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "Peugeot(3008GTLine)",
+     "KIA(Niro)",
+     "Mini(Cooper)"
+    ],
+    "n_vehicles": 5,
+    "acc": "0",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 5556,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 446,
+     "dropped_short_fragment": 5110,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 58,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Peugeot(3008GTLine)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 5556,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2084,
+     "dropped_short_fragment": 3472,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 109,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Peugeot(3008GTLine)",
+     "rows_total": 5556,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2039,
+     "dropped_short_fragment": 3517,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 104,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Mini(Cooper)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 5556,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3753,
+     "dropped_short_fragment": 1803,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 110,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "VC-JRC_260219_part1.csv": {
+   "run_id": "2019-02-26_VC-JRC_260219_part1",
+   "meta": {
+    "date": "2019-02-26",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Mitsubishi(OutlanderPHEV)",
+     "KIA(Niro)",
+     "VW(GolfE)",
+     "Ford(S-Max)"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 10097,
+     "dropped_missing": 0,
+     "dropped_gap_range": 52,
+     "dropped_consistency": 6843,
+     "dropped_short_fragment": 3202,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 186,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "rows_total": 10097,
+     "dropped_missing": 0,
+     "dropped_gap_range": 58,
+     "dropped_consistency": 6902,
+     "dropped_short_fragment": 3137,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 194,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 10097,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4254,
+     "dropped_short_fragment": 5843,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 189,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "VW(GolfE)",
+     "rows_total": 10097,
+     "dropped_missing": 0,
+     "dropped_gap_range": 263,
+     "dropped_consistency": 1141,
+     "dropped_short_fragment": 7316,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1377,
+     "short_fragments": 136,
+     "rows_kept_per_type": {
+      "ACC-min": 1377
+     }
+    }
+   }
+  },
+  "VC-JRC_260219_part2.csv": {
+   "run_id": "2019-02-26_VC-JRC_260219_part2",
+   "meta": {
+    "date": "2019-02-26",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Mitsubishi(OutlanderPHEV)",
+     "KIA(Niro)",
+     "VW(GolfE)",
+     "Ford(S-Max)"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 7062,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4763,
+     "dropped_short_fragment": 2299,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 108,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "rows_total": 7062,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4178,
+     "dropped_short_fragment": 2884,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 106,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 7062,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2930,
+     "dropped_short_fragment": 4132,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 123,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "VW(GolfE)",
+     "rows_total": 7062,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 586,
+     "dropped_short_fragment": 4861,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1615,
+     "short_fragments": 81,
+     "rows_kept_per_type": {
+      "ACC-min": 1615
+     }
+    }
+   }
+  },
+  "VC-JRC_270219_part1.csv": {
+   "run_id": "2019-02-27_VC-JRC_270219_part1",
+   "meta": {
+    "date": "2019-02-27",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "KIA(Niro)",
+     "Mitsubishi(OutlanderPHEV)",
+     "Ford(S-Max)",
+     "VW(GolfE)"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 9158,
+     "dropped_missing": 0,
+     "dropped_gap_range": 259,
+     "dropped_consistency": 3191,
+     "dropped_short_fragment": 5708,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 159,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 9158,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 6061,
+     "dropped_short_fragment": 3097,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 141,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "rows_total": 9158,
+     "dropped_missing": 0,
+     "dropped_gap_range": 165,
+     "dropped_consistency": 5931,
+     "dropped_short_fragment": 3062,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 138,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 9158,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2088,
+     "dropped_short_fragment": 7070,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 124,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "VC-JRC_270219_part2.csv": {
+   "run_id": "2019-02-27_VC-JRC_270219_part2",
+   "meta": {
+    "date": "2019-02-27",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "KIA(Niro)",
+     "Mitsubishi(OutlanderPHEV)",
+     "Ford(S-Max)",
+     "VW(GolfE)"
+    ],
+    "n_vehicles": 5,
+    "acc": "1",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 7242,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 2676,
+     "dropped_short_fragment": 4566,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 148,
+     "rows_kept_per_type": {}
+    },
+    "position3": {
+     "follower_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 7242,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4674,
+     "dropped_short_fragment": 2568,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 105,
+     "rows_kept_per_type": {}
+    },
+    "position4": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(OutlanderPHEV)",
+     "rows_total": 7242,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4500,
+     "dropped_short_fragment": 2742,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 119,
+     "rows_kept_per_type": {}
+    },
+    "position5": {
+     "follower_vehicle": "VW(GolfE)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 7242,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 634,
+     "dropped_short_fragment": 4333,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2275,
+     "short_fragments": 60,
+     "rows_kept_per_type": {
+      "ACC-min": 2275
+     }
+    }
+   }
+  },
+  "VC-JRC_280219_part2.csv": {
+   "run_id": "2019-02-28_VC-JRC_280219_part2",
+   "meta": {
+    "date": "2019-02-28",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "Peugeot(3008GTLine)",
+     "KIA(Niro)",
+     "Mini(Cooper)"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 6005,
+     "dropped_missing": 0,
+     "dropped_gap_range": 616,
+     "dropped_consistency": 940,
+     "dropped_short_fragment": 3598,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 851,
+     "short_fragments": 26,
+     "rows_kept_per_type": {
+      "ACC-min": 851
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Peugeot(3008GTLine)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 6005,
+     "dropped_missing": 0,
+     "dropped_gap_range": 32,
+     "dropped_consistency": 207,
+     "dropped_short_fragment": 4002,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1764,
+     "short_fragments": 30,
+     "rows_kept_per_type": {
+      "ACC-min": 1764
+     }
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Peugeot(3008GTLine)",
+     "rows_total": 6005,
+     "dropped_missing": 0,
+     "dropped_gap_range": 7,
+     "dropped_consistency": 636,
+     "dropped_short_fragment": 3000,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2362,
+     "short_fragments": 31,
+     "rows_kept_per_type": {
+      "ACC-min": 2362
+     }
+    },
+    "position5": {
+     "follower_vehicle": "Mini(Cooper)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 6005,
+     "dropped_missing": 0,
+     "dropped_gap_range": 26,
+     "dropped_consistency": 3680,
+     "dropped_short_fragment": 2299,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 104,
+     "rows_kept_per_type": {}
+    }
+   }
+  },
+  "VC-JRC_280219_part3.csv": {
+   "run_id": "2019-02-28_VC-JRC_280219_part3",
+   "meta": {
+    "date": "2019-02-28",
+    "vehicle_order": [
+     "Mitsubishi(SpaceStar)",
+     "Ford(S-Max)",
+     "Peugeot(3008GTLine)",
+     "KIA(Niro)",
+     "Mini(Cooper)"
+    ],
+    "n_vehicles": 5,
+    "acc": "2",
+    "distance_setting": "min",
+    "other_keys": []
+   },
+   "columns": {
+    "speed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "ivs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "driver": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "direct_pairs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pairs": {
+    "position2": {
+     "follower_vehicle": "Ford(S-Max)",
+     "leader_vehicle": "Mitsubishi(SpaceStar)",
+     "rows_total": 7405,
+     "dropped_missing": 0,
+     "dropped_gap_range": 601,
+     "dropped_consistency": 684,
+     "dropped_short_fragment": 2455,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 3665,
+     "short_fragments": 30,
+     "rows_kept_per_type": {
+      "ACC-min": 3665
+     }
+    },
+    "position3": {
+     "follower_vehicle": "Peugeot(3008GTLine)",
+     "leader_vehicle": "Ford(S-Max)",
+     "rows_total": 7405,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 480,
+     "dropped_short_fragment": 4735,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 2190,
+     "short_fragments": 53,
+     "rows_kept_per_type": {
+      "ACC-min": 2190
+     }
+    },
+    "position4": {
+     "follower_vehicle": "KIA(Niro)",
+     "leader_vehicle": "Peugeot(3008GTLine)",
+     "rows_total": 7405,
+     "dropped_missing": 0,
+     "dropped_gap_range": 352,
+     "dropped_consistency": 486,
+     "dropped_short_fragment": 5561,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 1006,
+     "short_fragments": 51,
+     "rows_kept_per_type": {
+      "ACC-min": 1006
+     }
+    },
+    "position5": {
+     "follower_vehicle": "Mini(Cooper)",
+     "leader_vehicle": "KIA(Niro)",
+     "rows_total": 7405,
+     "dropped_missing": 0,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4480,
+     "dropped_short_fragment": 2925,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 0,
+     "short_fragments": 143,
+     "rows_kept_per_type": {}
+    }
+   }
+  }
+ }
+}

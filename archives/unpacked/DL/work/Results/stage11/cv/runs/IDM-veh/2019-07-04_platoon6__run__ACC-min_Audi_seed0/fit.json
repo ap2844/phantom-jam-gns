@@ -1,0 +1,33 @@
+{
+  "parameters": [
+    44.394335857814646,
+    0.8147301239524584,
+    5.064466430382626,
+    1.514201416367475,
+    4.988419649894502
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.5030840251007413,
+  "n_train_rows": 44140,
+  "n_chunks": 70,
+  "seconds": 4.559477100003278,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 27,
+  "evaluations": 2100,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Add GRU and gap-barrier options","toolUseId":"toolu_01CrUr6Bk8uaNKYFw6GU2Pym","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5","finished":true}

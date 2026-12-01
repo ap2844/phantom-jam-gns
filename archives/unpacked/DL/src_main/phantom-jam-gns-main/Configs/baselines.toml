@@ -1,0 +1,154 @@
+# Baselines for Pass 1. Chosen by Anirudh on 24 Nov 2026, pending team agreement.
+# Method choices only; nothing here was tuned on events, labels or test data.
+# Rationale: Docs/prereg_rationale.md (section 8 and Decisions log); draft: Docs/prereg_draft.md.
+
+[common]
+fit_split = "train"            # every fitted baseline uses the training split only
+pre_fall_window_s = 5.0        # mean over the 5 s before the leader's fall starts
+
+# How D_hat is produced for every model-based predictor: baselines 3, 4 and 5 and our model.
+# Decided 24 Nov 2026 (Docs/prereg_rationale.md, Decisions log, Step 0).
+[common.dhat_model_based]
+applies_to = ["baseline3_idm", "baseline4_idm_ar1", "baseline5_cf_stability_mlp", "our_model"]
+mode = "pair"                  # each follower is replayed alone against its recorded direct leader
+leader = "recorded direct leader: speed and position from the pair table, never simulated"
+start = "window start, 5 s before the leader's fall; initial gap and speed are the recorded values"
+warm_up = "any history a model needs comes from the recorded samples before the window start"
+dt_s = 0.1
+integrator = "semi-implicit Euler: v first, then x with the new v"
+speed_floor_mps = 0.0          # simulated speed is clipped at 0 (no reversing)
+non_positive_gap = "counted and reported per predictor; D_hat is still computed"
+dip = "the simulated follower speed goes through exactly the window and depth rules used for the labels (Configs/events.toml): start level = mean over the 5 s before the leader's fall; depth = start level - lowest speed from the fall to the leader's recovery + 20 s"
+dhat = "simulated follower depth / recorded direct-leader depth (the same denominator as the label)"
+# Amendment 3 (Docs/prereg_amendment_3.md, A9 reading 9; primary target v4, amended analysis (3)):
+dip_amended_3 = "the simulated follower speed goes through phantomjam.dip_rules.car_dip_rule with rule R2: start level over [window_start, t_fall), dip = lowest simulated speed from t_fall to the recorded foll_search_end of events_v4.parquet; replay the follower up to that sample"
+dhat_amended_3 = "simulated depth / recorded lead_depth of events_v4.parquet"
+still_falling_amended_3 = "a simulated speed still falling at the end of the search keeps its lowest speed (D_hat is never truncated); such cases are counted per predictor"
+deterministic = ["baseline3_idm", "baseline5_cf_stability_mlp", "our_model"]   # our model: drift only, noise off
+stochastic = { baseline4_idm_ar1 = "mean of D over noise seeds 0..19" }
+
+[baseline1_type_only]
+description = "Predicts the label from controller type alone."
+score = "p = share of labelled training pairs of that controller type that grow (primary label)"
+dhat = "0.5 + p"               # so D_hat > 1 exactly when p > 0.5; AUROC within one type is 0.5 by construction
+unseen_type = "p = pooled training share"   # e.g. a type in another campaign that AstaZero training lacks
+
+[baseline2_short_gap]
+description = "Short time headway amplifies. Score = -h, h = mean(gap / follower speed) over the pre-fall window."
+min_speed_mps = 2.0            # pairs with follower speed below this are skipped
+direction = "short headway -> grows"   # fixed in advance; AUROC below 0.5 is reported as is
+cut_fit = "h* maximises balanced accuracy on labelled training pairs; ties -> middle of the tied range"
+dhat = "h_star / h"            # so score() threshold D_hat = 1 applies
+refit_on_val_or_test = false
+
+[baseline3_idm]
+description = "IDM calibrated by rollout."
+per_type = true                # one fit per controller type
+objective = "rollout"          # simulate each training chunk with the recorded leader
+loss = "speed_rmse"
+optimizer = "differential_evolution"
+optimizer_seed = 0
+delta = 4.0
+# Bounds chosen before labels to cover the speeds (up to 34.5 m/s) and headways (up to about 3.5 s)
+# in the data. The values are judgement.
+optimizer_settings = "scipy differential_evolution, default settings, seed 0"
+report_params_at_bound = true  # any fitted parameter at a bound is reported
+bounds_fixed = true
+
+[baseline3_idm.bounds]
+v0_mps = [15.0, 45.0]
+T_s = [0.5, 4.0]
+s0_m = [0.5, 8.0]
+a_mps2 = [0.1, 4.0]
+b_mps2 = [0.1, 5.0]
+# delta is fixed at 4 (see above), not fitted
+
+[baseline4_idm_ar1]
+description = "Baseline 3 IDM plus AR(1) acceleration noise, replaying the recorded leader."
+parent = "baseline3_idm"
+per_type = true
+residual = "acceleration not explained by the baseline 3 IDM, evaluated at the recorded gap, speed and dv"
+estimator = "kalman_likelihood"   # state (v, xi), xi AR(1); v_{t+1} = v_t + dt * (a_idm + xi_t); speed observed with noise
+observation_noise_mps = 0.02      # fixed, the same as our model
+# The naive lag-1 fit biases rho low (Checks/c1_measurement_noise.py), hence the Kalman likelihood.
+fit = "maximise the Kalman log-likelihood of sigma and rho over the training chunks, one fit per controller type"
+replay_leader = "recorded direct leader"
+n_seeds = 20
+seed_start = 0                 # seeds 0..19
+dhat = "mean of D over the 20 noise seeds"
+
+[baseline5_cf_stability_mlp]
+description = "cf-stability MLP, trained on our training split, with the published settings."
+repo = "github.com/Gorod89/cf-stability"
+release = "v2.2.0"
+release_git_object = "faebe98c9517b54f54e77babf254554ad5de71bd"   # tag v2.2.0
+zenodo_doi = "10.5281/zenodo.23520296"
+settings_read_from = "configs/train.yaml and configs/model/mlp.yaml of the release (read 24 Nov 2026, code only, nothing run)"
+train_split = "train"
+penalty = "none"                # published default (train.penalty.kind: none)
+
+[baseline5_cf_stability_mlp.model]
+name = "mlp"
+hidden_sizes = [64, 64]         # 3 -> 64 -> 64 -> 1, tanh, linear output
+inputs = "standardised last state: gap s, speed v, dv (release convention dv = v - v_lead)"
+output = "acceleration"
+
+[baseline5_cf_stability_mlp.train]
+per_type = true                 # one MLP per controller type (forced change below)
+optimizer = "adam"              # train.yaml does not name it; Adam per Gorodnichev and Moseva (2026), section 4.3
+weight_decay = 0.0              # Adam default; no weight decay is named in the release
+lr = 1.0e-3
+batch_size = 4096
+max_epochs = 100
+steps_per_epoch = 300
+patience = 10
+acc_weight = 1.0                # weight of the one-step acceleration MSE
+rollout_weight = 1.0
+rollout_horizon_steps = 50      # 5 s
+rollout_segments = 256
+warmup_samples = 30
+grad_clip = 10.0
+dtype = "float32"
+device = "auto"
+seed = 0                        # release default
+
+[baseline5_cf_stability_mlp.early_stopping]
+patience = 10
+"ACC-min" = "val split: 2019-07-04_platoon8"
+human = "time block: last 15% of the type's training data (2019-07-04_platoon3)"
+"ACC-max" = "time block: last 15% of the type's training data (training part of 2019-07-04_platoon4)"
+time_block_fraction = 0.15      # of the type's training time span, per run, assigned by chunk
+time_block_buffer_s = 60.0      # chunks ending within this before the block are dropped from training
+taken_out_of_training = true
+
+# Changes our data forces. Each is listed with its reason. Any further change must be added here and
+# justified before training, never after a score is seen.
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "dv sign"
+detail = "The release uses dv = v - v_lead; our pair table uses dv = v_lead - v. The sign is flipped on the way in."
+reason = "Our convention (CLAUDE.md); without the flip the network would see the opposite sign."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "data source"
+detail = "The release trains on its own extracted event sets. We train on the chunks of our pair table in the training split, with the pair-table acceleration (11-sample Savitzky-Golay, order 2) as the target."
+reason = "Our data pipeline; the release's extraction is not used."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "split"
+detail = "The release's driver/site folds are replaced by our split (by_run_time_blocks)."
+reason = "Our split is fixed by the prereg."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "one model per controller type"
+detail = "One MLP per controller type (human, ACC-min, ACC-max), each trained on that type's training split only, with no type input. This follows the release's separate human and ACC views. Replaces the earlier plan of one pooled model (changed 24 Nov 2026, before any training)."
+reason = "The release trains its views separately; a per-type fit also matches baselines 3 and 4."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "early stopping sets"
+detail = "Patience 10 on the validation loss. ACC-min: platoon8 (the validation run). Human and ACC-max: the last 15% in time of that type's own training data (platoon3 for human; the training part of platoon4 for ACC-max), with a 60 s buffer before it. Chunks starting at or after the 85% point are the early-stopping set; chunks ending within 60 s before it are dropped; both are taken out of training. The early-stopping sets are never scored."
+reason = "platoon8, the only validation run, holds only ACC-min, so human and ACC-max need their own early-stopping data, and it must come from their training data."
+
+[[baseline5_cf_stability_mlp.changes_from_published]]
+what = "package versions"
+detail = "Ours: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, pyarrow 26.0.1. The release pins numpy 2.4.6, pandas 3.0.6, scipy 1.17.1, pyarrow 25.0.1, torch 2.11.0+cu128. We add torch 2.11.0 to our requirements when training starts."
+reason = "Our environment was pinned before this baseline; these are not training settings."

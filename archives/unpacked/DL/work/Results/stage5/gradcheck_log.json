@@ -1,0 +1,33 @@
+{
+ "gru_vs_stage3": {
+  "loss_abs_diff": 3.552713678800501e-15,
+  "max_grad_abs_diff": 8.881784197001252e-16
+ },
+ "gru_acc": {
+  "max_rel_err": 8.719507467129984e-10
+ },
+ "lstm_acc": {
+  "max_rel_err": 5.096805604991791e-08
+ },
+ "gru_rollout": {
+  "max_rel_err": 2.418379600380805e-08
+ },
+ "lstm_rollout": {
+  "max_rel_err": 1.6304314353764653e-08
+ },
+ "penalty_sign_0.5": {
+  "max_rel_err": 6.377125543425789e-10
+ },
+ "penalty_cf_0.5": {
+  "max_rel_err": 1.2828596150777373e-09
+ },
+ "penalty_cf_50.0": {
+  "max_rel_err": 4.5680857046175374e-08
+ },
+ "penalty_cf_-50.0": {
+  "max_rel_err": 4.962935705155056e-10
+ },
+ "cf_model_fixed_states": {
+  "max_rel_err": 3.859802921266038e-10
+ }
+}

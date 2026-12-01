@@ -1,0 +1,89 @@
+[defaults]
+lr = 3.0e-4
+weight_decay = 0.0
+batch_size = 256
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 20
+warmup = 8
+rollout_segments = 8
+steps_per_epoch = 2
+dtype = "float32"
+weights = "monotone"
+max_epochs = 30
+patience = 5
+include_parent = true
+model = "v-ft"
+key = "follower"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0]
+# E3 monotone noise audit = stage10 I5 with weights = monotone. Item id I5 on purpose (stage10 summariser section is reused verbatim).
+[[run]]
+id = "N-clean"
+model = "u-type"
+key = "type"
+noise_arm = "clean"
+
+lr = 1.0e-3
+max_epochs = 2
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+[[run]]
+id = "N-plain"
+model = "u-type"
+key = "type"
+noise_arm = "plain"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 2
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+[[run]]
+id = "N-corr"
+model = "u-type"
+key = "type"
+noise_arm = "corrected"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 2
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+[[run]]
+id = "N-sham"
+model = "u-type"
+key = "type"
+noise_arm = "sham"
+noise_eta = 0.05
+lr = 1.0e-3
+max_epochs = 2
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+[[run]]
+id = "N-part50"
+model = "u-type"
+key = "type"
+noise_arm = "partial"
+noise_eta = 0.05
+noise_alpha = 0.5
+lr = 1.0e-3
+max_epochs = 2
+fixed_budget = true
+include_parent = false
+ckpts = ["sel", "final"]
+
+[[item]]
+id = "I5"
+hyp = "E3"
+title = "monotone noise audit (eta 5 % SD v), fixed epochs"
+runs = ["N-clean", "N-plain", "N-corr", "N-sham", "N-part50"]
+margins = true
+rule = "D"

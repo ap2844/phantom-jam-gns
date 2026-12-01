@@ -1,0 +1,73 @@
+{
+ "cf-MLP-jac": {
+  "epoch_seconds": 11.136965899999268,
+  "total_seconds": 11.200936100000035,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.2651805281639099,
+  "n_params": 4481,
+  "note": "measured while other jobs were running"
+ },
+ "U-roll-soft0.1": {
+  "epoch_seconds": 13.40433959999973,
+  "total_seconds": 13.50194989999909,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.21109416335821152,
+  "n_params": 4481,
+  "note": "measured while other jobs were running"
+ },
+ "U-roll-soft1": {
+  "epoch_seconds": 14.155494200000248,
+  "total_seconds": 14.24921379999978,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.18958265334367752,
+  "n_params": 4481,
+  "note": "measured while other jobs were running"
+ },
+ "replay_gru": {
+  "persistent": {
+   "seconds_per_step_all_events": 0.0002120213333303885,
+   "n_events": 236,
+   "steps": 300
+  },
+  "window_reset": {
+   "seconds_per_step_all_events": 0.005506589000002956,
+   "n_events": 236,
+   "steps": 300
+  },
+  "window_reset_over_persistent": 25.97186289467462
+ },
+ "replay_lstm": {
+  "persistent": {
+   "seconds_per_step_all_events": 0.00021929399999862654,
+   "n_events": 236,
+   "steps": 300
+  },
+  "window_reset": {
+   "seconds_per_step_all_events": 0.0068566850000024715,
+   "n_events": 236,
+   "steps": 300
+  },
+  "window_reset_over_persistent": 31.2670889310488
+ },
+ "cf-GRU64": {
+  "epoch_seconds": 119.60735209999984,
+  "total_seconds": 119.66879629999858,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.1499250866472721,
+  "n_params": 13313,
+  "note": "measured while other jobs were running"
+ },
+ "cf-LSTM64": {
+  "epoch_seconds": 146.3973156000011,
+  "total_seconds": 146.57123049999973,
+  "steps": 300,
+  "controller": "human",
+  "val_total": 0.35986001789569855,
+  "n_params": 17729,
+  "note": "measured while other jobs were running"
+ }
+}

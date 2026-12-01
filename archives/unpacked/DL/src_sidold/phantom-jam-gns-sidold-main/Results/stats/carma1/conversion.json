@@ -1,0 +1,549 @@
+{
+ "run_20160726_1536": {
+  "date": "2016-07-26",
+  "mode": "ACC",
+  "scenario": "1.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "SILVER",
+   "GREY",
+   "WHITE"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run28.csv",
+  "filled_samples": {
+   "Speed1": "11",
+   "Speed2": "13",
+   "IVS1": "1838",
+   "Speed3": "15",
+   "IVS2": "117",
+   "Speed4": "14",
+   "IVS3": "1110",
+   "Speed5": "10",
+   "IVS4": "1098"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 11,
+   "IVS2": 474,
+   "IVS3": 8,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "velocity_fwd_PINPOINT"
+ },
+ "run_20160726_1546": {
+  "date": "2016-07-26",
+  "mode": "ACC",
+  "scenario": "1.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "SILVER",
+   "GREY",
+   "WHITE"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run29.csv",
+  "filled_samples": {
+   "Speed1": "25",
+   "Speed2": "5",
+   "IVS1": "1179",
+   "Speed3": "12",
+   "IVS2": "777",
+   "Speed4": "18",
+   "IVS3": "661",
+   "Speed5": "11",
+   "IVS4": "430"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 0,
+   "IVS2": 0,
+   "IVS3": 1,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "velocity_fwd_PINPOINT"
+ },
+ "run_20160726_1558": {
+  "date": "2016-07-26",
+  "mode": "ACC",
+  "scenario": "1.4",
+  "order": [
+   "BLACK",
+   "WHITE",
+   "GREY",
+   "GREEN",
+   "SILVER"
+  ],
+  "duration_s": 660.1,
+  "raw_step_s": 0.05,
+  "run_file": "run30.csv",
+  "filled_samples": {
+   "Speed1": "27",
+   "Speed2": "15",
+   "IVS1": "1316",
+   "Speed3": "25",
+   "IVS2": "2319",
+   "Speed4": "20",
+   "IVS3": "2531",
+   "Speed5": "28",
+   "IVS4": "1733"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "velocity_fwd_PINPOINT",
+  "radar_zero_samples": {
+   "IVS1": 0,
+   "IVS2": 0,
+   "IVS3": 0,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160727_1507": {
+  "date": "2016-07-27",
+  "mode": "Hybrid",
+  "scenario": "2.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "WHITE",
+   "SILVER",
+   "GREY"
+  ],
+  "duration_s": 300.1,
+  "raw_step_s": 0.05,
+  "run_file": "run49.csv",
+  "filled_samples": {
+   "Speed1": "7",
+   "Speed2": "7",
+   "IVS1": "1301",
+   "Speed3": "14",
+   "IVS2": "892",
+   "Speed4": "6",
+   "IVS3": "620",
+   "Speed5": "7",
+   "IVS4": "1530"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 0,
+   "IVS2": 0,
+   "IVS3": 179,
+   "IVS4": 0
+  },
+  "speed_source_3": "velocity_fwd_PINPOINT",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160727_1516": {
+  "date": "2016-07-27",
+  "mode": "Hybrid",
+  "scenario": "2.4",
+  "order": [
+   "BLACK",
+   "WHITE",
+   "GREY",
+   "GREEN",
+   "SILVER"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run50.csv",
+  "filled_samples": {
+   "Speed1": "16",
+   "Speed2": "14",
+   "IVS1": "973",
+   "Speed3": "18",
+   "IVS2": "233",
+   "Speed4": "7",
+   "IVS3": "429",
+   "Speed5": "10",
+   "IVS4": "1136"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "velocity_fwd_PINPOINT",
+  "radar_zero_samples": {
+   "IVS1": 0,
+   "IVS2": 0,
+   "IVS3": 0,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160727_1627": {
+  "date": "2016-07-27",
+  "mode": "Hybrid",
+  "scenario": "2.4",
+  "order": [
+   "BLACK",
+   "GREY",
+   "GREEN",
+   "SILVER",
+   "WHITE"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run51.csv",
+  "filled_samples": {
+   "Speed1": "8",
+   "Speed2": "11",
+   "IVS1": "119",
+   "Speed3": "12",
+   "IVS2": "235",
+   "Speed4": "12",
+   "IVS3": "1834",
+   "Speed5": "9",
+   "IVS4": "977"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 5,
+   "IVS2": 0,
+   "IVS3": 0,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "velocity_fwd_PINPOINT"
+ },
+ "run_20160727_1634": {
+  "date": "2016-07-27",
+  "mode": "Hybrid",
+  "scenario": "2.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "SILVER",
+   "WHITE",
+   "GREY"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run52.csv",
+  "filled_samples": {
+   "Speed1": "27",
+   "Speed2": "14",
+   "IVS1": "873",
+   "Speed3": "8",
+   "IVS2": "1310",
+   "Speed4": "14",
+   "IVS3": "994",
+   "Speed5": "7",
+   "IVS4": "919"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 0,
+   "IVS2": 0,
+   "IVS3": 0,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "velocity_fwd_PINPOINT",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160727_1641": {
+  "date": "2016-07-27",
+  "mode": "Hybrid",
+  "scenario": "2.4",
+  "order": [
+   "BLACK",
+   "SILVER",
+   "WHITE",
+   "GREY",
+   "GREEN"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run53.csv",
+  "filled_samples": {
+   "Speed1": "11",
+   "Speed2": "7",
+   "IVS1": "1238",
+   "Speed3": "7",
+   "IVS2": "899",
+   "Speed4": "20",
+   "IVS3": "1070",
+   "Speed5": "15",
+   "IVS4": "1522"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 95,
+   "IVS2": 124,
+   "IVS3": 59,
+   "IVS4": 128
+  },
+  "speed_source_3": "velocity_fwd_PINPOINT",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160727_1834": {
+  "date": "2016-07-27",
+  "mode": "CACC",
+  "scenario": "3.3",
+  "order": [
+   "BLACK",
+   "WHITE"
+  ],
+  "duration_s": 720.1,
+  "raw_step_s": 0.05,
+  "run_file": "run59.csv",
+  "filled_samples": {
+   "Speed1": "30",
+   "Speed2": "1948",
+   "IVS1": "1837"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 527
+  }
+ },
+ "run_20160728_1226": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.3",
+  "order": [
+   "BLACK",
+   "WHITE"
+  ],
+  "duration_s": 660.1,
+  "raw_step_s": 0.05,
+  "run_file": "run61.csv",
+  "filled_samples": {
+   "Speed1": "18",
+   "Speed2": 0,
+   "IVS1": "1743"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 548
+  }
+ },
+ "run_20160728_1330": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.3",
+  "order": [
+   "BLACK",
+   "WHITE"
+  ],
+  "duration_s": 660.1,
+  "raw_step_s": 0.05,
+  "run_file": "run63.csv",
+  "filled_samples": {
+   "Speed1": "31",
+   "Speed2": 0,
+   "IVS1": "2305"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 1345
+  }
+ },
+ "run_20160728_1445": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "WHITE",
+   "SILVER",
+   "GREY"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run68.csv",
+  "filled_samples": {
+   "Speed1": "13",
+   "Speed2": "12",
+   "IVS1": "118",
+   "Speed3": 0,
+   "IVS2": "1719",
+   "Speed4": "18",
+   "IVS3": "1269",
+   "Speed5": "13",
+   "IVS4": "1588"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 203,
+   "IVS2": 114,
+   "IVS3": 233,
+   "IVS4": 112
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160728_1456": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.4",
+  "order": [
+   "BLACK",
+   "WHITE",
+   "SILVER",
+   "GREY",
+   "GREEN"
+  ],
+  "duration_s": 360.1,
+  "raw_step_s": 0.05,
+  "run_file": "run69.csv",
+  "filled_samples": {
+   "Speed1": "11",
+   "Speed2": 0,
+   "IVS1": "780",
+   "Speed3": "10",
+   "IVS2": "1465",
+   "Speed4": "7",
+   "IVS3": "296",
+   "Speed5": "20",
+   "IVS4": "1559"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 7,
+   "IVS2": 176,
+   "IVS3": 0,
+   "IVS4": 0
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160728_1504": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.4",
+  "order": [
+   "BLACK",
+   "SILVER",
+   "GREY",
+   "GREEN",
+   "WHITE"
+  ],
+  "duration_s": 420.1,
+  "raw_step_s": 0.05,
+  "run_file": "run70.csv",
+  "filled_samples": {
+   "Speed1": "13",
+   "Speed2": "15",
+   "IVS1": "752",
+   "Speed3": "16",
+   "IVS2": "1916",
+   "Speed4": "20",
+   "IVS3": "168",
+   "Speed5": "8",
+   "IVS4": "1684"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 300,
+   "IVS2": 109,
+   "IVS3": 124,
+   "IVS4": 147
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160728_1515": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.4",
+  "order": [
+   "BLACK",
+   "GREY",
+   "GREEN",
+   "WHITE",
+   "SILVER"
+  ],
+  "duration_s": 420.1,
+  "raw_step_s": 0.05,
+  "run_file": "run71.csv",
+  "filled_samples": {
+   "Speed1": "10",
+   "Speed2": "13",
+   "IVS1": "119",
+   "Speed3": "15",
+   "IVS2": "1442",
+   "Speed4": "1",
+   "IVS3": "1064",
+   "Speed5": "10",
+   "IVS4": "2029"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 345,
+   "IVS2": 209,
+   "IVS3": 269,
+   "IVS4": 143
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ },
+ "run_20160728_1522": {
+  "date": "2016-07-28",
+  "mode": "CACC",
+  "scenario": "3.4",
+  "order": [
+   "BLACK",
+   "GREEN",
+   "WHITE",
+   "SILVER",
+   "GREY"
+  ],
+  "duration_s": 420.1,
+  "raw_step_s": 0.05,
+  "run_file": "run72.csv",
+  "filled_samples": {
+   "Speed1": "30",
+   "Speed2": "10",
+   "IVS1": "1606",
+   "Speed3": 0,
+   "IVS2": "1418",
+   "Speed4": "12",
+   "IVS3": "1629",
+   "Speed5": "17",
+   "IVS4": "260"
+  },
+  "speed_source_1": "speed_CACC",
+  "speed_source_2": "speed_CACC",
+  "radar_zero_samples": {
+   "IVS1": 81,
+   "IVS2": 165,
+   "IVS3": 121,
+   "IVS4": 620
+  },
+  "speed_source_3": "speed_CACC",
+  "speed_source_4": "speed_CACC",
+  "speed_source_5": "speed_CACC"
+ }
+}

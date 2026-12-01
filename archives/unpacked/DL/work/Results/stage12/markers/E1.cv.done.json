@@ -1,0 +1,11 @@
+{
+ "attempts": [
+  {
+   "attempt": 1,
+   "workers": 14,
+   "rc": 0,
+   "seconds": 3023.1
+  }
+ ],
+ "finished": "2026-12-01 20:11:52"
+}

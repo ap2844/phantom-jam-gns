@@ -1,0 +1,13 @@
+# Validated HPC stack. Load cluster Python (torch2.13.0+cu130) first;
+# never replace its PyTorch wheel with a public PyPI build.
+numpy==2.5.1
+scipy==1.18.1
+pandas==3.1.1
+pyarrow==26.0.1
+matplotlib==3.11.2
+pytest==9.2.0
+numba==0.68.1
+llvmlite==0.50.0
+reportlab==5.1.2
+gdown==6.5.2
+openpyxl==3.1.5

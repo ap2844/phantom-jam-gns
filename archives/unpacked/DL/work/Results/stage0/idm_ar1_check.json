@@ -1,0 +1,224 @@
+{
+  "idm_parameters_source": "src_main Results/models/baseline3_idm/idm_parameters.json",
+  "idm_variant_scores_test_pooled": {
+    "stored_subhi_baseline3": {
+      "spearman_vs_D": 0.696689278120887,
+      "mae_vs_D": 0.11142871654696365
+    },
+    "port_subhi_idm_replay_float64_recorded_start": {
+      "spearman_vs_D": 0.696689278120887,
+      "mae_vs_D": 0.11142871654696365
+    },
+    "port_subhi_float64_simulated_start_level": {
+      "spearman_vs_D": 0.7708008504606663,
+      "mae_vs_D": 0.11586565974173482
+    },
+    "canonical_replay_np_float64": {
+      "spearman_vs_D": 0.7708008504606663,
+      "mae_vs_D": 0.11586565974172033
+    },
+    "canonical_replay_np_float32": {
+      "spearman_vs_D": 0.770719854206743,
+      "mae_vs_D": 0.11586108785593215
+    },
+    "port_subhi_with_calibration_gap_update": {
+      "spearman_vs_D": 0.7080895008605852,
+      "mae_vs_D": 0.10904424858702087
+    }
+  },
+  "idm_variant_comparisons": {
+    "port_vs_stored (should be ~0: validates the port)": {
+      "max_abs_diff": 8.881784197001252e-16,
+      "mean_abs_diff": 7.401486830834377e-17,
+      "spearman_of_the_two": 1.0
+    },
+    "canonical_f32_vs_stored": {
+      "max_abs_diff": 0.11552254402209361,
+      "mean_abs_diff": 0.02915731212312612,
+      "spearman_of_the_two": 0.7512402551381999
+    },
+    "attribution_start_level (port recorded-start vs port simulated-start)": {
+      "max_abs_diff": 0.11551863604032608,
+      "mean_abs_diff": 0.029153784723280333,
+      "spearman_of_the_two": 0.7513010023286423
+    },
+    "attribution_update_formulation (port simulated-start f64 vs canonical f64)": {
+      "max_abs_diff": 4.1233683134578314e-13,
+      "mean_abs_diff": 9.344244954520708e-14,
+      "spearman_of_the_two": 1.0
+    },
+    "attribution_precision (canonical f64 vs canonical f32)": {
+      "max_abs_diff": 0.0001571516572947962,
+      "mean_abs_diff": 4.6810411460876256e-05,
+      "spearman_of_the_two": 0.9999797509365191
+    },
+    "attribution_calibration_gap_update (port recorded vs port with idm.py gap update)": {
+      "max_abs_diff": 0.006650575921658186,
+      "mean_abs_diff": 0.0025264061349077166,
+      "spearman_of_the_two": 0.9989267996355169
+    }
+  },
+  "ar1_port_validation_vs_stored_per_seed": {
+    "max_abs_diff_per_seed_matrix": 2.220446049250313e-15,
+    "max_abs_diff_of_mean": 1.3322676295501878e-15,
+    "n_pairs": 84,
+    "n_seeds": 20
+  },
+  "ar1_variant_scores_test_pooled": {
+    "stored_subhi_baseline4_mean_of_20": {
+      "spearman_vs_D": 0.09677027437481016,
+      "mae_vs_D": 0.12068878798133008,
+      "n_nonfinite": 0
+    },
+    "canonical_noise_converted_stationary_sigma_mean_of_20": {
+      "spearman_vs_D": 0.06890756302521009,
+      "mae_vs_D": 0.11789582764100001,
+      "n_nonfinite": 0
+    },
+    "canonical_noise_innovation_sigma_misread_as_stationary_mean_of_20": {
+      "spearman_vs_D": 0.765272856130404,
+      "mae_vs_D": 0.11580713593042817,
+      "n_nonfinite": 0
+    }
+  },
+  "ar1_conventions": [
+    {
+      "controller_type": "human",
+      "rho": 0.9969046830282196,
+      "subhi_sigma_stored": 0.052879933605220426,
+      "subhi_sigma_meaning": "innovation SD (Q=[[0,0],[0,sigma^2]]; xi_{t+1}=rho*xi_t+N(0,sigma))",
+      "subhi_stationary_sd": 0.6726043457009329,
+      "siddharth_sigma_meaning": "stationary SD (baseline4.py: sigma_stationary=sigma; innovation=sigma*sqrt(1-rho^2))",
+      "if_subhi_sigma_fed_to_canonical_replay_as_stationary_effective_innovation": 0.004157403079485697,
+      "noise_underestimate_factor_if_misread": 0.07861967283323648,
+      "innovation_lower_bound_0.03_distance": 0.022879933605220427,
+      "subhi_rho_bounds": [
+        0.8,
+        0.99999
+      ],
+      "subhi_sigma_innovation_bounds": [
+        0.03,
+        0.3
+      ],
+      "siddharth_rho_bounds": [
+        0.0,
+        0.9999
+      ],
+      "siddharth_log_sigma_stationary_bounds": [
+        -8.0,
+        3.0
+      ]
+    },
+    {
+      "controller_type": "ACC-min",
+      "rho": 0.99733984028064,
+      "subhi_sigma_stored": 0.061130439318509276,
+      "subhi_sigma_meaning": "innovation SD (Q=[[0,0],[0,sigma^2]]; xi_{t+1}=rho*xi_t+N(0,sigma))",
+      "subhi_stationary_sd": 0.838644065214557,
+      "siddharth_sigma_meaning": "stationary SD (baseline4.py: sigma_stationary=sigma; innovation=sigma*sqrt(1-rho^2))",
+      "if_subhi_sigma_fed_to_canonical_replay_as_stationary_effective_innovation": 0.004455919699757126,
+      "noise_underestimate_factor_if_misread": 0.0728919953697756,
+      "innovation_lower_bound_0.03_distance": 0.031130439318509277,
+      "subhi_rho_bounds": [
+        0.8,
+        0.99999
+      ],
+      "subhi_sigma_innovation_bounds": [
+        0.03,
+        0.3
+      ],
+      "siddharth_rho_bounds": [
+        0.0,
+        0.9999
+      ],
+      "siddharth_log_sigma_stationary_bounds": [
+        -8.0,
+        3.0
+      ]
+    },
+    {
+      "controller_type": "ACC-max",
+      "rho": 0.9967707946577219,
+      "subhi_sigma_stored": 0.033770144191211944,
+      "subhi_sigma_meaning": "innovation SD (Q=[[0,0],[0,sigma^2]]; xi_{t+1}=rho*xi_t+N(0,sigma))",
+      "subhi_stationary_sd": 0.4205532329126516,
+      "siddharth_sigma_meaning": "stationary SD (baseline4.py: sigma_stationary=sigma; innovation=sigma*sqrt(1-rho^2))",
+      "if_subhi_sigma_fed_to_canonical_replay_as_stationary_effective_innovation": 0.002711720061683868,
+      "noise_underestimate_factor_if_misread": 0.08029933323143888,
+      "innovation_lower_bound_0.03_distance": 0.003770144191211945,
+      "subhi_rho_bounds": [
+        0.8,
+        0.99999
+      ],
+      "subhi_sigma_innovation_bounds": [
+        0.03,
+        0.3
+      ],
+      "siddharth_rho_bounds": [
+        0.0,
+        0.9999
+      ],
+      "siddharth_log_sigma_stationary_bounds": [
+        -8.0,
+        3.0
+      ]
+    }
+  ],
+  "calibration_objective_check": {
+    "human": {
+      "stored_speed_rmse": 0.5969439052195293,
+      "recomputed_calibration_update": 0.5969439052195283,
+      "recomputed_replay_displacement_update": 0.5967182673434234,
+      "parameters_at_bound": {
+        "v0_mps": false,
+        "T_s": false,
+        "s0_m": true,
+        "a_mps2": false,
+        "b_mps2": false
+      }
+    },
+    "ACC-min": {
+      "stored_speed_rmse": 0.5025636913251796,
+      "recomputed_calibration_update": 0.5025636913251815,
+      "recomputed_replay_displacement_update": 0.5076556474456786,
+      "parameters_at_bound": {
+        "v0_mps": true,
+        "T_s": false,
+        "s0_m": false,
+        "a_mps2": false,
+        "b_mps2": true
+      }
+    },
+    "ACC-max": {
+      "stored_speed_rmse": 0.46602575683622904,
+      "recomputed_calibration_update": 0.4660257568362289,
+      "recomputed_replay_displacement_update": 0.4673817589396967,
+      "parameters_at_bound": {
+        "v0_mps": true,
+        "T_s": false,
+        "s0_m": true,
+        "a_mps2": false,
+        "b_mps2": false
+      }
+    }
+  },
+  "gap_update_divergence_on_test_windows": {
+    "max_abs_speed_diff_mps": 0.1563143680986272,
+    "max_abs_gap_diff_m": 0.45305630030931354,
+    "mean_max_abs_gap_diff_m": 0.26003548682290767
+  },
+  "canonical_replay_idm_flags": {
+    "float32": {
+      "n_failed": 0,
+      "n_non_positive_gap": 0,
+      "n_still_falling": 0
+    },
+    "float64": {
+      "n_failed": 0,
+      "n_non_positive_gap": 0,
+      "n_still_falling": 0
+    }
+  },
+  "subhi_still_falling_flag_definition": "linear-trend slope < 0 over the last <=5 s of the simulated series (NOT the dip_rules strict-end-below-all-earlier test); reported 37/84 for IDM, 82/84 pairs with >=1 seed for AR(1)",
+  "no_stored_monotone_replay": "Subhi stored NO D_hat or replay output for the 15 monotone checkpoints (Results/models/baseline5_cf_stability_mlp holds only .pt and training-history .csv)."
+}

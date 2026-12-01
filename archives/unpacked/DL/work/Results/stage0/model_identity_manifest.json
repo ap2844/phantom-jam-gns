@@ -1,0 +1,185 @@
+{
+  "directory_label_in_repo": "src_main/phantom-jam-gns-main/Results/models/baseline5_cf_stability_mlp/",
+  "label_per_Configs/baselines.toml": "baseline5_cf_stability_mlp = unconstrained cf-stability MLP, tanh 3-64-64-1, standardised (gap, speed, dv)",
+  "actual_identity": "Subhi independent per-controller MONOTONE MLP + rollout (3 networks per seed, softplus-positive weights, sign-flipped speed input, trained with acc-MSE + rollout loss)",
+  "evidence": {
+    "state_dict_keys": [
+      "input_mean",
+      "input_std",
+      "layer1.raw_weight",
+      "layer1.bias",
+      "layer2.raw_weight",
+      "layer2.bias",
+      "output_layer.raw_weight",
+      "output_layer.bias"
+    ],
+    "raw_weight_keys_present_in_all_15": true,
+    "n_params_each_is_4481": true,
+    "derivative_signs_f_s>=0_f_dv>=0_f_v<=0_numerically_verified_all_15": true,
+    "source_code": [
+      "src_main Src/phantomjam/monotone_mlp.py (PositiveLinear: softplus(raw_weight))",
+      "src_main Src/phantomjam/train.py (output dir Results/models/baseline5_cf_stability_mlp, acc+rollout loss)"
+    ],
+    "val_loss_recomputed_max_rel_error": 4.379720944285068e-06
+  },
+  "is_this_the_verified_unconstrained_cf_baseline": false,
+  "the_unconstrained_cf_baseline_lives_at": "HPC ~/phantom-jam-gns/Results/runs/baseline5_cf_stability_mlp/ (not in archives)",
+  "recommended_label": "subhi_monotone_independent_rollout",
+  "checkpoints": {
+    "human_seed_0": "84f579ffe0acf0eb66fa42d74e2568e527f562b88384b1a4ba27914e4728b768",
+    "human_seed_1": "dfaff901d544662eb59d59d1dd061b5f7aa7e498b6ae6d16c6b9f5915a927812",
+    "human_seed_2": "f0ca3bfe2b922a462c6547461707d10b17de1c14f091f05f8239b1eb110743e5",
+    "human_seed_3": "7092e1563518ee802c1e2e8a69d60b1b11ab976266abb297c7b5b63e5ec2bd94",
+    "human_seed_4": "590cb142c0d3ab75d6342a6c9a6975fa84795ff36534b447c787ad5429a7762a",
+    "ACC-min_seed_0": "64920a23beeff6c21835bb86d8b4d946ca540c5346b3441b0bdfbc9581e2da11",
+    "ACC-min_seed_1": "e4e05374c1de40b08b1816844f29c6f1653d1d0768c5c898d6d277734dee2d4c",
+    "ACC-min_seed_2": "3227316f3ac946c64a6992b967b58d963dec000b2b662d91b51ab50de56a2579",
+    "ACC-min_seed_3": "2f828a8dda016b9119b6a04d9d13c93fa5578533473dea337ed0d24b09750504",
+    "ACC-min_seed_4": "fd3f75274a8b0ed3127f23181771b38b88795ee57e617fdb64323068f4cafd16",
+    "ACC-max_seed_0": "55112948d0687a5856cfc0ec35f598a47faebb3fa0186fd6800c2836ec8d30a3",
+    "ACC-max_seed_1": "b8ac6eb3442812ba883d55cff786b938121f581c55e5af0e089f09fc95bb4bb4",
+    "ACC-max_seed_2": "a7754e3bf9ecc5a9bd4275429ccc47e77005c676384e8336c7025c97966793ed",
+    "ACC-max_seed_3": "b7e8bc391348edccc5d200e54860dc4e93391cf61154e1e819d063dafa6c7c58",
+    "ACC-max_seed_4": "bd17064b354e239d31aca09fda44eafd457c1849c0b6091f7f437403765f99cd"
+  },
+  "training_protocol_differences": [
+    {
+      "aspect": "architecture",
+      "subhi": "3 independent MonotoneAccelerationMLPs (3-64-64-1, tanh), 4,481 params each, 13,443 per system",
+      "siddharth": "1 shared-weight MonotonicDrift: shared positive matrices, controller-specific biases, 4,739 params (models.py, Docs/model_spec.md)"
+    },
+    {
+      "aspect": "positive-weight init",
+      "subhi": "effective weights ~ U(0, 1/n_in) then inverse softplus (monotone_mlp.py)",
+      "siddharth": "effective weights ~ U(0.5/n_in, 1.5/n_in) (models.py: row sums near 1)"
+    },
+    {
+      "aspect": "input normalisation",
+      "subhi": "per controller type, mean/std of that type's gradient-training rows (np std, float32 stored)",
+      "siddharth": "one global mean/scale over all training rows (training.py: scale=max(std,1e-5))"
+    },
+    {
+      "aspect": "training objective",
+      "subhi": "acc_weight*MSE(acc, 4096 random rows) + rollout_weight*rollout loss; weights 1.0/1.0 (Configs/baselines.toml); rollout loss itself is 0.5*(speed+gap normalised MSE)",
+      "siddharth": "primary: acceleration MSE only (rollout training optional, off for the primary seeds per model_spec.md)"
+    },
+    {
+      "aspect": "rollout length",
+      "subhi": "HARD-CODED 81 samples / 80 transitions (30 warm-up + 50 scored) in train.py; config key rollout_horizon_steps=50 is read but unused",
+      "siddharth": "n/a for primary; optional rollout training uses 50 steps, 256 segments"
+    },
+    {
+      "aspect": "steps per epoch",
+      "subhi": "300 (fixed, Configs/baselines.toml steps_per_epoch)",
+      "siddharth": "min(ceil(N_train/4096), cap): N_train(all types, rebuilt) = 298348 -> 73"
+    },
+    {
+      "aspect": "batch / optimiser",
+      "subhi": "Adam lr 1e-3, weight_decay 0.0, batch 4096 (+256 rollout segments), grad clip 10",
+      "siddharth": "Adam lr 1e-3, weight_decay 0, batch 4096, grad clip 10"
+    },
+    {
+      "aspect": "epochs / early stopping",
+      "subhi": "max 100, patience 10 on combined validation loss; actual epochs per history: human: s0: 78 ep (best 68); s1: 53 ep (best 43); s2: 73 ep (best 63); s3: 62 ep (best 52); s4: 64 ep (best 54) | ACC-min: s0: 91 ep (best 81); s1: 100 ep (best 91); s2: 84 ep (best 74); s3: 100 ep (best 95); s4: 89 ep (best 79) | ACC-max: s0: 32 ep (best 22); s1: 29 ep (best 19); s2: 28 ep (best 18); s3: 29 ep (best 19); s4: 32 ep (best 22)",
+      "siddharth": "audit arms: 100 actual epochs, patience disabled; best-validation and final-epoch checkpoints kept"
+    },
+    {
+      "aspect": "validation / selection",
+      "subhi": "acc MSE over all validation rows + rollout loss on <=256 fixed segments (combined val_total); ACC-max validation = 2,400 rows / 16 segments",
+      "siddharth": "clean acceleration MSE on the registered validation set"
+    },
+    {
+      "aspect": "validation sets",
+      "subhi": "ACC-min: platoon8 (val split); human: last 15% of platoon3 train; ACC-max: last 15% of platoon4 train; 60 s buffer",
+      "siddharth": "same time-block rule (learn_data.learning_splits); see row counts below"
+    },
+    {
+      "aspect": "row counts (train/val/test)",
+      "subhi": {
+        "human": [
+          50334,
+          7337,
+          49714
+        ],
+        "ACC-min": [
+          224014,
+          37744,
+          115559
+        ],
+        "ACC-max": [
+          24000,
+          2400,
+          13172
+        ]
+      },
+      "siddharth": {
+        "human": [
+          50334,
+          7337,
+          49714
+        ],
+        "ACC-min": [
+          224014,
+          37744,
+          115559
+        ],
+        "ACC-max": [
+          24000,
+          2400,
+          13172
+        ]
+      }
+    },
+    {
+      "aspect": "seeds",
+      "subhi": "0-4 per controller (seed k = {human_k, ACC-min_k, ACC-max_k}); torch.manual_seed + numpy default_rng(seed)",
+      "siddharth": "0-4 (torch.manual_seed + numpy)"
+    },
+    {
+      "aspect": "checkpoint contents",
+      "subhi": "model_state_dict (incl. input_mean/std buffers), input_mean/std, controller_type, seed, best_validation_loss, history",
+      "siddharth": "not in the archive (HPC only)"
+    }
+  ],
+  "split_comparison_rows": {
+    "human": {
+      "siddharth_train": 50334,
+      "siddharth_val": 7337,
+      "siddharth_test": 49714,
+      "siddharth_excluded": 5273,
+      "subhi_train": 50334,
+      "subhi_validation": 7337,
+      "subhi_test": 49714,
+      "subhi_buffer_dropped": 5273,
+      "subhi_excluded": 0,
+      "train_equal": true,
+      "test_equal": true
+    },
+    "ACC-min": {
+      "siddharth_train": 224014,
+      "siddharth_val": 37744,
+      "siddharth_test": 115559,
+      "siddharth_excluded": 0,
+      "subhi_train": 224014,
+      "subhi_validation": 37744,
+      "subhi_test": 115559,
+      "subhi_buffer_dropped": 0,
+      "subhi_excluded": 0,
+      "train_equal": true,
+      "test_equal": true
+    },
+    "ACC-max": {
+      "siddharth_train": 24000,
+      "siddharth_val": 2400,
+      "siddharth_test": 13172,
+      "siddharth_excluded": 9600,
+      "subhi_train": 24000,
+      "subhi_validation": 2400,
+      "subhi_test": 13172,
+      "subhi_buffer_dropped": 4800,
+      "subhi_excluded": 4800,
+      "train_equal": true,
+      "test_equal": true
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "note": "single process; measured while a 16-process Stage-2 sweep was running (inflated)",
+  "event_counts": {
+    "human": {
+      "train_pairs": 10,
+      "val_pairs": 0,
+      "max_steps": 843,
+      "excluded": []
+    },
+    "ACC-min": {
+      "train_pairs": 112,
+      "val_pairs": 16,
+      "max_steps": 1413,
+      "excluded": []
+    },
+    "ACC-max": {
+      "train_pairs": 12,
+      "val_pairs": 0,
+      "max_steps": 882,
+      "excluded": []
+    }
+  },
+  "acc_min_epoch_seconds_U-roll-D1": 15.709952200000771,
+  "acc_min_epoch_seconds_U-roll": 11.075410699999338,
+  "event_forward_backward_seconds": {
+    "human": {
+      "seconds": 0.05432480000126816,
+      "n_pairs": 10,
+      "n_clamped": 0,
+      "forward_only_seconds": 0.021193200000197976
+    },
+    "ACC-min": {
+      "seconds": 0.17484540000077686,
+      "n_pairs": 112,
+      "n_clamped": 0,
+      "forward_only_seconds": 0.07175599999936821
+    },
+    "ACC-max": {
+      "seconds": 0.05758380000042962,
+      "n_pairs": 12,
+      "n_clamped": 0,
+      "forward_only_seconds": 0.022599199999604025
+    }
+  },
+  "tau_bias_stage1_U-roll_seed0_train_events": {
+    "human": {
+      "loss_tau0.05": 0.004908596989916936,
+      "loss_hard": 0.003920663416647955,
+      "n_clamped": 0,
+      "mean_Dhat_soft_minus_hard": 0.020619997018419933,
+      "max_abs_Dhat_soft_minus_hard": 0.024621096972767598,
+      "mean_D_target": 0.9881954989065965,
+      "mean_Dhat_hard": 1.0007346573469875
+    },
+    "ACC-min": {
+      "loss_tau0.05": 0.004475134618484544,
+      "loss_hard": 0.0058024739224902516,
+      "n_clamped": 0,
+      "mean_Dhat_soft_minus_hard": 0.016839529744870033,
+      "max_abs_Dhat_soft_minus_hard": 0.07108820333218957,
+      "mean_D_target": 1.1579459432816144,
+      "mean_Dhat_hard": 1.1225307065912598
+    },
+    "ACC-max": {
+      "loss_tau0.05": 0.00507515946575128,
+      "loss_hard": 0.005597168731519783,
+      "n_clamped": 0,
+      "mean_Dhat_soft_minus_hard": 0.019734184622654333,
+      "max_abs_Dhat_soft_minus_hard": 0.024733872778568644,
+      "mean_D_target": 1.0448941892148473,
+      "mean_Dhat_hard": 1.0275822089278412
+    }
+  }
+}

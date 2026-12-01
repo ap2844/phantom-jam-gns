@@ -1,0 +1,53 @@
+# External datasets in the openACC generic layout (written by phantomjam.load_external from
+# Data/raw/<name>/ to Data/processed/<name>/converted/). Kept apart from Configs/campaigns.toml so
+# that the registered and amended (v1 to v3) analyses, which read that file, are unchanged.
+# Used by phantomjam.audit_campaign, phantomjam.load_campaign and phantomjam.events_v4
+# (--campaigns Configs/campaigns_external.toml). Sources and conversion: Configs/datasets.toml.
+# Licences: Docs/data_audit_<name>.md.
+
+[exclusion_rules]
+# The registered whole-campaign rules (prereg 1.1), recorded by the audit for information only;
+# amendment 1 (A2) per-pair rules decide inclusion, with the per-dataset rules of amendment 3 (A10).
+require_gap_column = true
+require_per_car_speed = true
+min_followers = 3
+min_gap_dv_correlation = 0.99
+corr_min_follower_speed = 1.0
+
+# Pair-table consistency tolerance (amendment 3, A10): the AstaZero rules of Configs/data.toml, except
+# that |s-dot - dv| may reach the same multiple of the sensor's typical gap-rate error as on AstaZero:
+# threshold = 0.2 m/s x (median gap-check RMSE of the dataset's pairs with r >= 0.99 / AstaZero's
+# 0.0204 m/s), never below 0.2, rounded to 0.01 (Results/stats/<name>/audit.json). Fixed before any
+# event on these datasets.
+
+[campaign.uga_ev]
+loader = "generic"
+raw_dir = "Data/processed/uga_ev/converted"
+pairs = "Data/processed/uga_ev/pairs.parquet"
+drop_report = "Results/stats/uga_ev/drop_report.json"
+consistency_threshold = 0.88          # median RMSE 0.0893 m/s
+setting_map = { Longest = "max", Shortest = "min" }
+
+[campaign.cats_acc]
+loader = "generic"
+raw_dir = "Data/processed/cats_acc/converted"
+pairs = "Data/processed/cats_acc/pairs.parquet"
+drop_report = "Results/stats/cats_acc/drop_report.json"
+consistency_threshold = 0.65          # median RMSE 0.0661 m/s
+setting_map = { min = "min", mid = "mid", max = "max" }
+
+[campaign.cats_platoon]
+loader = "generic"
+raw_dir = "Data/processed/cats_platoon/converted"
+pairs = "Data/processed/cats_platoon/pairs.parquet"
+drop_report = "Results/stats/cats_platoon/drop_report.json"
+consistency_threshold = 0.57          # median RMSE 0.0581 m/s
+setting_map = { min = "min" }
+
+[campaign.carma1]
+loader = "generic"
+raw_dir = "Data/processed/carma1/converted"
+pairs = "Data/processed/carma1/pairs.parquet"
+drop_report = "Results/stats/carma1/drop_report.json"
+consistency_threshold = 1.32          # median RMSE 0.1345 m/s
+setting_map = { min = "min" }

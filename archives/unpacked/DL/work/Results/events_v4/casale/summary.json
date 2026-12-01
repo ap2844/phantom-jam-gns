@@ -1,0 +1,350 @@
+{
+ "campaign": "casale",
+ "slowdowns": {
+  "recovering": 48,
+  "non_recovering_held": 6,
+  "truncated": 5
+ },
+ "events_after_merge": 17,
+ "events_by_status": {
+  "needs_dropped_sample": 15,
+  "analysed": 1,
+  "truncated": 1
+ },
+ "merged": {
+  "events_with_merge": 10,
+  "slowdowns_absorbed": 37,
+  "longest_window_s": 427.70000000000005,
+  "longest_window_event": "2020-10-27_part7_v2e002"
+ },
+ "analysed_events": 1,
+ "pairs": 1,
+ "no_label": {},
+ "no_label_by_position": [],
+ "with_D": 1,
+ "not_scored_prefall_below_2": 0,
+ "foll_not_recovered": 1,
+ "foll_min_in_last_5s": 0,
+ "events_by_type_split": [
+  {
+   "controller_type": "ACC-min",
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "pairs_by_type_position_split": [
+  {
+   "controller_type": "ACC-min",
+   "position": 2,
+   "split": "test",
+   "n": 1
+  }
+ ],
+ "labels": {
+  "1.05": {
+   "overall": {
+    "grows": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 1
+    }
+   ]
+  },
+  "1.02": {
+   "overall": {
+    "grows": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 1
+    }
+   ]
+  },
+  "1.0": {
+   "overall": {
+    "grows": 1
+   },
+   "by_type_split": [
+    {
+     "controller_type": "ACC-min",
+     "split": "test",
+     "cls": "grows",
+     "n": 1
+    }
+   ],
+   "by_position": [
+    {
+     "position": 2,
+     "cls": "grows",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "small_type_rule_test": {
+  "ACC-min": {
+   "grow_pairs": 1,
+   "die_pairs": 0,
+   "grow_events": 1,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "analysis": "amended analysis (3) (Docs/prereg_amendment_3.md (commit 79e9d06))",
+ "data_quality": {
+  "campaign": "casale",
+  "n_files": 9,
+  "files_excluded_negative_r": 0,
+  "files_with_a_passing_pair": 9,
+  "pairs": 9,
+  "pairs_passing": 9,
+  "pairs_failing_r": 0,
+  "pairs_in_excluded_files": 0,
+  "passes": true,
+  "fails": []
+ },
+ "analysed_by_window_rule": {
+  "mixed": 1
+ },
+ "mixed_type_events": 0,
+ "scoring_units": 1,
+ "by_type_setting": [
+  {
+   "family": "ACC",
+   "setting": "min",
+   "split": "test",
+   "controller_types": "ACC-min",
+   "units": 1,
+   "events": 1,
+   "pairs": 1,
+   "with_D": 1,
+   "scored": 1,
+   "1.05": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.02": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.0": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "1.05_excl_last5": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "foll_min_in_last_5s": 0
+  }
+ ],
+ "pairs_by_window_rule": {
+  "mixed": 1
+ },
+ "dip_rule": "R2",
+ "next_slowdown_boundary": true,
+ "floor_mps": 0.75,
+ "dataset_kind": "openACC",
+ "labels_type_setting": {
+  "all": [
+   {
+    "family": "ACC",
+    "setting": "min",
+    "events": 1,
+    "pairs_with_D": 1,
+    "scored": 1,
+    "1.05": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.02": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.0": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "foll_min_in_last_5s": 0
+   }
+  ],
+  "test": [
+   {
+    "family": "ACC",
+    "setting": "min",
+    "events": 1,
+    "pairs_with_D": 1,
+    "scored": 1,
+    "1.05": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.02": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.0": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "1.05_excl_last5": {
+     "grows": 1,
+     "dies": 0,
+     "dead_band": 0
+    },
+    "foll_min_in_last_5s": 0
+   }
+  ]
+ },
+ "small_type_rule": {
+  "test_pooled": {
+   "grow_pairs": 1,
+   "die_pairs": 0,
+   "grow_events": 1,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "test_by_type": {
+   "ACC-min": {
+    "grow_pairs": 1,
+    "die_pairs": 0,
+    "grow_events": 1,
+    "die_events": 0,
+    "judged": false,
+    "wide_interval": false
+   }
+  },
+  "all_pooled": {
+   "grow_pairs": 1,
+   "die_pairs": 0,
+   "grow_events": 1,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "all_by_type": {
+   "ACC-min": {
+    "grow_pairs": 1,
+    "die_pairs": 0,
+    "grow_events": 1,
+    "die_events": 0,
+    "judged": false,
+    "wide_interval": false
+   }
+  },
+  "test_pooled_excl_last5": {
+   "grow_pairs": 1,
+   "die_pairs": 0,
+   "grow_events": 1,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  },
+  "test_pooled_excl_w1": {
+   "grow_pairs": 1,
+   "die_pairs": 0,
+   "grow_events": 1,
+   "die_events": 0,
+   "judged": false,
+   "wide_interval": false
+  }
+ },
+ "D_distribution": {
+  "all": {
+   "ACC-min": {
+    "n": 1,
+    "min": 1.0572,
+    "p10": 1.0572,
+    "p25": 1.0572,
+    "median": 1.0572,
+    "p75": 1.0572,
+    "p90": 1.0572,
+    "max": 1.0572
+   }
+  },
+  "test": {
+   "ACC-min": {
+    "n": 1,
+    "min": 1.0572,
+    "p10": 1.0572,
+    "p25": 1.0572,
+    "median": 1.0572,
+    "p75": 1.0572,
+    "p90": 1.0572,
+    "max": 1.0572
+   }
+  }
+ },
+ "by_type": {
+  "ACC-min": {
+   "pairs": 1,
+   "with_D": 1,
+   "no_label": {},
+   "floor_removed_by_position": {},
+   "search_end": {
+    "cap": 1
+   },
+   "follower_truncated_by_end": {},
+   "low_point_last5": 0,
+   "w1_flagged": 0,
+   "labels_105": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   },
+   "labels_105_excl_w1": {
+    "grows": 1,
+    "dies": 0,
+    "dead_band": 0
+   }
+  }
+ },
+ "label_changes_105": {
+  "ACC-min": {
+   "grows->grows": 1
+  }
+ },
+ "label_change_pairs": [],
+ "pass2_population": {
+  "pairs": 1,
+  "events": 1
+ }
+}

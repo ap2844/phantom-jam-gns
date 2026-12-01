@@ -1,0 +1,162 @@
+{
+  "equal_budget": {
+    "analysis": "amended analysis (3), equal-budget repair",
+    "registered_runs_expected": 95,
+    "runs_completed": 95,
+    "runs_rejected_noncompliant": 0,
+    "conditions_by_seed": [
+      {
+        "seed": 0,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 1,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 2,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 3,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 4,
+        "complete": true,
+        "both_conditions": true
+      }
+    ],
+    "success_by_common_eta": {
+      "3.5": {
+        "successful_seeds": [],
+        "n": 0
+      },
+      "5.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "7.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      }
+    },
+    "pass2": true,
+    "status": "complete",
+    "n_equal_budget_completed": 95,
+    "partial_alpha": 0.5,
+    "partial_status": "exploratory preselected alpha, not test-tuned",
+    "device": [
+      "cpu"
+    ],
+    "final_epoch_sensitivity": {
+      "role": "supplementary fixed-final checkpoint; never replaces primary validation selection",
+      "success_by_common_eta": {
+        "3.5": {
+          "successful_seeds": [],
+          "n": 0
+        },
+        "5.0": {
+          "successful_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n": 5
+        },
+        "7.0": {
+          "successful_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n": 5
+        }
+      },
+      "pass2": true
+    }
+  },
+  "pilot_for_comparison_only": {
+    "analysis": "amended analysis (3)",
+    "registered_runs_expected": 95,
+    "runs_completed": 95,
+    "conditions_by_seed": [
+      {
+        "seed": 0,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 1,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 2,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 3,
+        "complete": true,
+        "both_conditions": true
+      },
+      {
+        "seed": 4,
+        "complete": true,
+        "both_conditions": true
+      }
+    ],
+    "success_by_common_eta": {
+      "3.5": {
+        "successful_seeds": [],
+        "n": 0
+      },
+      "5.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      },
+      "7.0": {
+        "successful_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5
+      }
+    },
+    "pass2": true,
+    "status": "complete",
+    "partial_alpha": 0.5,
+    "partial_status": "exploratory preselected alpha, not test-tuned"
+  },
+  "provenance": "equal_budget is authoritative; pilot is early-stopped and non-compliant"
+}

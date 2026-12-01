@@ -1,0 +1,306 @@
+{
+  "selected": {
+    "eligible": 84,
+    "common_valid": 84,
+    "common_valid_contact_free": 81,
+    "contact_free_effect": -0.1078003798334168,
+    "n_events": 21,
+    "n_runs": 4,
+    "n_days": 2,
+    "runs": [
+      {
+        "run_id": "2019-07-04_platoon10",
+        "units": 16,
+        "events": 4,
+        "days": 1,
+        "difference": -0.018349379313752454
+      },
+      {
+        "run_id": "2019-07-04_platoon4",
+        "units": 8,
+        "events": 2,
+        "days": 1,
+        "difference": -0.06782852967984751
+      },
+      {
+        "run_id": "2019-07-04_platoon9",
+        "units": 16,
+        "events": 4,
+        "days": 1,
+        "difference": -0.0925274688618265
+      },
+      {
+        "run_id": "2019-07-05_platoon1",
+        "units": 44,
+        "events": 11,
+        "days": 1,
+        "difference": -0.14934692550563444
+      }
+    ],
+    "seeds": [
+      {
+        "seed": 0,
+        "pooled_pair_weighted_effect": -0.112982456864189,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.036291106810529765,
+          -0.06652307039183805,
+          -0.09007617793450465,
+          -0.15764693767128685
+        ]
+      },
+      {
+        "seed": 1,
+        "pooled_pair_weighted_effect": -0.11070315832892964,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.03465743584376205,
+          -0.09787530120034264,
+          -0.08961663698373398,
+          -0.14835631192698667
+        ]
+      },
+      {
+        "seed": 2,
+        "pooled_pair_weighted_effect": -0.09849553650671733,
+        "n_runs_strictly_negative": 3,
+        "effect_by_run": [
+          0.004256559777006855,
+          -0.03439781260876741,
+          -0.09360835692666655,
+          -0.14929122298408098
+        ]
+      },
+      {
+        "seed": 3,
+        "pooled_pair_weighted_effect": -0.10468275273628522,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.004750188745298915,
+          -0.09174672998651309,
+          -0.0896380728642513,
+          -0.14884466373188754
+        ]
+      },
+      {
+        "seed": 4,
+        "pooled_pair_weighted_effect": -0.10217910333149541,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.020304724946178777,
+          -0.0485997342117761,
+          -0.09969809959997616,
+          -0.14259549121393011
+        ]
+      }
+    ],
+    "paired_pair_weighted_run_swap": {
+      "observed": -0.10580860155352333,
+      "n_units": 4,
+      "null_draws": 16,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.125,
+      "smallest_possible_two_sided_p": 0.125
+    },
+    "paired_equal_run_weight_swap": {
+      "observed": -0.08201307584026522,
+      "n_units": 4,
+      "null_draws": 16,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.125,
+      "smallest_possible_two_sided_p": 0.125
+    },
+    "paired_day_swap_sensitivity": {
+      "observed": -0.10580860155352333,
+      "n_units": 2,
+      "null_draws": 4,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.5,
+      "smallest_possible_two_sided_p": 0.5
+    },
+    "pair_weighted_run_resampling_sensitivity": {
+      "ordered_draws": 256,
+      "percentile_95_range": [
+        -0.14320428154414172,
+        -0.03484242943578414
+      ],
+      "centered_tail_count": 0,
+      "null_centered_empirical_tail_fraction": 0.0,
+      "centered_support": [
+        -0.043538323952111116,
+        0.08745922223977087
+      ]
+    },
+    "equal_run_weight_resampling_sensitivity": {
+      "ordered_draws": 256,
+      "percentile_95_range": [
+        -0.12896732654918772,
+        -0.03689390170077096
+      ],
+      "centered_tail_count": 0,
+      "null_centered_empirical_tail_fraction": 0.0,
+      "centered_support": [
+        -0.06733384966536922,
+        0.06366369652651277
+      ]
+    },
+    "pair_weighted_leave_one_run_out": {
+      "2019-07-04_platoon10": -0.12638724208052823,
+      "2019-07-04_platoon4": -0.10980650385601552,
+      "2019-07-04_platoon9": -0.10893357395156965,
+      "2019-07-05_platoon1": -0.05791644520620108
+    }
+  },
+  "epoch_100": {
+    "eligible": 84,
+    "common_valid": 84,
+    "common_valid_contact_free": 82,
+    "contact_free_effect": -0.039946413727006934,
+    "n_events": 21,
+    "n_runs": 4,
+    "n_days": 2,
+    "runs": [
+      {
+        "run_id": "2019-07-04_platoon10",
+        "units": 16,
+        "events": 4,
+        "days": 1,
+        "difference": -0.05778322998869388
+      },
+      {
+        "run_id": "2019-07-04_platoon4",
+        "units": 8,
+        "events": 2,
+        "days": 1,
+        "difference": -0.07388375094318096
+      },
+      {
+        "run_id": "2019-07-04_platoon9",
+        "units": 16,
+        "events": 4,
+        "days": 1,
+        "difference": -0.047434540356217816
+      },
+      {
+        "run_id": "2019-07-05_platoon1",
+        "units": 44,
+        "events": 11,
+        "days": 1,
+        "difference": -0.025541104003710843
+      }
+    ],
+    "seeds": [
+      {
+        "seed": 0,
+        "pooled_pair_weighted_effect": -0.029095434573004817,
+        "n_runs_strictly_negative": 3,
+        "effect_by_run": [
+          0.007049304286351192,
+          -0.0920491335566356,
+          -0.03757068493150244,
+          -0.027710939667202273
+        ]
+      },
+      {
+        "seed": 1,
+        "pooled_pair_weighted_effect": -0.056539744821193165,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.14266803131051797,
+          -0.09648640785535922,
+          -0.04209440264145239,
+          -0.023210189975132436
+        ]
+      },
+      {
+        "seed": 2,
+        "pooled_pair_weighted_effect": -0.02038285743464648,
+        "n_runs_strictly_negative": 3,
+        "effect_by_run": [
+          0.004581638906033025,
+          -0.02224605969141434,
+          -0.036067065784441826,
+          -0.02341874356646474
+        ]
+      },
+      {
+        "seed": 3,
+        "pooled_pair_weighted_effect": -0.0534944548082603,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.07991019080872896,
+          -0.0991591428245229,
+          -0.056904120744244106,
+          -0.03434618355568441
+        ]
+      },
+      {
+        "seed": 4,
+        "pooled_pair_weighted_effect": -0.04277101486452104,
+        "n_runs_strictly_negative": 4,
+        "effect_by_run": [
+          -0.07796887101660649,
+          -0.05947801078797256,
+          -0.06453642767944837,
+          -0.019019463254070678
+        ]
+      }
+    ],
+    "paired_pair_weighted_run_swap": {
+      "observed": -0.04045670130032514,
+      "n_units": 4,
+      "null_draws": 16,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.125,
+      "smallest_possible_two_sided_p": 0.125
+    },
+    "paired_equal_run_weight_swap": {
+      "observed": -0.05116065632295087,
+      "n_units": 4,
+      "null_draws": 16,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.125,
+      "smallest_possible_two_sided_p": 0.125
+    },
+    "paired_day_swap_sensitivity": {
+      "observed": -0.04045670130032514,
+      "n_units": 2,
+      "null_draws": 4,
+      "as_or_more_extreme": 2,
+      "two_sided_p": 0.5,
+      "smallest_possible_two_sided_p": 0.5
+    },
+    "pair_weighted_run_resampling_sensitivity": {
+      "ordered_draws": 256,
+      "percentile_95_range": [
+        -0.0633040667083957,
+        -0.02830354097168056
+      ],
+      "centered_tail_count": 0,
+      "null_centered_empirical_tail_fraction": 0.0,
+      "centered_support": [
+        -0.03342704964285582,
+        0.014915597296614302
+      ]
+    },
+    "equal_run_weight_resampling_sensitivity": {
+      "ordered_draws": 256,
+      "percentile_95_range": [
+        -0.06727144829644018,
+        -0.0336016354999566
+      ],
+      "centered_tail_count": 0,
+      "null_centered_empirical_tail_fraction": 0.0,
+      "centered_support": [
+        -0.02272309462023009,
+        0.02561955231924003
+      ]
+    },
+    "pair_weighted_leave_one_run_out": {
+      "2019-07-04_platoon10": -0.03637987102070897,
+      "2019-07-04_platoon4": -0.036938064495814,
+      "2019-07-04_platoon9": -0.03881485681658569,
+      "2019-07-05_platoon1": -0.05686385832660088
+    }
+  }
+}

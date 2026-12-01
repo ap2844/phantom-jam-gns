@@ -1,0 +1,71 @@
+{
+  "config_id": "U-ft-x4",
+  "controller": "ACC-min",
+  "vehicle": null,
+  "seed": 1,
+  "config": {
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 4096,
+    "grad_clip": 10.0,
+    "acc_weight": 1.0,
+    "rollout_weight": 1.0,
+    "horizon": 80,
+    "warmup": 30,
+    "rollout_segments": 256,
+    "steps_per_epoch": 1200,
+    "max_epochs": 30,
+    "patience": 5,
+    "dtype": "float32",
+    "weights": "unconstrained",
+    "model": "u-ft",
+    "parent": "U-roll",
+    "include_parent": true,
+    "controllers": [
+      "human",
+      "ACC-min",
+      "ACC-max"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "id": "U-ft-x4"
+  },
+  "code_sha256": {
+    "combined": "1d7dd3f64f35bfc762551ee6ab1ad44f197bc966b09c72ecd6f7c4cfac6fef90",
+    "files": {
+      "__init__.py": "221d3a4957ca4ecad0651bd281d5bf8c0e0e0d6ce3d23e3741a347fa4e26e1fe",
+      "common.py": "ecfadfccd2612d20a303079d96daf3ce46017457408a0b68ba9000f6d1933798",
+      "cv.py": "dfbf74c66f61fcef1f01ff2a50ddda57084958c3997b853f6917e128f690ff42",
+      "emb.py": "cedc0e3d5d73b50e5d4381ddb15432efb9c54e4609783e0cc7390ce038318088",
+      "evaluate.py": "c06a57515830ac01dfe2be4a100b783b33dbfc372be08f847cf49acc39999f10",
+      "models.py": "82fe7039ca988818484ad0a5c7517a3d3e016079913af42580f607f9c0ed9f1e",
+      "sweep.py": "e91537e5675cf706bf7fd19de9f65d0f96fb51c117859a340ed23540492dc7eb",
+      "timing.py": "0adc7a5f66e841179a026b2ee25614671629aa248374c4d3649b34fda74ceddb",
+      "train.py": "db32c584032314515e3f9947c984f7b7a16425ebcd7918db38caf13906fb4db4"
+    }
+  },
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "wall_time_s": 417.398250579834,
+  "epochs_run": 5,
+  "best_epoch": 0,
+  "best_val_loss": 0.07886764593422413,
+  "stopped_early": true,
+  "numpy_version": "2.5.4",
+  "blas_threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "n_params": 4481,
+  "dtype": "float32",
+  "train_rows": 224014,
+  "val_rows": 37744,
+  "parent_dir": "C:\\Users\\Anvay 4\\Downloads\\DL\\work\\Results\\stage1\\runs\\U-roll\\ACC-min_seed1",
+  "gradient_steps_run": 6000,
+  "gradient_steps_to_best": 0
+}

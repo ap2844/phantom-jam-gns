@@ -1,0 +1,757 @@
+{
+ "config": {
+  "paths": {
+   "raw_dir": "Data/raw/astazero",
+   "pairs": "Data/processed/astazero/pairs.parquet",
+   "drop_report": "Results/stats/drop_report.json"
+  },
+  "sampling": {
+   "dt": 0.1
+  },
+  "gap": {
+   "min": 0.5,
+   "max": 120.0
+  },
+  "savgol": {
+   "window": 11,
+   "polyorder": 2
+  },
+  "consistency": {
+   "threshold": 0.2,
+   "mode": "absolute",
+   "sdot": "savgol",
+   "relative_reference": {
+    "dv_floor": 0.5
+   }
+  },
+  "chunks": {
+   "length_s": 60.0,
+   "min_fragment_s": 60.0,
+   "tail": "merge"
+  }
+ },
+ "files": {
+  "ASta_040719_platoon3.csv": {
+   "run_id": "2019-07-04_platoon3",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Tesla(Model3)",
+     "BMW(X5)",
+     "Audi(A6)",
+     "Mercedes(AClass)"
+    ],
+    "n_vehicles": 5,
+    "acc": 0,
+    "distance_setting": "none"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "human",
+     "rows_total": 15770,
+     "dropped_gap_range": 96,
+     "dropped_consistency": 31,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 15643,
+     "segments_kept": 7,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "human",
+     "rows_total": 15770,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 15770,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "human",
+     "rows_total": 15770,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 4,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 15766,
+     "segments_kept": 2,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "human",
+     "rows_total": 15770,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 5,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 15765,
+     "segments_kept": 2,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon4.csv": {
+   "run_id": "2019-07-04_platoon4",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Tesla(Model3)",
+     "BMW(X5)",
+     "Audi(A6)",
+     "Mercedes(AClass)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "max"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-max",
+     "rows_total": 12293,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12293,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-max",
+     "rows_total": 12293,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12293,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-max",
+     "rows_total": 12293,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12293,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-max",
+     "rows_total": 12293,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12293,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon5.csv": {
+   "run_id": "2019-07-04_platoon5",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Audi(A6)",
+     "BMW(X5)",
+     "Mercedes(AClass)",
+     "Tesla(Model3)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 12470,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 17,
+     "dropped_short_fragment": 175,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12278,
+     "segments_kept": 3,
+     "short_fragments": 1,
+     "short_fragment_time_s": 17.5
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 12470,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12470,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 12470,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12470,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 12470,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 8,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12462,
+     "segments_kept": 2,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon6.csv": {
+   "run_id": "2019-07-04_platoon6",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Audi(A6)",
+     "BMW(X5)",
+     "Mercedes(AClass)",
+     "Tesla(Model3)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 11757,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 3,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 11754,
+     "segments_kept": 2,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 11757,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 11757,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 11757,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 11757,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 11757,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 11757,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon7.csv": {
+   "run_id": "2019-07-04_platoon7",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Tesla(Model3)",
+     "BMW(X5)",
+     "Audi(A6)",
+     "Mercedes(AClass)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 9227,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9227,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 9227,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9227,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 9227,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9227,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 9227,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9227,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon8.csv": {
+   "run_id": "2019-07-04_platoon8",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Tesla(Model3)",
+     "BMW(X5)",
+     "Audi(A6)",
+     "Mercedes(AClass)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 9436,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9436,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 9436,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9436,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 9436,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9436,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 9436,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9436,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon9.csv": {
+   "run_id": "2019-07-04_platoon9",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Tesla(Model3)",
+     "BMW(X5)",
+     "Audi(A6)",
+     "Mercedes(AClass)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 9055,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9055,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 9055,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9055,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 9055,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9055,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 9055,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 9055,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_040719_platoon10.csv": {
+   "run_id": "2019-07-04_platoon10",
+   "meta": {
+    "date": "2019-07-04",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Audi(A6)",
+     "BMW(X5)",
+     "Mercedes(AClass)",
+     "Tesla(Model3)"
+    ],
+    "n_vehicles": 5,
+    "acc": 0,
+    "distance_setting": "none"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "human",
+     "rows_total": 12433,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 18,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12415,
+     "segments_kept": 3,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "human",
+     "rows_total": 12433,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12433,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "human",
+     "rows_total": 12433,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12433,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "human",
+     "rows_total": 12433,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 12433,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_050719_platoon1.csv": {
+   "run_id": "2019-07-05_platoon1",
+   "meta": {
+    "date": "2019-07-05",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Mercedes(AClass)",
+     "BMW(X5)",
+     "Tesla(Model3)",
+     "Audi(A6)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 19840,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 21,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 19819,
+     "segments_kept": 3,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 19840,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 19840,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 19840,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 19840,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 19840,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 19840,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  },
+  "ASta_050719_platoon2.csv": {
+   "run_id": "2019-07-05_platoon2",
+   "meta": {
+    "date": "2019-07-05",
+    "vehicle_order": [
+     "Audi(A8)",
+     "Mercedes(AClass)",
+     "BMW(X5)",
+     "Tesla(Model3)",
+     "Audi(A6)"
+    ],
+    "n_vehicles": 5,
+    "acc": 1,
+    "distance_setting": "min"
+   },
+   "pairs": {
+    "position2": {
+     "controller_type": "ACC-min",
+     "rows_total": 22635,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 24,
+     "dropped_short_fragment": 114,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 22497,
+     "segments_kept": 4,
+     "short_fragments": 1,
+     "short_fragment_time_s": 11.4
+    },
+    "position3": {
+     "controller_type": "ACC-min",
+     "rows_total": 22635,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 22635,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position4": {
+     "controller_type": "ACC-min",
+     "rows_total": 22635,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 1,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 22634,
+     "segments_kept": 2,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    },
+    "position5": {
+     "controller_type": "ACC-min",
+     "rows_total": 22635,
+     "dropped_gap_range": 0,
+     "dropped_consistency": 0,
+     "dropped_short_fragment": 0,
+     "dropped_chunk_tail": 0,
+     "rows_kept": 22635,
+     "segments_kept": 1,
+     "short_fragments": 0,
+     "short_fragment_time_s": 0.0
+    }
+   }
+  }
+ },
+ "consistency_variants": {
+  "ASta_040719_platoon3.csv": {
+   "savgol_relative": 0.004588466912231678,
+   "savgol_absolute": 0.0006350819255683983,
+   "diff_relative": 0.006207925822431093,
+   "diff_absolute": 0.0010637622253270671
+  },
+  "ASta_040719_platoon4.csv": {
+   "savgol_relative": 0.0005084194256894167,
+   "savgol_absolute": 0.0,
+   "diff_relative": 0.0009151549662409502,
+   "diff_absolute": 4.067355405515334e-05
+  },
+  "ASta_040719_platoon5.csv": {
+   "savgol_relative": 0.003007217321571772,
+   "savgol_absolute": 0.0005012028869286287,
+   "diff_relative": 0.0036888532477947072,
+   "diff_absolute": 0.0010425020048115477
+  },
+  "ASta_040719_platoon6.csv": {
+   "savgol_relative": 0.0007867653312919963,
+   "savgol_absolute": 6.379178361826996e-05,
+   "diff_relative": 0.0011269881772561028,
+   "diff_absolute": 0.00021263927872756656
+  },
+  "ASta_040719_platoon7.csv": {
+   "savgol_relative": 0.0005147935406957841,
+   "savgol_absolute": 0.0,
+   "diff_relative": 0.0005960767313319606,
+   "diff_absolute": 0.0
+  },
+  "ASta_040719_platoon8.csv": {
+   "savgol_relative": 0.001722128020347605,
+   "savgol_absolute": 0.0,
+   "diff_relative": 0.0018016108520559559,
+   "diff_absolute": 0.0
+  },
+  "ASta_040719_platoon9.csv": {
+   "savgol_relative": 0.0004969630038652678,
+   "savgol_absolute": 0.0,
+   "diff_relative": 0.000717835450027609,
+   "diff_absolute": 0.0
+  },
+  "ASta_040719_platoon10.csv": {
+   "savgol_relative": 0.0010254966621089038,
+   "savgol_absolute": 0.0003619399983913778,
+   "diff_relative": 0.0007037722190943457,
+   "diff_absolute": 0.00032172444301455805
+  },
+  "ASta_050719_platoon1.csv": {
+   "savgol_relative": 0.001171875,
+   "savgol_absolute": 0.000264616935483871,
+   "diff_relative": 0.0014490927419354839,
+   "diff_absolute": 0.0005040322580645161
+  },
+  "ASta_050719_platoon2.csv": {
+   "savgol_relative": 0.0013916500994035786,
+   "savgol_absolute": 0.000276121051468964,
+   "diff_relative": 0.0015904572564612327,
+   "diff_absolute": 0.0004859730505853766
+  }
+ }
+}

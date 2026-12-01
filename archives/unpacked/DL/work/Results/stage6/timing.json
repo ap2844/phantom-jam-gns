@@ -1,0 +1,24 @@
+{
+  "note": "single process, 1 BLAS thread, 300 steps + validation; measured while the Stage-5 pipeline may be running (inflated)",
+  "controller": "human",
+  "seconds_per_epoch": {
+    "V-roll": {
+      "epoch_seconds": 11.841171700001723,
+      "fit_wall_incl_setup": 11.920525199999247,
+      "per": "vehicle net (Audi(A6)); x4 per type",
+      "n_params_per_net": 4481
+    },
+    "V-emb": {
+      "epoch_seconds": 11.74769219999871,
+      "fit_wall_incl_setup": 11.93808259999787,
+      "per": "controller net",
+      "n_params_per_net": 4737
+    },
+    "V-ft": {
+      "epoch_seconds": 11.709028299999773,
+      "fit_wall_incl_setup": 11.813082000000577,
+      "per": "vehicle net (Audi(A6)); x4 per type",
+      "n_params_per_net": 4481
+    }
+  }
+}

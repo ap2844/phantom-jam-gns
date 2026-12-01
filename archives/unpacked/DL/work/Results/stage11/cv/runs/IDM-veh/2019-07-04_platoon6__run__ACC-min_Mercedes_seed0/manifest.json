@@ -1,0 +1,52 @@
+{
+  "parameters": [
+    44.09291198528428,
+    0.887677755359265,
+    4.350257893735895,
+    1.5719133492713293,
+    4.9716522449386895
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.48312465466334303,
+  "n_train_rows": 44194,
+  "n_chunks": 70,
+  "seconds": 3.1875342999992426,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 21,
+  "evaluations": 1650,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "ACC-min",
+  "key": [
+    "Mercedes(AClass)",
+    null
+  ],
+  "cv_fold": "2019-07-04_platoon6",
+  "cv_kind": "run",
+  "cv_sub": "run",
+  "held_out_event_ids": [
+    "2019-07-04_platoon6_v2e001",
+    "2019-07-04_platoon6_v2e002",
+    "2019-07-04_platoon6_v2e003",
+    "2019-07-04_platoon6_v2e004",
+    "2019-07-04_platoon6_v2e005"
+  ],
+  "validation_source": "configured validation split",
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 37744
+}

@@ -1,0 +1,62 @@
+{
+  "parameters": [
+    44.37517836848847,
+    0.7320600761132414,
+    5.418139899825676,
+    1.6584006632134443,
+    4.969376917462479
+  ],
+  "parameter_names": [
+    "v0_mps",
+    "T_s",
+    "s0_m",
+    "a_mps2",
+    "b_mps2"
+  ],
+  "train_speed_rmse": 0.6311708950986006,
+  "n_train_rows": 33454,
+  "n_chunks": 54,
+  "seconds": 2.3478105000103824,
+  "converged": true,
+  "message": "converged (population energy std <= tol * |mean|)",
+  "generations": 20,
+  "evaluations": 1575,
+  "optimizer_seed": 0,
+  "polish": false,
+  "at_bound": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "config_id": "IDM-veh",
+  "controller": "ACC-min",
+  "key": [
+    "BMW(X5)",
+    null
+  ],
+  "cv_fold": "2019-07-05_platoon2",
+  "cv_kind": "run",
+  "cv_sub": "run",
+  "held_out_event_ids": [
+    "2019-07-05_platoon2_v2e001",
+    "2019-07-05_platoon2_v2e002",
+    "2019-07-05_platoon2_v2e003",
+    "2019-07-05_platoon2_v2e004",
+    "2019-07-05_platoon2_v2e005",
+    "2019-07-05_platoon2_v2e006",
+    "2019-07-05_platoon2_v2e008",
+    "2019-07-05_platoon2_v2e009",
+    "2019-07-05_platoon2_v2e010",
+    "2019-07-05_platoon2_v2e011",
+    "2019-07-05_platoon2_v2e012",
+    "2019-07-05_platoon2_v2e013",
+    "2019-07-05_platoon2_v2e015",
+    "2019-07-05_platoon2_v2e016",
+    "2019-07-05_platoon2_v2e017"
+  ],
+  "validation_source": "configured validation split",
+  "pairs_parquet_sha256": "c9cf076cbe37bd568fe83f813ee9ab45a29f1a5ab31e1b10d9b06071169fb44b",
+  "n_val_rows": 37744
+}

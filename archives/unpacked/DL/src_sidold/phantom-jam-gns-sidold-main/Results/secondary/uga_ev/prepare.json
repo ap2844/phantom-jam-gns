@@ -1,0 +1,56 @@
+{
+  "dataset": "uga_ev",
+  "analysis": "secondary only; never pooled with AstaZero",
+  "status": "blocked",
+  "steps": [
+    {
+      "step": "download",
+      "command": [
+        "/home/siddharth.singh.ug24/envs/hpc/bin/python",
+        "-m",
+        "phantomjam.download_external",
+        "--dataset",
+        "uga_ev"
+      ],
+      "log": "/home/siddharth.singh.ug24/phantom-jam-gns/Results/secondary/uga_ev/logs/download.log",
+      "status": "blocked",
+      "exit_code": 1,
+      "seconds": 10.478086665971205,
+      "error": "download exited 1; see /home/siddharth.singh.ug24/phantom-jam-gns/Results/secondary/uga_ev/logs/download.log",
+      "tail": [
+        "    res = sess.get(url, verify=verify, timeout=timeout)",
+        "  File \"/home/siddharth.singh.ug24/envs/hpc/lib/python3.13/site-packages/requests/sessions.py\", line 671, in get",
+        "    return self.request(\"GET\", url, params=params, **kwargs)",
+        "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/siddharth.singh.ug24/envs/hpc/lib/python3.13/site-packages/requests/sessions.py\", line 651, in request",
+        "    resp = self.send(prep, **send_kwargs)",
+        "  File \"/home/siddharth.singh.ug24/envs/hpc/lib/python3.13/site-packages/requests/sessions.py\", line 784, in send",
+        "    r = adapter.send(request, **kwargs)",
+        "  File \"/home/siddharth.singh.ug24/envs/hpc/lib/python3.13/site-packages/requests/adapters.py\", line 729, in send",
+        "    raise ConnectionError(e, request=request)",
+        "requests.exceptions.ConnectionError: HTTPSConnectionPool(host='drive.google.com', port=443): Max retries exceeded with url: /embeddedfolderview?id=18L-EAKB0W2g7jJbiFH8zRxq0K0Toa28y (Caused by NameResolutionError(\"HTTPSConnection(host='drive.google.com', port=443): Failed to resolve 'drive.google.com' ([Errno -2] Name or service not known)\"))",
+        "== uga_ev -> /home/siddharth.singh.ug24/phantom-jam-gns/Data/raw/uga_ev"
+      ]
+    }
+  ],
+  "other_datasets": {
+    "cats_acc": {
+      "source": "Results/events_v4/cats_acc/summary.json",
+      "source_kind": "existing frozen audit, not newly downloaded or evaluated",
+      "analysed_events": 0,
+      "valid_D_pairs": null,
+      "reason": "No usable frozen events"
+    },
+    "carma1": {
+      "source": "Results/events_v4/carma1/summary.json",
+      "source_kind": "existing frozen audit, not newly downloaded or evaluated",
+      "analysed_events": 3,
+      "valid_D_pairs": 5,
+      "reason": "No held-out test pairs under the frozen time-block split"
+    }
+  },
+  "blocker": "RuntimeError: download exited 1; see /home/siddharth.singh.ug24/phantom-jam-gns/Results/secondary/uga_ev/logs/download.log",
+  "next_action": "Provide an authorised copy of the original UGA rawData archive if public Google Drive access fails. Do not substitute data.",
+  "frozen_summary_files_restored": 6,
+  "reconstructed_summary_byte_differences": []
+}
