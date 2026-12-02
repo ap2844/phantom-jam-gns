@@ -36,12 +36,12 @@ v4 pooled AstaZero test set, 84 pairs, 21 events. Spearman and MAE of D̂ agains
 | B2 short gap | 0.443 (0.316 to 0.567) | same (no replay) | 0.208 | same | none |
 | B3 IDM | 0.771 (0.667 to 0.842) | 0.697 (0.584 to 0.796) | 0.116 | 0.111 | 0.116 |
 | B4 IDM + AR(1), mean of 20 seeds | 0.126 (−0.031 to 0.301) | 0.097 (−0.045 to 0.231) | 0.112 | 0.121 | 0.123 |
-| B5 registered, seed 0 | 0.870 (0.807 to 0.916) | 0.863 (0.812 to 0.907) | 0.044 | 0.041 | 0.070 |
+| B5 registered, seed 0 | 0.869 (0.807 to 0.916) | 0.863 (0.812 to 0.907) | 0.044 | 0.041 | 0.070 |
 | Main model, early run (mean of 5 seeds) | 0.851 (0.768 to 0.910) | 0.832 (0.742 to 0.900) | 0.053 | 0.051 | 0.070 |
 
 ## Consequence
 
-The Pass 1 verdict is **NOT PASSED under both start rules**. The main model's lower bound is above 0 in both, and its point estimate stays below registered Baseline 5 (0.851 against 0.870 with the simulated start, 0.832 against 0.863 with the recorded start). It stays above Baselines 1 to 4 in both.
+The Pass 1 verdict is **NOT PASSED under both start rules**. The main model's lower bound is above 0 in both, and its point estimate stays below registered Baseline 5 (0.851 against 0.869 with the simulated start, 0.832 against 0.863 with the recorded start). It stays above Baselines 1 to 4 in both.
 
 ## A second difference, which does not change D̂
 
