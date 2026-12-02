@@ -1,0 +1,6 @@
+# score() settings. The pass rules themselves live in the prereg, not here.
+threshold = 1.0              # balanced accuracy: predict "grows" when D_hat > threshold
+n_boot = 1000                # resamples of whole events
+ci = 0.95                    # percentile interval
+seed = 0
+strata = ["vehicle", "setting"]   # events are resampled within these (per-event combination)

@@ -1,0 +1,40 @@
+# Event, dip, D and label rules. Fixed by Docs/prereg.md (commit "pre-registration"); never changed after.
+# Rationale: Docs/prereg_rationale.md. Code: phantomjam.events.
+
+[event]                      # Option A, on the platoon leader (car 1) only
+start_window_s = 5.0         # start level = mean leader speed over the 5 s before sample k
+fall_mps = 2.0               # the fall starts at the first k where the speed within the next fall_within_s
+fall_within_s = 10.0         #   reaches start level - fall_mps; that first sample is t_hit
+recover_tol_mps = 1.0        # recovery = first sample after t_hit back within recover_tol_mps of the start level
+recover_within_s = 60.0      #   counted from t_hit; otherwise the slowdown is non-recovering
+# after a recovering event the search resumes at the recovery sample; after a non-recovering one at t_hit + 60 s
+
+[window]
+pre_s = 5.0                  # each car's start level: mean speed over [t_fall - 5 s, t_fall)
+margin_s = 20.0              # each car's dip: lowest speed over [t_fall, t_rec + 20 s] (Checks/c7_search_margin.py)
+merge = "leader_windows"     # windows [t_fall - 5 s, t_rec + 20 s] that overlap become one event; no cap
+
+[pair]
+min_leader_depth_mps = 1.0   # pairs whose direct leader dipped less get no D and no label
+non_recovered_tol_mps = 1.0  # a follower not back within this of its start level by the window end is "not recovered"
+min_in_last_s = 5.0          # ... and one whose minimum falls in the last 5 s of the window is counted too
+min_prefall_speed_mps = 2.0  # pairs with a lower follower mean speed over the pre-fall window are not scored
+
+[labels]
+primary = 1.05
+thresholds = [1.05, 1.02, 1.00]   # grows if D > t, dies if D < 2 - t, dead band otherwise
+
+[small_type]                 # within-type Pass 1 is judged only if the type's test set meets all of these
+min_pairs_per_class = 10     # labelled, scorable pairs at the primary label
+min_events_per_class = 5
+wide_interval_below = 20     # flag only
+
+[makridis]                   # reference counts (Makridis et al. 2020)
+events = [39, 102]           # Table 3 count and Table 2 sum
+growing_by_position = [39, 22, 31, 23]   # positions 2, 3, 4, 5, of 39 events
+growing_pairs = 115
+pairs = 156
+
+[figures]
+n_per_campaign = 6
+seed = 0

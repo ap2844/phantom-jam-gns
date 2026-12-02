@@ -56,3 +56,7 @@ At 1.05, all pairs: human 8 / 9 / 9 (v3 6 / 14 / 6), ACC-max 10 / 3 / 7 (8 / 5 /
 8. **D̂ protocol** under A9 reading 9 is written into `Configs/baselines.toml` (`dip_amended_3`, `dhat_amended_3`, `still_falling_amended_3`) before any D̂ exists.
 
 Sensitivity checks on frozen v4 (report only): `Results/events_v4/sensitivity.md`.
+
+## D̂ start level in the registered v4 replay (added 2 Dec 2026)
+
+The registered v4 replay took the start level of the predicted dip from the recorded speed, while A9 reading 9 puts the simulated speed through the same start window. Both results and the check against the code are in `Docs/deviation_start_level.md`. The simulated start is primary. The Pass 1 verdict is NOT PASSED under both.

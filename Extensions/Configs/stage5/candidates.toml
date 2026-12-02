@@ -1,0 +1,63 @@
+# Stage 5 (Phase B comparators + C3) candidate configurations. NOT RUN. 5 configs x 3 controllers x 5 seeds = 75 fits.
+# Launch: python -m phantomjam.stage5.sweep --config Configs/stage5/candidates.toml --workers 16
+#         python -m phantomjam.stage5.evaluate --config Configs/stage5/candidates.toml --vs-stage1 U-roll
+# New keys: model = "gru"|"lstm" (history_len = L window incl. current sample, hidden = H; persistent state warm-started over the
+# L-1 recorded prehistory samples, rollout with simulated states; one-step acc loss on teacher-forced L-windows from zero state),
+# penalty_kind = "none"|"cf"|"sign", penalty_weight (lambda; 0 = off, bit-identical to Stage 1/2 MLP), penalty_margin (cf m, 0.5),
+# penalty_states (sign: training rows per step, 4096), penalty_n_eq / vmin / vmax (cf: 16 speeds U[5,30]).
+# NOTE (equal budget): batch_size 4096 / 300 steps / 100 epochs / patience 10 as every other config; RNN epochs are ~10x costlier.
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "cf-GRU64"         # 13,313 params, persistent state, L = 30, acc + rollout (w = 1)
+model = "gru"
+weights = "unconstrained"
+hidden = 64
+history_len = 30
+
+[[run]]
+id = "cf-LSTM64"        # 17,729 params
+model = "lstm"
+weights = "unconstrained"
+hidden = 64
+history_len = 30
+
+[[run]]
+id = "cf-MLP-jac"       # U-roll + cf-stability "jacobian" penalty at their weight (1.0), margin 0.5 (cf-intent reimplementation)
+model = "mlp"
+weights = "unconstrained"
+penalty_kind = "cf"
+penalty_weight = 1.0
+penalty_margin = 0.5
+
+[[run]]
+id = "U-roll-soft0.1"   # C3: soft sign penalty, lambda_s = 0.1, 4096 train states per step
+model = "mlp"
+weights = "unconstrained"
+penalty_kind = "sign"
+penalty_weight = 0.1
+penalty_states = 4096
+
+[[run]]
+id = "U-roll-soft1"
+model = "mlp"
+weights = "unconstrained"
+penalty_kind = "sign"
+penalty_weight = 1.0
+penalty_states = 4096

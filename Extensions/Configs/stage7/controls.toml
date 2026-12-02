@@ -1,0 +1,41 @@
+﻿# Stage 7 controls: U-ft = the V-ft procedure WITHOUT the vehicle split. NOT RUN.
+# Identical to Stage-6 V-ft: parent = Stage-1 U-roll type net of the same seed (CV: fold-trained Stage-4 U-roll net),
+# lr 3e-4, <= 30 epochs, patience 5, 300 steps/epoch (batch 4096, acc + rollout loss, Adam, clip 10), parent (epoch 0) is a
+# candidate, selection on val_total, parent's type-level normalisation kept, seeds 0-4. Difference: trained on ALL train rows /
+# rollout chunks of the controller type, selected on ALL validation rows; ONE net per type used for all four vehicles.
+#
+# Gradient steps per type: V-ft = 4 vehicle nets x (epochs_run x 300) (<= 4 x 9000 = 36000);
+#                          U-ft = epochs_run x 300 (<= 9000);  U-ft-x4 = epochs_run x 1200 (<= 36000 = V-ft budget cap).
+# U-ft-x4 keeps max_epochs / patience in EPOCHS (so patience spans 4x the steps).
+
+[defaults]
+lr = 3.0e-4
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+weights = "unconstrained"
+max_epochs = 30
+patience = 5
+include_parent = true
+parent = "U-roll"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-ft"
+model = "u-ft"
+
+[[run]]
+id = "U-ft-x4"
+model = "u-ft"
+steps_per_epoch = 1200
+
+[cv]
+configs = ["U-ft", "U-ft-x4"]

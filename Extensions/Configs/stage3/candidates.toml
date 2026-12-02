@@ -1,0 +1,42 @@
+# Stage 3 candidate configurations. NOT RUN. 3 configs x 3 controllers x 5 seeds = 45 fits.
+# New keys vs Stage 2: model = "gru" (history_len = L recorded samples incl. current, default 30 for gru; hidden = H),
+# gap_barrier_weight (default 0 = off), gap_barrier_smin (m, default 2.0). Barrier works for mlp and gru models.
+# Launch: python -m phantomjam.stage3.sweep --config Configs/stage3/candidates.toml --workers 16
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-gru36"          # matched GRU, 4465 params
+model = "gru"
+weights = "unconstrained"
+hidden = 36
+history_len = 30
+
+[[run]]
+id = "U-gru64"
+model = "gru"
+weights = "unconstrained"
+hidden = 64
+history_len = 30
+
+[[run]]
+id = "U-roll-bar"       # unconstrained mlp + rollout + gap barrier
+model = "mlp"
+weights = "unconstrained"
+gap_barrier_weight = 1.0
+gap_barrier_smin = 2.0

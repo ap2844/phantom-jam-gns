@@ -1,0 +1,6 @@
+# Not from sota. Marks Extensions/ as the root of its own tree: phantomjam.config.repo_root() in the
+# mirrored code stops at the nearest pyproject.toml, so its Configs/ and Results/ resolve to Extensions/.
+[project]
+name = "phantomjam-extensions"
+version = "0"
+requires-python = ">=3.11"

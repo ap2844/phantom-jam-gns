@@ -1,0 +1,78 @@
+# openACC campaigns. Source: JRC open data, TransportExpData/JRCDBT0001/LATEST/<ftp_folder>/.
+# Licence of every campaign: CC BY 4.0 (copyright.txt in each folder).
+# The pair-table rules are the AstaZero rules in Configs/data.toml and are not repeated here.
+# loader = "astazero" uses phantomjam.load_openacc (fixed 45-column layout);
+# loader = "generic" uses phantomjam.load_campaign (variable layout, adds the missing-value rule).
+# setting_map turns each file's Distance_setting into the controller-type suffix (ACC-<suffix>).
+# min = shortest setting, max = longest; mid = anything in between.
+
+[exclusion_rules]
+# Data-quality rules for whole campaigns, fixed in Docs/prereg.md and applied before any event exists.
+require_gap_column = true
+require_per_car_speed = true
+min_followers = 3                 # direct pairs (Speed_{p-1}, Speed_p, IVS_{p-1}) in at least one file
+min_gap_dv_correlation = 0.99     # pooled Pearson r of SG s-dot vs dv, follower speed > 1 m/s
+corr_min_follower_speed = 1.0
+
+[campaign.astazero]
+ftp_folder = "AstaZero"
+loader = "astazero"
+raw_dir = "Data/raw/astazero"
+pairs = "Data/processed/astazero/pairs.parquet"
+drop_report = "Results/stats/drop_report.json"
+
+[campaign.casale]
+ftp_folder = "Casale"
+loader = "generic"
+raw_dir = "Data/raw/casale"
+pairs = "Data/processed/casale/pairs.parquet"
+drop_report = "Results/stats/casale/drop_report.json"
+non_data_files = ["Veh_specifications.csv"]
+setting_map = { min = "min" }
+
+[campaign.cherasco]
+ftp_folder = "Cherasco"
+loader = "generic"
+raw_dir = "Data/raw/cherasco"
+pairs = "Data/processed/cherasco/pairs.parquet"
+drop_report = "Results/stats/cherasco/drop_report.json"
+non_data_files = ["Cherasco_veh_specifications.csv"]
+setting_map = { min = "min" }
+
+[campaign.jrc_low_speed]
+ftp_folder = "JRC low speed"
+loader = "generic"
+raw_dir = "Data/raw/jrc_low_speed"
+pairs = "Data/processed/jrc_low_speed/pairs.parquet"
+drop_report = "Results/stats/jrc_low_speed/drop_report.json"
+non_data_files = ["Veh_specifications.csv"]
+setting_map = { shortest = "min", "second shortest" = "mid" }
+
+[campaign.vicolungo]
+ftp_folder = "Vicolungo"
+loader = "generic"
+raw_dir = "Data/raw/vicolungo"
+pairs = "Data/processed/vicolungo/pairs.parquet"
+drop_report = "Results/stats/vicolungo/drop_report.json"
+non_data_files = ["Vicolungo_veh_specifications.csv"]
+setting_map = { min = "min" }
+
+[campaign.zalazone]
+ftp_folder = "ZalaZone"
+loader = "generic"
+raw_dir = "Data/raw/zalazone"
+pairs = "Data/processed/zalazone/pairs.parquet"
+drop_report = "Results/stats/zalazone/drop_report.json"
+non_data_files = ["ZalaZONE_veh_specifications.csv",
+                  "Long setting vehs in mixed timegap experiment handling.csv"]
+# S and L are the vehicle's minimum and maximum settings (Zala_notes.txt); SL = short for the platoon
+# and long for the cars listed in long_setting_file.
+setting_map = { S = "min", M = "mid", L = "max", short = "min", long = "max" }
+mixed_settings = ["SL"]
+long_setting_file = "Long setting vehs in mixed timegap experiment handling.csv"
+
+[campaign.one_vehicle_multiple_drivers]
+ftp_folder = "One_vehicle_multiple_drivers_on_road_campaign"
+loader = "none"                   # one car, no gap column, no metadata rows: no pair table is possible
+raw_dir = "Data/raw/one_vehicle_multiple_drivers"
+non_data_files = ["Veh_specifications.csv"]

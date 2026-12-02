@@ -1,0 +1,132 @@
+# External (non-openACC) datasets: sources for phantomjam.download_external and the layout facts the
+# converter phantomjam.load_external needs. Audit results: Docs/data_audit_<name>.md.
+# Raw data go to Data/raw/<name>/ (git-ignored). No event, dip, D or label is computed from this file.
+
+[dataset.uga_ev]
+title = "UGA EV platoon (OPD/TPD), GA-72, Feb 2025"
+source = "gdrive_folder"
+repo = "https://github.com/UGA-MOBILITY-LAB/ev-car-following-opd"
+url = "https://drive.google.com/drive/folders/18L-EAKB0W2g7jJbiFH8zRxq0K0Toa28y"
+paper_doi = "10.26599/COMMTR.2026.9640030"
+raw_dir = "Data/raw/uga_ev"
+
+[dataset.cats_acc]
+title = "CATS Lab ACC field experiment data (test0501, test1118, test1124)"
+source = "github"
+repo = "CATS-Lab/Filed-Experiment-Data-ACC_Data"
+raw_dir = "Data/raw/cats_acc"
+
+[dataset.cats_platoon]
+title = "CATS Lab AV platooning field experiment data (Shi and Li 2021)"
+source = "github"
+repo = "CATS-Lab/Filed-Experiment-Data-AV_Platooning_Data"
+paper_doi = "10.1016/j.trc.2021.103134"
+raw_dir = "Data/raw/cats_platoon"
+
+[dataset.carma1]
+title = "Test Data of Proof-of-Concept Vehicle Platooning Based on CACC (CARMA1, FHWA TFHRC, 2016)"
+source = "socrata"
+domain = "data.transportation.gov"
+dataset_id = "wpek-zziu"
+doi = "10.21949/1504510"
+raw_dir = "Data/raw/carma1"
+# Column subset downloaded (the full table has 488 columns, most of them DSRC radio diagnostics).
+# Per vehicle (suffixes bl, grn, gry, ag, wt) every column whose base name is listed here.
+columns_common = ["Run", "bin_utc_time_formatted", "elapsed_time (s)"]
+columns_per_vehicle = ["veh_color", "bin_utc_time_s", "speed_CACC", "VehSpdAvgNDrvn_SRX",
+  "velocity_fwd_PINPOINT", "velocity_accuracy_PINPOINT", "local_north_PINPOINT",
+  "local_east_PINPOINT", "horizontal_pos_accuracy_PINPOINT", "FLRRTrk1Range_SRX",
+  "FLRRTrk1RangeRate_SRX", "distToPVeh_CACC", "relSpdPVeh_CACC", "vehGrpPos_CACC", "grpMode_CACC",
+  "vehFltMode_CACC", "command_mode_CACC", "override_enabled_CACC", "ACCHdwyStg_PreCACC_SRX",
+  "ACCAct370_PreCACC_SRX", "desTGapPVeh_CACC", "throttle_ovr_flag_CACC_MAB", "BrkPdlPos_PreCACC_SRX",
+  "AcActPos_PreCACC_SRX", "vehID_CACC", "frntCutIn_CACC", "setSpeed_CACC", "speed_command_CACC"]
+vehicle_suffixes = ["bl", "grn", "gry", "ag", "wt"]
+page_rows = 50000
+
+# ---------------------------------------------------------------- conversion (phantomjam.load_external)
+# Every run is written as an openACC-style generic CSV (metadata rows, then Time, Speed<i>, IVS<i>,
+# Driver<i>) to Data/processed/<name>/converted/, on a 0.1 s grid. Gaps from GPS positions are the
+# distance between the two antennas (signed by projection on the leader's heading) minus the leader's
+# length (both antennas assumed at the same place relative to each car's front). 1 Hz files are
+# linearly interpolated to 0.1 s between consecutive samples exactly 1 s apart (never across a gap).
+
+[convert.uga_ev]
+speed_unit = "km/h"                      # RaceBox Speed column; checked: Speed / position rate = 3.606
+cars = ["LEADCAR", "FLWCAR1", "FLWCAR2", "FLWCAR3"]        # order checked from positions, all 12 runs
+vehicles = ["Lexus UX 200 (2021)", "Ford Mustang Mach-E (2024)", "Kia Niro EV (2023)",
+            "Kia Niro EV (2023)"]
+lengths_m = [4.495, 4.713, 4.420, 4.420]  # manufacturer figures, not checked against a source
+setting_map = { Longest = "max", Shortest = "min" }
+exclude_experiments = [5, 7]              # authors' exclusions (task brief; paper text not reached)
+exclude_cars = { 11 = [4], 12 = [4] }     # the fourth vehicle (FLWCAR3) in experiments 11 and 12
+
+[convert.uga_ev.experiments]              # README table: pedal mode, control mode, headway, lead rate
+1 = ["OPD", "ACC", "Longest", "Low"]
+2 = ["OPD", "ACC", "Longest", "High"]
+3 = ["TPD", "ACC", "Longest", "Low"]
+4 = ["TPD", "ACC", "Longest", "High"]
+5 = ["OPD", "ACC", "Shortest", "Low"]
+6 = ["OPD", "ACC", "Shortest", "High"]
+7 = ["TPD", "ACC", "Shortest", "Low"]
+8 = ["TPD", "ACC", "Shortest", "High"]
+9 = ["OPD", "Manual", "N/A", "Low"]
+10 = ["OPD", "Manual", "N/A", "High"]
+11 = ["TPD", "Manual", "N/A", "Low"]
+12 = ["TPD", "Manual", "N/A", "High"]
+
+[convert.cats_acc]
+# test1118, test1124: one workbook per test, sheets "veh 1" .. "veh 5" (order checked from positions);
+# columns index, GPS time (week:day + seconds of day), lon, lat, speed (m/s). 10 Hz.
+# test0501: "Leading vehicle.xlsx" and "Following vehicle.xlsx", one sheet per group of tests
+# (sheet name = test numbers); columns Index, GPS time, Lat, Lon, SoG (m/s). 1 Hz.
+five_car_types = ["Human", "ACC", "ACC", "Human", "Human"]   # "test description": veh1 HV, veh2 AV, ...
+five_car_setting = "unknown"                                  # not given for test1118 / test1124
+test0501_headway = { 1 = [1, 10], 2 = [11, 20], 3 = [21, 30], 4 = [31, 40] }   # Experiment plan new.xlsx
+headway_setting_map = { 1 = "min", 2 = "mid", 3 = "mid", 4 = "max" }       # 1 shortest, 4 longest
+length_m = 4.8                            # vehicle models not documented: nominal length
+
+[convert.cats_platoon]
+# "Platoon raw data/Leading.xlsx", "Black-Mid.xlsx", "Red-Last.xlsx": one sheet per group of tests.
+# Tests 1 to 20: "High speed, Headway 1 test" (Experiment plan 2.xlsx); 1 Hz.
+files = ["Leading.xlsx", "Black-Mid.xlsx", "Red-Last.xlsx"]
+types = ["ACC", "ACC", "ACC"]             # all AVs (plan: three-vehicle AV platoon); not per vehicle
+setting = "min"                           # headway 1 = shortest
+headway_by_test = { 1 = [1, 20], 2 = [21, 40], 3 = [41, 60], 4 = [61, 80] }
+length_m = 4.8
+# sheet "21" has no leader file and sheets "201" to "203" have no Black (middle) car: no direct pair
+# beyond Leading; they are converted with the cars present and audited, and give no pair.
+
+[convert.carma1]
+# Run list: Volpe report DOT-VNTSC-FHWA-17-13 (rosap.ntl.bts.gov/view/dot/1038), Table 12. Each run
+# title matches the minute of a dataset run's first bin_utc_time (UTC) exactly (16 of 16). Leader BLACK
+# in every platoon run. 20 Hz in the table; every second sample is taken (0.1 s grid).
+suffix = { BLACK = "bl", GREEN = "grn", GREY = "gry", SILVER = "ag", WHITE = "wt" }
+speed = "speed_CACC"                      # the report's speed (GPS-based CACC speed), section 4.3.2
+speed_white_acc = "velocity_fwd_PINPOINT" # report footnote 7: WHITE's speed_CACC lags ~16 s in ACC/Hybrid
+max_fill_samples = 3                      # runs of <= 0.3 s missing (radar updates out of step with the
+                                          #   20 Hz table) are linearly interpolated; longer stay missing
+gap = "FLRRTrk1Range_SRX"                 # follower's front radar range to the preceding vehicle
+radar_zero_is_missing = true              # FLRRTrk1Range_SRX = 0: no target (sentinel), set missing before
+                                          #   the short-gap fill
+# PinPoint local_north/east are relative to "the arbitrary local frame origin" (data elements sheet)
+# and are missing for whole cars in many runs, so no GPS gap is formed (audit cross-check only).
+runs = [
+  { title = "20160726 1536", order = ["BLACK", "GREEN", "SILVER", "GREY", "WHITE"], mode = "ACC", scenario = "1.4" },
+  { title = "20160726 1546", order = ["BLACK", "GREEN", "SILVER", "GREY", "WHITE"], mode = "ACC", scenario = "1.4" },
+  { title = "20160726 1558", order = ["BLACK", "WHITE", "GREY", "GREEN", "SILVER"], mode = "ACC", scenario = "1.4" },
+  { title = "20160727 1507", order = ["BLACK", "GREEN", "WHITE", "SILVER", "GREY"], mode = "Hybrid", scenario = "2.4" },
+  { title = "20160727 1516", order = ["BLACK", "WHITE", "GREY", "GREEN", "SILVER"], mode = "Hybrid", scenario = "2.4" },
+  { title = "20160727 1627", order = ["BLACK", "GREY", "GREEN", "SILVER", "WHITE"], mode = "Hybrid", scenario = "2.4" },
+  { title = "20160727 1634", order = ["BLACK", "GREEN", "SILVER", "WHITE", "GREY"], mode = "Hybrid", scenario = "2.4" },
+  { title = "20160727 1641", order = ["BLACK", "SILVER", "WHITE", "GREY", "GREEN"], mode = "Hybrid", scenario = "2.4" },
+  { title = "20160727 1834", order = ["BLACK", "WHITE"], mode = "CACC", scenario = "3.3" },
+  { title = "20160728 1226", order = ["BLACK", "WHITE"], mode = "CACC", scenario = "3.3" },
+  { title = "20160728 1330", order = ["BLACK", "WHITE"], mode = "CACC", scenario = "3.3" },
+  { title = "20160728 1445", order = ["BLACK", "GREEN", "WHITE", "SILVER", "GREY"], mode = "CACC", scenario = "3.4" },
+  { title = "20160728 1456", order = ["BLACK", "WHITE", "SILVER", "GREY", "GREEN"], mode = "CACC", scenario = "3.4" },
+  { title = "20160728 1504", order = ["BLACK", "SILVER", "GREY", "GREEN", "WHITE"], mode = "CACC", scenario = "3.4" },
+  { title = "20160728 1515", order = ["BLACK", "GREY", "GREEN", "WHITE", "SILVER"], mode = "CACC", scenario = "3.4" },
+  { title = "20160728 1522", order = ["BLACK", "GREEN", "WHITE", "SILVER", "GREY"], mode = "CACC", scenario = "3.4" },
+]
+# Followers: ACC and Hybrid runs = production ACC at the minimum time gap (1.1 s) -> ACC-min;
+# CACC runs = CACC, set time gap 1.2 s -> type CACC (never pooled with ACC).

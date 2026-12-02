@@ -1,0 +1,15 @@
+# Frozen implementation settings before first trained prediction.
+epochs = 100
+batch_size = 4096
+steps_cap = 300
+patience = 10
+lr = 0.001
+weight_decay = 0.0
+hidden = 64
+seeds = [0,1,2,3,4]
+noise_percent = [0.0,2.0,3.5,5.0,7.0,10.0,15.0]
+partial_alpha = 0.5
+speed_sd_mps = 3.77
+rollout_weight = 0.0
+rollout_horizon = 50
+rollout_segments = 256

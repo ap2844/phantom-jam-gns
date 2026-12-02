@@ -1,0 +1,48 @@
+﻿# Stage 4 candidates (Phase C1 disturbance-fidelity loss + D1 CV). NOT RUN.
+# lambda_D weights the event loss mean_i (log D_hat_i - log D_i)^2 over the controller's TRAIN events (valid D),
+# evaluated every `event_every` steps (scaled by event_every so the expected per-step contribution is lambda_D).
+# U-roll here (full_fit = false) exists only so the [cv] section can cross-validate it with the SAME trainer
+# (lambda_D = 0 is bit-identical to stage1 U-roll); its full-data nets are Stage 1's.
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+weights = "unconstrained"
+rollout_weight = 1.0
+max_epochs = 100
+patience = 10
+event_every = 10
+event_batch = 0          # 0 = all training events of the controller
+tau = 0.05               # softmin temperature, m/s
+event_floor = 1.0e-3
+selection = "val_total"
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-roll"
+lambda_D = 0.0
+full_fit = false
+
+[[run]]
+id = "U-roll-D1"
+lambda_D = 1.0
+
+[[run]]
+id = "U-roll-D0.3"
+lambda_D = 0.3
+
+[[run]]
+id = "U-roll-D3"
+lambda_D = 3.0
+
+[cv]
+configs = ["U-roll", "U-roll-D1"]   # first = baseline for paired CV-dev comparisons

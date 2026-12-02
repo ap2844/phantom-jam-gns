@@ -1,0 +1,69 @@
+# Stage 2 candidate configurations (STAGE1_PLAN.md "Stage 2 candidates"). EXAMPLE -- NOT RUN.
+# Choose which entries to run on DEV scores after Stage 1a. 7 configs x 3 controllers x 5 seeds = 105 fits.
+# Keys beyond Stage 1: model = "mlp"|"lag"|"history", history_len (L samples at 0.1 s, current sample included),
+# hidden (history net width, 36), tau0 (lag init: gamma = exp(-0.1/tau0), seconds), lag_init ("prev"|"first").
+# rollout_weight is the OUTER weight (Stage 1 convention). horizon/warmup are in transitions.
+
+[defaults]
+lr = 1.0e-3
+weight_decay = 0.0
+batch_size = 4096
+grad_clip = 10.0
+acc_weight = 1.0
+rollout_weight = 1.0
+horizon = 80
+warmup = 30
+rollout_segments = 256
+steps_per_epoch = 300
+dtype = "float32"
+max_epochs = 100
+patience = 10
+controllers = ["human", "ACC-min", "ACC-max"]
+seeds = [0, 1, 2, 3, 4]
+
+[[run]]
+id = "U-lag"            # gamma learned through the rollout loss only (acc loss on f(x_t) alone)
+model = "lag"
+weights = "unconstrained"
+tau0 = 0.3
+lag_acc_mode = "u"
+
+[[run]]
+id = "U-lag-teacher"    # contrast: one-step acc loss teacher-forced with recorded a_{t-1}
+model = "lag"
+weights = "unconstrained"
+tau0 = 0.3
+lag_acc_mode = "teacher"
+
+[[run]]
+id = "M-lag"
+model = "lag"
+weights = "monotone"
+tau0 = 0.3
+lag_acc_mode = "u"
+
+[[run]]
+id = "U-hist10"          # 1 s history, 2485 params
+model = "history"
+weights = "unconstrained"
+history_len = 10
+
+[[run]]
+id = "U-hist30"          # 3 s history, 4645 params
+model = "history"
+weights = "unconstrained"
+history_len = 30
+
+[[run]]
+id = "U-roll-w2"         # Stage 2-C: rollout weight 2 on the plain unconstrained MLP
+model = "mlp"
+weights = "unconstrained"
+rollout_weight = 2.0
+
+[[run]]
+id = "U-roll-h150"       # Stage 2-C: 150 transitions, 30 warm-up
+model = "mlp"
+weights = "unconstrained"
+horizon = 150
+warmup = 30
+

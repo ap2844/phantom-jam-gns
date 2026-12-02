@@ -1,0 +1,5 @@
+# Option 2: train on 4 Jul, test on 5 Jul. 5 Jul holds only ACC-min runs, so this cannot test human or ACC-max.
+name = "by_day"
+kind = "days"
+test = ["2019-07-05"]
+val = []
