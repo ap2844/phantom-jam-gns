@@ -62,3 +62,9 @@ Thumbs.db
 
 # Local data for running the mirrored code under Extensions/
 /Extensions/Data/
+
+# Submission table and chain-mode replay outputs
+!/Results/submission/
+!/Results/submission/*.csv
+!/Results/chain/
+!/Results/chain/*.csv
