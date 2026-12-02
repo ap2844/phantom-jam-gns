@@ -1,0 +1,225 @@
+{
+  "model": "baseline5 registered: unconstrained cf-stability MLP, 3-64-64-1 tanh",
+  "controller_type": "human",
+  "seed": 0,
+  "git_commit": "a172c33434d480d348947f698253239e71945f58",
+  "config_file": "Configs/baselines.toml [baseline5_cf_stability_mlp]",
+  "train_config": {
+    "per_type": true,
+    "optimizer": "adam",
+    "weight_decay": 0.0,
+    "lr": 0.001,
+    "batch_size": 4096,
+    "max_epochs": 100,
+    "steps_per_epoch": 300,
+    "patience": 10,
+    "acc_weight": 1.0,
+    "rollout_weight": 1.0,
+    "rollout_horizon_steps": 50,
+    "rollout_segments": 256,
+    "warmup_samples": 30,
+    "grad_clip": 10.0,
+    "dtype": "float32",
+    "device": "auto",
+    "seed": 0
+  },
+  "model_config": {
+    "name": "mlp",
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "inputs": "standardised last state: gap s, speed v, dv (release convention dv = v - v_lead)",
+    "output": "acceleration"
+  },
+  "validation_source": "time-block validation: 2019-07-04_platoon3",
+  "rows": {
+    "train": 50334,
+    "validation": 7337,
+    "buffer": 5273
+  },
+  "epochs_run": 19,
+  "best_val_total": 0.1922163963317871,
+  "runtime_s": 743.1847456220021,
+  "device": "cuda",
+  "device_name": "NVIDIA L4",
+  "torch_threads": 4,
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.03978245494266351,
+      "train_rollout": 0.02479655945052703,
+      "train_total": 0.06457901431868474,
+      "val_acc": 0.10467520356178284,
+      "val_rollout": 0.11777514219284058,
+      "val_total": 0.2224503457546234
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.03610495428244273,
+      "train_rollout": 0.02078228204200665,
+      "train_total": 0.05688723636170228,
+      "val_acc": 0.10647319257259369,
+      "val_rollout": 0.1088639497756958,
+      "val_total": 0.2153371423482895
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.03491572969282667,
+      "train_rollout": 0.02054800551695128,
+      "train_total": 0.05546373521288236,
+      "val_acc": 0.10258273780345917,
+      "val_rollout": 0.10120262205600739,
+      "val_total": 0.20378535985946655
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.033805795131872096,
+      "train_rollout": 0.02005671084548036,
+      "train_total": 0.053862505964934825,
+      "val_acc": 0.10313156247138977,
+      "val_rollout": 0.0957718938589096,
+      "val_total": 0.19890345633029938
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.0329803913893799,
+      "train_rollout": 0.01973053433311482,
+      "train_total": 0.05271092572559913,
+      "val_acc": 0.10333877056837082,
+      "val_rollout": 0.09313614666461945,
+      "val_total": 0.19647491723299026
+    },
+    {
+      "epoch": 6,
+      "train_acc": 0.03238360215599338,
+      "train_rollout": 0.01976966898267468,
+      "train_total": 0.05215327112625043,
+      "val_acc": 0.10327273607254028,
+      "val_rollout": 0.09138254821300507,
+      "val_total": 0.19465528428554535
+    },
+    {
+      "epoch": 7,
+      "train_acc": 0.03180037866656979,
+      "train_rollout": 0.019543513966103394,
+      "train_total": 0.051343892738223075,
+      "val_acc": 0.1108037605881691,
+      "val_rollout": 0.0917716696858406,
+      "val_total": 0.2025754302740097
+    },
+    {
+      "epoch": 8,
+      "train_acc": 0.03144379998246829,
+      "train_rollout": 0.019288063924759628,
+      "train_total": 0.050731863901019095,
+      "val_acc": 0.10982304811477661,
+      "val_rollout": 0.08813931792974472,
+      "val_total": 0.19796236604452133
+    },
+    {
+      "epoch": 9,
+      "train_acc": 0.0309007524078091,
+      "train_rollout": 0.019083945881575345,
+      "train_total": 0.049984698221087455,
+      "val_acc": 0.10475043952465057,
+      "val_rollout": 0.08746595680713654,
+      "val_total": 0.1922163963317871
+    },
+    {
+      "epoch": 10,
+      "train_acc": 0.030588956425587337,
+      "train_rollout": 0.018821905152872204,
+      "train_total": 0.049410861656069754,
+      "val_acc": 0.10610257089138031,
+      "val_rollout": 0.08700423687696457,
+      "val_total": 0.19310680776834488
+    },
+    {
+      "epoch": 11,
+      "train_acc": 0.03048549532269438,
+      "train_rollout": 0.018755704195549092,
+      "train_total": 0.04924119956791401,
+      "val_acc": 0.10955630242824554,
+      "val_rollout": 0.08975574374198914,
+      "val_total": 0.19931204617023468
+    },
+    {
+      "epoch": 12,
+      "train_acc": 0.030180471142133077,
+      "train_rollout": 0.01861197783301274,
+      "train_total": 0.04879244903723399,
+      "val_acc": 0.10683485120534897,
+      "val_rollout": 0.09375959634780884,
+      "val_total": 0.2005944475531578
+    },
+    {
+      "epoch": 13,
+      "train_acc": 0.029868062070260444,
+      "train_rollout": 0.01816217395166556,
+      "train_total": 0.048030235978464286,
+      "val_acc": 0.11172685027122498,
+      "val_rollout": 0.09796486049890518,
+      "val_total": 0.20969171077013016
+    },
+    {
+      "epoch": 14,
+      "train_acc": 0.02975125975906849,
+      "train_rollout": 0.01808863613133629,
+      "train_total": 0.04783989582210779,
+      "val_acc": 0.10420679301023483,
+      "val_rollout": 0.09045957773923874,
+      "val_total": 0.19466637074947357
+    },
+    {
+      "epoch": 15,
+      "train_acc": 0.029689082552989323,
+      "train_rollout": 0.01804169051659604,
+      "train_total": 0.04773077305406332,
+      "val_acc": 0.11187294870615005,
+      "val_rollout": 0.0987151488661766,
+      "val_total": 0.21058809757232666
+    },
+    {
+      "epoch": 16,
+      "train_acc": 0.029335970462610324,
+      "train_rollout": 0.01779925950492422,
+      "train_total": 0.047135229979952176,
+      "val_acc": 0.1095779612660408,
+      "val_rollout": 0.09056571871042252,
+      "val_total": 0.20014367997646332
+    },
+    {
+      "epoch": 17,
+      "train_acc": 0.02933860508725047,
+      "train_rollout": 0.017926866669828692,
+      "train_total": 0.047265471753974754,
+      "val_acc": 0.11187392473220825,
+      "val_rollout": 0.09649699926376343,
+      "val_total": 0.20837092399597168
+    },
+    {
+      "epoch": 18,
+      "train_acc": 0.029169657149662576,
+      "train_rollout": 0.0177540655216823,
+      "train_total": 0.04692372262477875,
+      "val_acc": 0.11232341825962067,
+      "val_rollout": 0.09012699127197266,
+      "val_total": 0.20245040953159332
+    },
+    {
+      "epoch": 19,
+      "train_acc": 0.0290261890925467,
+      "train_rollout": 0.01771134037524462,
+      "train_total": 0.046737529536088306,
+      "val_acc": 0.11270813643932343,
+      "val_rollout": 0.09544813632965088,
+      "val_total": 0.2081562727689743
+    }
+  ]
+}

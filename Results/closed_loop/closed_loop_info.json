@@ -1,0 +1,14 @@
+{
+ "windows_per_type": {
+  "human": 78,
+  "ACC-min": 191,
+  "ACC-max": 20
+ },
+ "chunks_per_type": {
+  "human": 78,
+  "ACC-min": 191,
+  "ACC-max": 20
+ },
+ "simulation_s": 5.8554723262786865,
+ "smoke": false
+}

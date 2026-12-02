@@ -42,8 +42,12 @@ def find_time_index(times, target):
     return idx
 
 
-def simulate_pair(pair, window_start, t_fall, search_end, idm_params):
-    """Deterministic IDM simulation against the recorded leader trajectory."""
+def simulate_pair(pair, window_start, t_fall, search_end, idm_params, accel_fn=None):
+    """Deterministic simulation against the recorded leader trajectory.
+
+    By default the follower is an IDM (idm_params). accel_fn(gap, speed, dv) -> float, if given,
+    replaces it (used by mlp_replay); window, integrator and clipping are then identical.
+    """
 
     pair = pair.sort_values("t").reset_index(drop=True)
 
@@ -93,12 +97,15 @@ def simulate_pair(pair, window_start, t_fall, search_end, idm_params):
         # Pair-table convention: leader speed minus follower speed.
         dv = leader_v[i] - speed
 
-        acceleration = idm_acceleration(
-            gap=gap,
-            speed=speed,
-            dv=dv,
-            params=idm_params,
-        )
+        if accel_fn is None:
+            acceleration = idm_acceleration(
+                gap=gap,
+                speed=speed,
+                dv=dv,
+                params=idm_params,
+            )
+        else:
+            acceleration = float(accel_fn(gap, speed, dv))
 
         # Semi-implicit Euler update.
         next_speed = max(0.0, speed + acceleration * DT)
@@ -139,13 +146,14 @@ def simulate_pair(pair, window_start, t_fall, search_end, idm_params):
     }
 
 
-def replay_event_pair(pair, event_row, idm_params):
+def replay_event_pair(pair, event_row, idm_params, accel_fn=None):
     result = simulate_pair(
         pair=pair,
         window_start=event_row["window_start"],
         t_fall=event_row["t_fall"],
         search_end=event_row["foll_search_end"],
         idm_params=idm_params,
+        accel_fn=accel_fn,
     )
 
     follower_start = float(event_row["foll_start"])

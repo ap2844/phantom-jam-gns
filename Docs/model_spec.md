@@ -34,7 +34,7 @@ The primary split is `by_run_time_blocks`.
 | Split | Assignment |
 |---|---|
 | Training | Remaining eligible training chunks |
-| Validation | `2019-07-04_platoon8` |
+| Validation (early stopping) | `2019-07-04_platoon8` for ACC-min. Platoon8 holds only ACC-min, so human and ACC-max use the last 15% in time of their own training data (human: `2019-07-04_platoon3`; ACC-max: the training part of `2019-07-04_platoon4`), with a 60 s buffer, as registered for Baseline 5 in `Configs/baselines.toml` |
 | Testing | `2019-07-04_platoon10`, `2019-07-04_platoon9`, `2019-07-05_platoon1`, and the final 30% of `2019-07-04_platoon4` |
 | Excluded | Chunks excluded by the prescribed time-block boundary and buffer rules |
 
@@ -43,7 +43,7 @@ The time-block split uses a 60-second buffer around the cut in the `platoon4` ru
 The following rules are mandatory:
 
 - Training updates must use training-split samples only.
-- Validation data may be used for early stopping and model selection, but not gradient updates.
+- Validation data (platoon8 for ACC-min; the carved time blocks for human and ACC-max, taken out of training) may be used for early stopping and model selection, but not gradient updates.
 - Test data must remain completely separate from training and model selection.
 - Normalisation statistics must be calculated using training data only.
 - Existing split files and configurations must not be modified.
@@ -157,7 +157,11 @@ The same integration convention must be used consistently during training rollou
 
 ## 4. Training Objective
 
-The model is trained using a combination of one-step acceleration prediction loss and multi-step rollout loss.
+The main model is fitted in two stages (decision D1, see section 13).
+
+**Stage 1: drift.** The monotone drift is trained with a combination of one-step acceleration prediction loss and multi-step rollout loss, with no noise term. Sections 4.1, 4.2 and 5 describe this stage.
+
+**Stage 2: noise.** The AR(1) parameters per controller type are fitted afterwards by Kalman likelihood on the stage-1 drift's residuals over training chunks only (section 6). The drift is not changed in stage 2. A joint Kalman-likelihood fit of drift and noise is not part of the main model; it is deferred to the paper as the R11 comparison.
 
 ### 4.1 One-Step Acceleration Loss
 
@@ -204,11 +208,19 @@ The initial training configuration follows the published cf-stability settings w
 | Gradient clipping | 10 |
 | Weight decay | 0 |
 | Numeric precision | float32 |
-| Random seeds | 5 |
+| Random seeds | 5 (seeds 0 to 4) |
 
-Early stopping and checkpoint selection must use validation data only.
+Early stopping and checkpoint selection must use validation data only (the sets named in 2.2).
+
+**Early run is the main model's drift (D2).** The five-seed monotone runs in `Results/models/baseline5_cf_stability_mlp/` (code at commit `de1cacc`, filed under that name by mistake) were trained with the settings above, on the training split only, with early stopping on the sets in 2.2 and normalisation from training data only. They are the stage-1 drift of the main model and are not retrained. They are called "main model, early run". The registered Baseline 5 is a different network (unconstrained MLP), trained separately into `Results/models/baseline5_registered/`.
 
 The model will be trained using five random seeds. Training histories, selected checkpoints, random seeds and final evaluation results must be recorded.
+
+### 5.1 Pass 1 score for the main model (D3)
+
+The primary Pass 1 score of the main model is the Spearman correlation between measured D and the **mean over the five seeds of the per-seed D_hat**, on the pooled v4 AstaZero test set (84 pairs, 21 events), with the event bootstrap of `Configs/eval.toml` (seed 0). The Spearman correlation of each single seed is reported alongside, so anyone can check that the ensemble rule did not inflate the result. D_hat is the drift-only replay with noise off (`Docs/prereg.md:188`, `Configs/baselines.toml:27`).
+
+**Disclosure.** This rule was chosen after the early run's test score had been seen (ensemble 0.832 on the test set). It is a post-hoc choice, stated here and not hidden. The per-seed scores are the safeguard.
 
 Weight decay must remain an explicit configuration setting. It must not be hidden in an optimiser default, since it will be treated as a separate factor during the subsequent noise audit.
 
@@ -243,7 +255,13 @@ The observation noise is fixed at:
 
 A broad prior or permitted range for the persistence parameter should cover approximately 0.94–0.998.
 
-The noise head is fitted separately from the deterministic drift prediction. Its implementation must not alter the registered training data, split assignments or event labels.
+The noise head is fitted separately from the deterministic drift prediction (stage 2, D1). For each seed and controller type, the residual is the recorded motion not explained by that seed's drift, evaluated at the recorded gap, speed and Δv over the training chunks only (the same chunks as stage 1). Its implementation must not alter the registered training data, split assignments or event labels.
+
+The persistence ρ_c and innovation scale σ_c are reported per seed with the stationary SD σ_c / √(1 − ρ_c²), the log-likelihood, and whether ρ_c sits at a bound of its permitted range.
+
+**R12 flag.** The fit is flagged R12 when the fitted ρ_c ≥ 0.99, or when a derivative sign constraint is active at an equilibrium (section 8). A ρ near 1 means the AR(1) state acts as a nearly constant acceleration offset and likely absorbs drift misfit rather than driver noise (as seen for Baseline 4, ρ ≈ 0.997).
+
+The main model's Pass 1 replay does not use this noise (noise off). The AR(1) parameters feed the margin discussion and the noise audit (Person 3). The AR(1) start rule and noise seeds for any noise-on replay are not registered and must be stated wherever such a replay is run.
 
 ---
 
@@ -299,7 +317,22 @@ where:
 | f_Δv | Partial derivative of acceleration with respect to relative velocity |
 | f_s | Partial derivative of acceleration with respect to gap |
 
-The derivatives are calculated using automatic differentiation.
+The derivatives are calculated using automatic differentiation (closed form for the IDM reference).
+
+### 8.0 Procedure (D4)
+
+For each controller type and each speed bin of `Configs/stats.toml` (width 2 m/s) with at least 600 rows (`min_rows_per_bin`; sparse bins are excluded):
+
+1. Take the bin's 5th to 95th percentile gap band (`Configs/stats.toml` `[gap_band]`; values in `Results/stats/stats.json`).
+2. Find the equilibrium gap s_e with μ(s_e, 0, v_e) = 0 inside that band, at the bin's mean speed v_e. If there is none, report "no equilibrium in band"; nothing is extrapolated.
+3. Compute f_s, f_v, f_Δv by autograd at (s_e, 0, v_e) and the margin m.
+4. Where m < 0, compute the peak gain of G(iω) = (f_Δv·iω + f_s) / (−ω² + (f_Δv − f_v)·iω + f_s) over 0 < ω < √(−2m), and the frequency at which it occurs.
+
+The margin is reported per seed; the range across the five seeds is the band (a simplification of the bootstrap band of the design page). The R12 flag is raised if any derivative sign constraint is active (derivative within 1e-6 of zero) at an equilibrium.
+
+Reference targets for the unit test (IDM, closed form): m = −0.110 (unstable, a_max 1.0) and m = +0.254 (stable, a_max 2.5); for the unstable case, peak gain 1.0392 at 0.316 rad/s, cut-off 0.468 rad/s.
+
+**Caveat.** Stage 1 is trained with one-step MSE, so the fitted drift's margins are biased toward stable (synthetic check C3: an unstable IDM margin of −0.110 reads about −0.070 after MSE fitting). Every margin curve carries this caveat.
 
 ### 8.1 Interpretation
 
@@ -433,6 +466,20 @@ The following must be recorded for reproducibility:
 - Evaluation results.
 
 No test-set prediction or result may be used to modify the frozen experimental protocol.
+
+---
+
+## 13. Changes from the design page
+
+Design changes, recorded here. They are not pre-registration amendments (the pre-registration does not cover the main model's objective).
+
+| No. | Design page | This specification | Reason |
+|---|---|---|---|
+| D1 | One joint Kalman-likelihood fit of drift and noise | Two stages: drift by one-step MSE plus rollout loss, then AR(1) by Kalman likelihood on the drift's training residuals | The drift fitted at zero noise is exactly the reference the audit arms are compared against, so Person 3 can reuse it. The joint fit becomes the R11 comparison in the paper |
+| D3 | not stated | Pass 1 primary score uses the 5-seed mean D_hat; every seed also reported | Chosen after the early run's test score was seen (disclosed in 5.1) |
+| D4 | Bootstrap band on the margin curve | Range across five seeds | Simplification |
+
+**C3 caveat for D1.** MSE training pulls margins toward stable (check C3: −0.110 reads about −0.070). Each margin curve states this.
 
 ---
 

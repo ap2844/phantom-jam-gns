@@ -1,0 +1,7 @@
+pair_set,quantity,estimate,lo,hi,n_pairs,n_events
+scored_with_D (primary reading),"median D, ACC-min",1.134223011726403,1.1220939923663518,1.1534587625566313,188,47
+scored_with_D (primary reading),"median D, ACC-max",1.047967185291672,0.9914933549251408,1.0995972672291336,20,5
+scored_with_D (primary reading),"median D difference, ACC-min minus ACC-max",0.08625582643473084,0.030578708037730884,0.15343834215658952,208,52
+labelled_1.05 (sensitivity),"median D, ACC-min",1.1565387936065261,1.1465909291095455,1.1662336473415813,155,46
+labelled_1.05 (sensitivity),"median D, ACC-max",1.0995972672291336,1.0995972672291336,1.0995972672291336,13,5
+labelled_1.05 (sensitivity),"median D difference, ACC-min minus ACC-max",0.05694152637739247,0.046993661880411874,0.06663638011244766,168,51

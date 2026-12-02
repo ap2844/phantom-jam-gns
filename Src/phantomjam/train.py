@@ -267,10 +267,12 @@ def train_one_model(
     seed,
     output_dir,
     device,
+    model_factory=None,
 ):
+    """model_factory(input_mean=, input_std=) -> nn.Module; default is the monotone drift MLP."""
     set_seed(seed)
 
-    model = MonotoneAccelerationMLP(
+    model = (model_factory or MonotoneAccelerationMLP)(
         input_mean=dataset.input_mean,
         input_std=dataset.input_std,
     ).to(device)

@@ -1,0 +1,150 @@
+{
+ "judged_on": "overall",
+ "lower_bound_above_0": true,
+ "beats": {
+  "B1": true,
+  "B2": true,
+  "B3": true,
+  "B4": true,
+  "B5reg": false
+ },
+ "passed": false,
+ "reason": null,
+ "within_type": {
+  "ACC-max": {
+   "judged": false,
+   "n_units": 2,
+   "n_pairs": 8,
+   "spearman": 0.9523809523809524,
+   "spearman_lo": 0.9523809523809524,
+   "spearman_hi": 1.0,
+   "mae": 0.054108412528518834,
+   "mae_lo": 0.04322381052990429,
+   "mae_hi": 0.06499301452713338,
+   "auroc_reported": false,
+   "auroc": NaN,
+   "auroc_lo": NaN,
+   "auroc_hi": NaN,
+   "baselines": {
+    "B1": "undefined",
+    "B2": 0.7857142857142858,
+    "B3": 0.8571428571428572,
+    "B4": 0.6428571428571429,
+    "B5reg": 0.9523809523809524
+   }
+  },
+  "ACC-min": {
+   "judged": false,
+   "n_units": 15,
+   "n_pairs": 60,
+   "spearman": 0.6834676298971938,
+   "spearman_lo": 0.5041863633835717,
+   "spearman_hi": 0.8261664706026602,
+   "mae": 0.0580019027267697,
+   "mae_lo": 0.04927358860649796,
+   "mae_hi": 0.06610863826806462,
+   "auroc_reported": false,
+   "auroc": NaN,
+   "auroc_lo": NaN,
+   "auroc_hi": NaN,
+   "baselines": {
+    "B1": "undefined",
+    "B2": -0.03350930814115033,
+    "B3": 0.5388163378716311,
+    "B4": 0.28063350930814124,
+    "B5reg": 0.7804390108363436
+   }
+  },
+  "human": {
+   "judged": false,
+   "n_units": 4,
+   "n_pairs": 16,
+   "spearman": 0.888235294117647,
+   "spearman_lo": 0.7857142857142858,
+   "spearman_hi": 1.0,
+   "mae": 0.02577317440035213,
+   "mae_lo": 0.01768314040789476,
+   "mae_hi": 0.0355051441603764,
+   "auroc_reported": false,
+   "auroc": NaN,
+   "auroc_lo": NaN,
+   "auroc_hi": NaN,
+   "baselines": {
+    "B1": "undefined",
+    "B2": 0.3058823529411765,
+    "B3": 0.976470588235294,
+    "B4": 0.7470588235294118,
+    "B5reg": 0.9529411764705882
+   }
+  }
+ },
+ "per_seed": {
+  "main_s0": {
+   "judged_on": "overall",
+   "lower_bound_above_0": true,
+   "beats": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5reg": false
+   },
+   "passed": false,
+   "reason": null
+  },
+  "main_s1": {
+   "judged_on": "overall",
+   "lower_bound_above_0": true,
+   "beats": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5reg": false
+   },
+   "passed": false,
+   "reason": null
+  },
+  "main_s2": {
+   "judged_on": "overall",
+   "lower_bound_above_0": true,
+   "beats": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5reg": false
+   },
+   "passed": false,
+   "reason": null
+  },
+  "main_s3": {
+   "judged_on": "overall",
+   "lower_bound_above_0": true,
+   "beats": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5reg": false
+   },
+   "passed": false,
+   "reason": null
+  },
+  "main_s4": {
+   "judged_on": "overall",
+   "lower_bound_above_0": true,
+   "beats": {
+    "B1": true,
+    "B2": true,
+    "B3": true,
+    "B4": true,
+    "B5reg": false
+   },
+   "passed": false,
+   "reason": null
+  }
+ },
+ "rule": "amendment 3 (A11) with A3 and A7: judged on the pooled AstaZero v4 test set; passed if the main model's Spearman lower bound > 0 and its point estimate is above every baseline's pooled point estimate (B1 to B4 and registered B5)",
+ "primary_predictor": "main model early (mean of 5 per-seed D_hat; primary, D3)"
+}
